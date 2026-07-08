@@ -25,7 +25,7 @@ const TEAM_MEMBERS = [
 
 export default function Section6() {
     return (
-        <section className="sec-6-home-4 pt-120 pb-120 bg-neutral-50">
+        <section className="sec-6-home-4 pt-120 pb-120" style={{ background: '#111318' }}>
             <div className="container">
                 <div className="row pb-60">
                     <div className="col-xxl-1 col-lg-2 col-md-3">

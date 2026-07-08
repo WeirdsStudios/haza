@@ -78,7 +78,7 @@ const SERVICES = [
         background: "/assets/imgs/pages/img-76.webp",
         icon: ICON_STRATEGY,
         title: "Diseño web",
-        description: "Mobile-first, rápido y con tu identidad. Listo en 7-9 días.",
+        description: "Mobile-first, rápido y con tu identidad. Listo en 3 semanas.",
         textWhite: true,
     },
     {
@@ -113,7 +113,7 @@ const SERVICES = [
 
 export default function Section2() {
     return (
-        <div className="bg-neutral-50">
+        <div style={{ background: '#0a0a0a' }}>
             <section className="sec-2-home-4 portfolio-area pt-80 pb-80 fix">
                 <div className="container">
                     <div className="row pb-60">
@@ -163,7 +163,7 @@ export default function Section2() {
                             <div className="d-flex gap-3 pt-30">
                                 <div>{QUOTE_SVG}</div>
                                 <span className="neutral-900">
-                                    Diseñamos sitios web para negocios mexicanos que necesitan presencia profesional, clientes que lleguen por Google y una forma de cotizar o vender en línea sin complicaciones — entregados en 7-9 días.
+                                    Diseñamos sitios web para negocios mexicanos que necesitan presencia profesional, clientes que lleguen por Google y una forma de cotizar o vender en línea sin complicaciones — entregados en 3 semanas.
                                 </span>
                             </div>
                         </div>
@@ -171,15 +171,15 @@ export default function Section2() {
 
                     {/* Stats */}
                     <div className="row g-4 pb-50">
-                        <div className="col-lg-4 col-md-4 text-center">
-                            <h2 className="fw-700 mb-1">7-9</h2>
-                            <p className="neutral-900 mb-0">Días de entrega promedio</p>
+                        <div className="col-lg-4 col-md-4 text-center at_fade_anim" data-fade-from="bottom" data-delay="0.1">
+                            <h2 className="fw-700 mb-1">3</h2>
+                            <p className="neutral-900 mb-0">semanas de entrega</p>
                         </div>
-                        <div className="col-lg-4 col-md-4 text-center">
+                        <div className="col-lg-4 col-md-4 text-center at_fade_anim" data-fade-from="bottom" data-delay="0.2">
                             <h2 className="fw-700 mb-1">2</h2>
                             <p className="neutral-900 mb-0">Planes claros, sin opciones extra</p>
                         </div>
-                        <div className="col-lg-4 col-md-4 text-center">
+                        <div className="col-lg-4 col-md-4 text-center at_fade_anim" data-fade-from="bottom" data-delay="0.3">
                             <h2 className="fw-700 mb-1">10+</h2>
                             <p className="neutral-900 mb-0">Años en diseño web y digital</p>
                         </div>
@@ -187,7 +187,7 @@ export default function Section2() {
 
                     <div className="row g-3">
                         {SERVICES.map((service, index) => (
-                            <div key={index} className="col-lg-3 col-md-6">
+                            <div key={index} className="col-lg-3 col-md-6 at_fade_anim" data-fade-from="bottom" data-delay={`${0.1 + index * 0.1}`}>
                                 {service.type === "card-1" ? (
                                     <div
                                         className="at-service-card card-1 rounded-4 overflow-hidden p-relative bg-cover"
@@ -268,7 +268,11 @@ export default function Section2() {
                     </div>
                     <div className="row pt-50">
                         <div className="col-12 d-flex justify-content-center">
-                            <a href="#precios" className="at-btn text-white rounded-0">
+                            <a href="#precios" className="at-btn text-white rounded-3"
+                              style={{ transition: 'transform 0.18s ease, box-shadow 0.18s ease' }}
+                              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(0,0,0,0.45)'; }}
+                              onMouseLeave={(e) => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}
+                            >
                                 <span>
                                     <span className="text-1">Ver precios</span>
                                     <span className="text-2">Ver precios</span>

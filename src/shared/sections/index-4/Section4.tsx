@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import PortfolioCard3 from "@/shared/cards/PortfolioCard3";
 import OdometerCounter from "@/shared/elements/OdometerCounter";
 import RevealText from "@/shared/effects/RevealText";
 import PwaInstallBanner from "@/shared/elements/PwaInstallBanner";
@@ -93,34 +92,6 @@ const DEMO_CARDS = [
     },
 ];
 
-// TAREA 4: Clientes reales (antes PORTFOLIO_CARDS)
-const CLIENTES_CARDS = [
-    {
-        classList: "col-lg-6",
-        link: "https://greek-gym.vercel.app",
-        img: "/assets/imgs/pages/img-87.webp",
-        title: "Greek Gym — Gimnasio y entrenamientos",
-        metricPrefix: "",
-        metricValue: "Plan Negocio",
-        metricSuffix: "",
-        metricLabel: "En producción",
-        tags: ["DISEÑO WEB", "MOBILE-FIRST", "SEO"],
-        linkLabel: "VER SITIO",
-    },
-    {
-        classList: "col-lg-6",
-        link: "https://lasfrescas.vercel.app",
-        img: "/assets/imgs/pages/img-88.webp",
-        title: "Las Frescas — Paletas artesanales · EDOMEX",
-        metricPrefix: "",
-        metricValue: "Plan Negocio",
-        metricSuffix: "",
-        metricLabel: "En producción",
-        tags: ["LANDING PAGE", "EDOMEX", "EVENTOS"],
-        linkLabel: "VER SITIO",
-    },
-];
-
 // TAREA 3: Lo que te llevas (reemplaza CONSTRUIDO CON)
 const DELIVERABLES = [
     "Precio fijo — sin sorpresas de presupuesto",
@@ -131,10 +102,10 @@ const DELIVERABLES = [
 
 export default function Section4() {
     return (
-        <div className="container-2200 bg-neutral-50 pt-30" id="clientes">
-            <section className="sec-4-home-4 pt-100 pb-100 rounded-5 mx-lg-3 mx-2 fix p-relative bg-neutral-0 border-100">
+        <div className="container-2200 bg-neutral-50 pt-30" id="demos">
+            <section className="sec-4-home-4 pt-100 pb-100 rounded-5 mx-lg-3 mx-2 fix p-relative border-100" style={{ background: '#101010' }}>
                 <div className="container">
-                    <div className="row align-items-end g-4">
+                    <div className="row align-items-end g-4 at_fade_anim" data-fade-from="bottom" data-delay="0.1">
                         <div className="col-xxl-6 col-lg-6">
                             <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
                                 <span className="text-uppercase">
@@ -255,22 +226,6 @@ export default function Section4() {
                             </div>
                         </div>
 
-                        {/* TAREA 4: Clientes reales */}
-                        {CLIENTES_CARDS.map((card) => (
-                            <PortfolioCard3
-                                key={card.title}
-                                classList={card.classList}
-                                link={card.link}
-                                img={card.img}
-                                title={card.title}
-                                metricPrefix={card.metricPrefix}
-                                metricValue={card.metricValue}
-                                metricSuffix={card.metricSuffix}
-                                metricLabel={card.metricLabel}
-                                tags={card.tags}
-                                linkLabel={card.linkLabel}
-                            />
-                        ))}
                     </div>
                 </div>
 
@@ -294,10 +249,13 @@ export default function Section4() {
                             <span className="fw-700" style={{ fontSize: 30, letterSpacing: '-0.02em' }}>Desde $28,000 MXN</span>
                             <a
                                 href={WA_APP}
-                                className="at-btn text-white rounded-0"
+                                className="at-btn text-white rounded-3"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Agenda una llamada por WhatsApp"
+                                style={{ transition: 'transform 0.18s ease, box-shadow 0.18s ease' }}
+                                onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(0,0,0,0.45)'; }}
+                                onMouseLeave={(e) => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}
                             >
                                 <span>Agenda una llamada.</span>
                                 <i>{ARROW_SVG}{ARROW_SVG}</i>

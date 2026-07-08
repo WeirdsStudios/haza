@@ -1,0 +1,33 @@
+# haza.help
+
+Diseño y entrega de sitios web para PyMEs mexicanas. Operado por Haza Munguia, CDMX.
+
+## Planes
+
+Plan Negocio: $5,499 MXN · Sitio completo + cotizador + SEO · Entrega 3 semanas
+Plan Tienda: $8,999 MXN · Todo + carrito + Mercado Pago · Entrega 3-4 semanas
+Plan App: desde $28,000 MXN · Sistema a medida (reservas, inventario, app nativa) · Entrega 4-6 semanas
+100% a la Medida: desde $60,000 MXN · Proyecto personalizado · Tiempo en la llamada
+Mantenimiento Esencial: $399 MXN/mes · Hosting, dominio, cambios menores, soporte WA
+Mantenimiento Prioritario: $799 MXN/mes · Todo anterior + cambios de diseño, prioridad, respuesta 24h
+
+## Clientes reales
+
+Greek Gym (https://greek-gym.vercel.app) — Gimnasio CDMX — Plan Negocio
+Las Frescas (https://lasfrescas.vercel.app) — Paletas artesanales EDOMEX — Plan Negocio
+
+## Contacto
+
+WhatsApp: +52 1 56 1293 4010
+Email: hola@hazamunguia.com
+Redes: @hazamunguia (Instagram, TikTok, LinkedIn)
+Ciudad: CDMX, México
+
+## Proceso
+
+1. Cliente envía WhatsApp con descripción del negocio
+2. Haza responde con propuesta en 24-48h
+3. Cliente aprueba y paga
+4. Haza entrega en el tiempo prometido
+
+Sin contratos largos. Sin sorpresas de precio. Los archivos son del cliente.

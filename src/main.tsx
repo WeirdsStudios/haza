@@ -6,6 +6,13 @@ import App from "@/App";
 // Bug C: prevent browser from restoring scroll position when URL has a hash
 window.history.scrollRestoration = "manual";
 
+// Capture and clear hash BEFORE React renders to prevent Chrome's DOM-retry scroll
+const _initHash = window.location.hash;
+if (_initHash && _initHash.length > 1) {
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+  (window as unknown as Record<string, unknown>).__initialHash = _initHash;
+}
+
 // PWA service worker
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {

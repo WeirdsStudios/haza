@@ -1,896 +1,542 @@
+// File: /Users/hgmunguia/haza/src/shared/sections/index-4/CotizadorSection.tsx
+// Full 5-step cotizador wizard
+
 import { useState } from "react";
-import { Link } from "react-router-dom";
 
-// ─── Palette ────────────────────────────────────────────────────────────────
-
+// Colors (matching existing CotizadorSection palette)
 const ACCENT = "#FF6530";
 const ACCENT_BG = "rgba(255, 101, 48, 0.10)";
 const CARD_BG = "#1a1a1a";
 const BORDER = "1px solid rgba(255,255,255,0.08)";
-const BORDER_ACTIVE = `1px solid ${ACCENT}`;
-const TEXT_DIM = "rgba(255,255,255,0.45)";
-const TEXT_MID = "rgba(255,255,255,0.65)";
+const BORDER_ACTIVE = `1.5px solid ${ACCENT}`;
 
-// ─── Icons (same SVG pattern as Section2 / at-service-card-icon) ─────────────
+const WA_NUMBER = "5215612934010";
 
-const ICON_STRATEGY = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none">
-        <path d="M7.5 15C11.6421 15 15 11.6421 15 7.5C15 11.6412 18.3563 14.9984 22.4971 15C18.3563 15.0016 15 18.3588 15 22.5C15 18.3579 11.6421 15 7.5 15C3.35786 15 5.08894e-07 18.3579 3.27835e-07 22.5L0 30L7.5 30C11.6421 30 15 26.6421 15 22.5C15 26.6421 18.3579 30 22.5 30L30 30L30 22.5C30 18.3588 26.6437 15.0016 22.5029 15C26.6437 14.9984 30 11.6412 30 7.5L30 6.31805e-06L22.5 6.64589e-06C18.3579 6.82695e-06 15 3.35787 15 7.5C15 3.35787 11.6421 5.21315e-06 7.5 5.39421e-06L2.62268e-06 3.8147e-06L1.63918e-06 7.5C1.096e-06 11.6421 3.35786 15 7.5 15Z" fill="currentColor" />
-    </svg>
-);
-const ICON_DESIGN = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none">
-        <path d="M15 0H30V15L15 0Z" fill="currentColor" />
-        <path fillRule="evenodd" clipRule="evenodd" d="M15 15V0H7.5L0 7.5V15V30H15H22.5L30 22.5V15H15ZM15 15V30L0 15H15Z" fill="currentColor" />
-    </svg>
-);
-const ICON_NETWORK = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none">
-        <path fillRule="evenodd" clipRule="evenodd" d="M30 0L20 10L10 0L0 10V30L10 20L20 30L30 20V0ZM10 20V10H20V20H10Z" fill="currentColor" />
-    </svg>
-);
-const ICON_BUILD = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none">
-        <path d="M10 10L20 0H30V10L20 20V10H10Z" fill="currentColor" />
-        <path d="M20 20H30V30H20V20Z" fill="currentColor" />
-        <path d="M10 10L0 20V30H10L20 20H10V10Z" fill="currentColor" />
-        <path d="M10 10H0V0H10V10Z" fill="currentColor" />
-    </svg>
-);
+// ─── Step data ────────────────────────────────────────────────────────────────
 
-const INDUSTRY_ICONS: Record<string, React.ReactNode> = {
-    salud:       ICON_STRATEGY,
-    servicios:   ICON_BUILD,
-    productos:   ICON_NETWORK,
-    restaurante: ICON_DESIGN,
-    belleza:     ICON_STRATEGY,
-    otro:        ICON_BUILD,
-};
-
-const DOMO_ICONS: Record<string, React.ReactNode> = {
-    ventas:    ICON_NETWORK,
-    crm:       ICON_STRATEGY,
-    cotizador: ICON_DESIGN,
-    agente:    ICON_BUILD,
-};
-
-// ─── Data ────────────────────────────────────────────────────────────────────
-
-const INDUSTRIES = [
-    { id: "salud",       emoji: "🏥", title: "Salud y bienestar",        sub: "Clínica, consultorio, spa, gym..." },
-    { id: "servicios",   emoji: "⚖️", title: "Servicios profesionales",  sub: "Despacho, consultoría, arquitectura..." },
-    { id: "productos",   emoji: "🛍️", title: "Vendo productos",          sub: "Tienda, distribuidora, manufactura..." },
-    { id: "restaurante", emoji: "🍽️", title: "Hospitalidad y alimentos", sub: "Restaurante, hotel, catering..." },
-    { id: "belleza",     emoji: "💆", title: "Belleza y estética",       sub: "Salón, estudio, uñas, bronceado..." },
-    { id: "otro",        emoji: "🏢", title: "Otro tipo de negocio",     sub: "Cuéntanos y te orientamos" },
+const BUSINESS_TYPES = [
+  { id: "restaurante", icon: "🍽️", label: "Restaurante / Comida", sub: "Taquería, café, delivery, catering..." },
+  { id: "tienda", icon: "🛍️", label: "Tienda / Retail", sub: "Ropa, accesorios, productos físicos..." },
+  { id: "servicios", icon: "⚖️", label: "Servicios profesionales", sub: "Despacho, consultoría, coaching..." },
+  { id: "gimnasio", icon: "💪", label: "Gimnasio / Fitness", sub: "Gym, crossfit, yoga, pilates..." },
+  { id: "belleza", icon: "💆", label: "Belleza / Spa", sub: "Salón, spa, barber, uñas, bronceado..." },
+  { id: "otro", icon: "🏢", label: "Otro tipo de negocio", sub: "Cuéntanos, te orientamos" },
 ];
 
-const DOMOS = [
-    {
-        id: "ventas",
-        icon: "🛒",
-        name: "Ventas Digitales",
-        desc: "Tu catálogo, pedidos y cobros — online y presencial — en un solo lugar. Tienda en línea, punto de venta o sistema de delivery.",
-        price: 15000,
-        tag: "MÁS SOLICITADO",
-        bestFor: ["productos", "restaurante"],
-    },
-    {
-        id: "crm",
-        icon: "📅",
-        name: "CRM y Reservas",
-        desc: "Tus clientes agendan solos. Historial, recordatorios y seguimiento automatizados. Como tener un recepcionista 24/7.",
-        price: 10000,
-        tag: "",
-        bestFor: ["salud", "belleza", "servicios"],
-    },
-    {
-        id: "cotizador",
-        icon: "📊",
-        name: "Cotizador Inteligente",
-        desc: "El cliente entra, responde preguntas sobre lo que necesita y recibe su cotización al instante. Tú recibes el lead listo para cerrar.",
-        price: 10000,
-        tag: "",
-        bestFor: ["servicios", "productos", "otro"],
-    },
-    {
-        id: "agente",
-        icon: "🤖",
-        name: "Atención Automatizada",
-        desc: "Un agente con IA que responde preguntas, califica prospectos y atiende a tus clientes sin que intervengas — de día y de noche.",
-        price: 15000,
-        tag: "CON IA",
-        bestFor: ["salud", "servicios", "restaurante"],
-    },
+const URGENT_NEEDS = [
+  { id: "google", icon: "🔍", label: "No aparezco en Google", sub: "Mis clientes no me encuentran cuando buscan", planHint: "negocio" },
+  { id: "precios", icon: "💬", label: "Contesto las mismas preguntas de precio todo el día", sub: "Quiero automatizar mis cotizaciones", planHint: "negocio" },
+  { id: "viejo", icon: "🌐", label: "Mi sitio se ve viejo o no tengo uno", sub: "Necesito presencia profesional", planHint: "negocio" },
+  { id: "vender", icon: "🛒", label: "Quiero vender en línea, no solo mostrar", sub: "Catálogo + carrito + pagos reales", planHint: "tienda" },
+  { id: "profesional", icon: "⭐", label: "Quiero verme más profesional que mi competencia", sub: "Imagen, credibilidad y confianza", planHint: "negocio" },
 ];
 
-const BASE_PRICE = 15000;
-const DOMO_PRICES: Record<string, number> = {
-    ventas:    15000,
-    crm:       10000,
-    cotizador: 10000,
-    agente:    15000,
-};
-const MEDIDA_THRESHOLD = 3;
+const BRAND_STATUS = [
+  { id: "completo", icon: "✅", label: "Ya tengo logo y colores", sub: "Puedo enviar mis archivos de marca" },
+  { id: "parcial", icon: "🎨", label: "Tengo algo, pero se puede mejorar", sub: "Logo básico o referencias visuales" },
+  { id: "cero", icon: "🚀", label: "Estoy empezando de cero", sub: "Necesito ayuda con la identidad de marca" },
+];
 
-// ─── Helpers ─────────────────────────────────────────────────────────────────
+const PLAN_CARDS = [
+  {
+    id: "negocio",
+    icon: "🏪",
+    label: "Plan Negocio",
+    price: "$5,499 MXN",
+    delivery: "3 semanas",
+    desc: "Sitio web completo + cotizador interactivo + SEO básico.",
+  },
+  {
+    id: "tienda",
+    icon: "🛍️",
+    label: "Plan Tienda",
+    price: "$8,999 MXN",
+    delivery: "3-4 semanas",
+    desc: "Todo el Plan Negocio más carrito de compra real y Mercado Pago.",
+  },
+  {
+    id: "app",
+    icon: "📱",
+    label: "Plan App",
+    price: "desde $28,000 MXN",
+    delivery: "4-6 semanas",
+    desc: "Sistema a medida: reservas automáticas, inventario, múltiples usuarios.",
+  },
+  {
+    id: "medida",
+    icon: "⚙️",
+    label: "100% a la Medida",
+    price: "desde $60,000 MXN",
+    delivery: "Definido en llamada",
+    desc: "Proyecto completamente personalizado según tu operación.",
+  },
+  {
+    id: "ayuda",
+    icon: "🤝",
+    label: "No estoy seguro, ayúdame a decidir",
+    price: "",
+    delivery: "",
+    desc: "Te recomendaremos el plan ideal según tus respuestas anteriores.",
+  },
+];
 
-function calcPrice(selectedIds: string[]): number {
-    if (selectedIds.length <= 1) return BASE_PRICE;
-    const extras = selectedIds.slice(1);
-    const extraCost = extras.reduce((sum, id) => sum + (DOMO_PRICES[id] ?? 10000), 0);
-    return BASE_PRICE + extraCost;
+function getRecommendation(urgentNeedId: string): string {
+  const map: Record<string, string> = {
+    google: "negocio",
+    precios: "negocio",
+    viejo: "negocio",
+    vender: "tienda",
+    profesional: "negocio",
+  };
+  return map[urgentNeedId] ?? "negocio";
 }
 
-function getRecommendation(selectedIds: string[]): "integrada" | "medida" {
-    return selectedIds.length >= MEDIDA_THRESHOLD ? "medida" : "integrada";
-}
-
-function fmt(n: number): string {
-    return `$${n.toLocaleString("es-MX")} MXN`;
-}
-
-function buildWhatsAppLink(type: string, domos: string[], industryId: string, price: number): string {
-    const ind = INDUSTRIES.find((i) => i.id === industryId)?.title ?? industryId;
-    const names = domos.map((d) => DOMOS.find((x) => x.id === d)?.name ?? d).join(", ");
-    const app = type === "medida" ? "App a Medida" : "App Integrada";
-    const msg = `Hola, me interesa una ${app} con los módulos: ${names}. Mi negocio es de ${ind}. Mi estimado es ${fmt(price)}.`;
-    return `https://wa.me/5215612934010?text=${encodeURIComponent(msg)}`;
-}
-
-// ─── Progress Bar ─────────────────────────────────────────────────────────────
-
-function ProgressBar({ step }: { step: number }) {
-    const STEPS = ["Industria", "Módulos", "Propuesta"];
-    return (
-        <div className="d-flex align-items-center gap-3 mb-60">
-            {STEPS.map((label, i) => {
-                const n = i + 1;
-                const active = n === step;
-                const done = n < step;
-                return (
-                    <div key={label} className="d-flex align-items-center gap-3">
-                        <div className="d-flex align-items-center gap-2">
-                            <div
-                                style={{
-                                    width: 28,
-                                    height: 28,
-                                    borderRadius: "50%",
-                                    border: `2px solid ${active || done ? ACCENT : "rgba(255,255,255,0.2)"}`,
-                                    background: done ? ACCENT : "transparent",
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    flexShrink: 0,
-                                    transition: "all 0.3s",
-                                }}
-                            >
-                                {done ? (
-                                    <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
-                                        <path d="M2 5.5L4.5 8L9 3" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                                    </svg>
-                                ) : (
-                                    <span style={{ fontSize: 11, fontWeight: 700, color: active ? ACCENT : "rgba(255,255,255,0.3)" }}>
-                                        {n}
-                                    </span>
-                                )}
-                            </div>
-                            <span
-                                style={{
-                                    fontSize: 13,
-                                    fontWeight: active ? 600 : 400,
-                                    color: active ? "#fff" : "rgba(255,255,255,0.35)",
-                                    transition: "all 0.3s",
-                                }}
-                            >
-                                {label}
-                            </span>
-                        </div>
-                        {i < STEPS.length - 1 && (
-                            <div
-                                style={{
-                                    width: 36,
-                                    height: 1,
-                                    background: done ? ACCENT : "rgba(255,255,255,0.12)",
-                                    transition: "background 0.4s",
-                                }}
-                            />
-                        )}
-                    </div>
-                );
-            })}
-        </div>
-    );
-}
-
-// ─── Back button ──────────────────────────────────────────────────────────────
-
-function BackBtn({ onClick }: { onClick: () => void }) {
-    return (
-        <button
-            type="button"
-            onClick={onClick}
-            style={{
-                background: "none",
-                border: "none",
-                color: TEXT_DIM,
-                cursor: "pointer",
-                padding: "0 0 28px 0",
-                fontSize: 14,
-                display: "flex",
-                alignItems: "center",
-                gap: 6,
-            }}
-        >
-            ← Volver
-        </button>
-    );
-}
-
-// ─── Step 1: Industria ────────────────────────────────────────────────────────
-
-function StepIndustria({ onSelect }: { onSelect: (id: string) => void }) {
-    const [hovered, setHovered] = useState("");
-
-    return (
-        <div>
-            <div className="mb-50">
-                <h2 className="fw-700 text-white mb-3">¿Qué tipo de negocio tienes?</h2>
-                <p style={{ color: TEXT_MID, fontSize: 18 }}>
-                    Esto nos ayuda a sugerirte los módulos correctos.
-                </p>
-            </div>
-            <div className="row g-3">
-                {INDUSTRIES.map((ind) => {
-                    const active = hovered === ind.id;
-                    return (
-                        <div key={ind.id} className="col-lg-4 col-md-6">
-                            <button
-                                type="button"
-                                onClick={() => onSelect(ind.id)}
-                                onMouseEnter={() => setHovered(ind.id)}
-                                onMouseLeave={() => setHovered("")}
-                                style={{
-                                    width: "100%",
-                                    background: active ? ACCENT_BG : CARD_BG,
-                                    border: active ? BORDER_ACTIVE : BORDER,
-                                    borderRadius: 12,
-                                    padding: "24px 20px",
-                                    textAlign: "left",
-                                    cursor: "pointer",
-                                    transition: "all 0.2s",
-                                }}
-                            >
-                                <div className="at-service-card-icon" style={{ color: "#fff", marginBottom: 14 }}>{INDUSTRY_ICONS[ind.id]}</div>
-                                <div style={{ color: "#fff", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>
-                                    {ind.title}
-                                </div>
-                                <div style={{ color: TEXT_DIM, fontSize: 13 }}>{ind.sub}</div>
-                            </button>
-                        </div>
-                    );
-                })}
-            </div>
-        </div>
-    );
-}
-
-// ─── Step 2: Domos ────────────────────────────────────────────────────────────
-
-function StepDomos({
-    industry,
-    selected,
-    onToggle,
-    onBack,
-    onNext,
-}: {
-    industry: string;
-    selected: string[];
-    onToggle: (id: string) => void;
-    onBack: () => void;
-    onNext: () => void;
+function buildWAMessage(state: {
+  businessType: string;
+  urgentNeed: string;
+  brandStatus: string;
+  resolvedPlan: string;
+  name: string;
+  phone: string;
 }) {
-    const price = calcPrice(selected);
-    const canAdvance = selected.length > 0;
-
-    return (
-        <div>
-            <BackBtn onClick={onBack} />
-            <div className="mb-50">
-                <h2 className="fw-700 text-white mb-3">¿Qué necesita tu operación?</h2>
-                <p style={{ color: TEXT_MID, fontSize: 18 }}>
-                    Selecciona uno o más módulos. El precio se actualiza en tiempo real.
-                </p>
-            </div>
-
-            {/* Base incluida — always selected, non-removable */}
-            <div style={{
-                width: "100%",
-                border: "1.5px solid var(--at-theme-primary)",
-                borderRadius: 12,
-                background: "rgba(240,70,14,0.06)",
-                padding: "1.5rem 2rem",
-                marginBottom: "1.5rem",
-            }}>
-                <div style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    marginBottom: "1.25rem",
-                    flexWrap: "wrap",
-                    gap: "0.75rem",
-                }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-                        <div style={{
-                            width: 28, height: 28,
-                            borderRadius: "50%",
-                            background: "var(--at-theme-primary)",
-                            display: "flex", alignItems: "center", justifyContent: "center",
-                            flexShrink: 0,
-                        }}>
-                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                                <path d="M2 7L5.5 10.5L12 3.5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                        </div>
-                        <span style={{ fontWeight: 600, fontSize: "1rem", color: "white" }}>
-                            Presencia Profesional
-                        </span>
-                    </div>
-                    <span style={{
-                        fontSize: "0.65rem",
-                        letterSpacing: "0.12em",
-                        textTransform: "uppercase",
-                        background: "var(--at-theme-primary)",
-                        color: "white",
-                        padding: "3px 10px",
-                        borderRadius: 100,
-                        fontWeight: 500,
-                    }}>
-                        Siempre incluido
-                    </span>
-                </div>
-                <div className="row row-cols-1 row-cols-md-2 g-2">
-                    {[
-                        "Diseño personalizado, SEO, dominio y hosting por 1 año",
-                        "Catálogo interactivo de servicios o productos con filtros",
-                        "Sistema de citas o reservas online en tiempo real",
-                        "Integración directa con Google Calendar",
-                        "Formularios inteligentes con lógica condicional",
-                        "Panel de administración propio — sin tocar código",
-                        "Hasta 8 secciones completas para mostrar todo lo que ofreces",
-                        "30 días de soporte técnico post-entrega sin costo",
-                    ].map((feature, i) => (
-                        <div key={i} className="col">
-                            <div style={{
-                                display: "flex",
-                                alignItems: "flex-start",
-                                gap: "0.5rem",
-                                fontSize: "0.82rem",
-                                lineHeight: 1.4,
-                                color: "rgba(255,255,255,0.7)",
-                            }}>
-                                <svg style={{ flexShrink: 0, marginTop: 2 }} width="13" height="13" viewBox="0 0 13 13" fill="none">
-                                    <path d="M1.5 6.5L5 10L11.5 3" stroke="var(--at-theme-primary)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                                <span>{feature}</span>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-
-            <div className="row g-3 mb-4">
-                {DOMOS.map((domo) => {
-                    const isSelected = selected.includes(domo.id);
-                    const isRec = domo.bestFor.includes(industry);
-                    return (
-                        <div key={domo.id} className="col-lg-6">
-                            <button
-                                type="button"
-                                onClick={() => onToggle(domo.id)}
-                                style={{
-                                    width: "100%",
-                                    background: isSelected ? ACCENT_BG : CARD_BG,
-                                    border: isSelected ? BORDER_ACTIVE : BORDER,
-                                    borderRadius: 12,
-                                    padding: "20px",
-                                    textAlign: "left",
-                                    cursor: "pointer",
-                                    transition: "all 0.2s",
-                                }}
-                            >
-                                {/* Badges */}
-                                {(domo.tag || isRec) && (
-                                    <div className="d-flex gap-2 mb-3 flex-wrap">
-                                        {domo.tag && (
-                                            <span
-                                                style={{
-                                                    background: ACCENT,
-                                                    color: "#fff",
-                                                    fontSize: 10,
-                                                    fontWeight: 700,
-                                                    padding: "3px 8px",
-                                                    borderRadius: 20,
-                                                    letterSpacing: "0.05em",
-                                                }}
-                                            >
-                                                {domo.tag}
-                                            </span>
-                                        )}
-                                        {isRec && (
-                                            <span
-                                                style={{
-                                                    background: ACCENT_BG,
-                                                    color: ACCENT,
-                                                    border: BORDER_ACTIVE,
-                                                    fontSize: 10,
-                                                    fontWeight: 600,
-                                                    padding: "3px 8px",
-                                                    borderRadius: 20,
-                                                }}
-                                            >
-                                                Recomendado para ti
-                                            </span>
-                                        )}
-                                    </div>
-                                )}
-
-                                <div className="d-flex align-items-start gap-3">
-                                    <div className="at-service-card-icon" style={{ color: "#fff", flexShrink: 0 }}>{DOMO_ICONS[domo.id]}</div>
-                                    <div style={{ flex: 1 }}>
-                                        <div style={{ color: "#fff", fontWeight: 700, fontSize: 15, marginBottom: 6 }}>
-                                            {domo.name}
-                                        </div>
-                                        <div style={{ color: TEXT_MID, fontSize: 13, lineHeight: 1.55 }}>
-                                            {domo.desc}
-                                        </div>
-                                    </div>
-                                    {/* Checkbox */}
-                                    <div
-                                        style={{
-                                            width: 22,
-                                            height: 22,
-                                            borderRadius: "50%",
-                                            border: `2px solid ${isSelected ? ACCENT : "rgba(255,255,255,0.2)"}`,
-                                            background: isSelected ? ACCENT : "transparent",
-                                            display: "flex",
-                                            alignItems: "center",
-                                            justifyContent: "center",
-                                            flexShrink: 0,
-                                            transition: "all 0.2s",
-                                        }}
-                                    >
-                                        {isSelected && (
-                                            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                                                <path d="M2 5L4 7L8 3" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                                            </svg>
-                                        )}
-                                    </div>
-                                </div>
-                            </button>
-                        </div>
-                    );
-                })}
-            </div>
-
-            {/* Price panel */}
-            <div
-                style={{
-                    background: "#111",
-                    border: BORDER,
-                    borderRadius: 12,
-                    padding: "20px 24px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    flexWrap: "wrap",
-                    gap: 16,
-                    marginTop: 8,
-                }}
-            >
-                <div>
-                    <div style={{ color: TEXT_DIM, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 4 }}>
-                        Tu estimado
-                    </div>
-                    <div style={{ color: "#fff", fontSize: 30, fontWeight: 700, lineHeight: 1, transition: "all 0.25s" }}>
-                        {fmt(price)}
-                    </div>
-                    <div style={{ color: "rgba(255,255,255,0.3)", fontSize: 12, marginTop: 4 }}>
-                        {getRecommendation(selected) === "medida" ? "App a Medida" : "App Integrada"} · {selected.length} módulo{selected.length !== 1 ? "s" : ""} seleccionado{selected.length !== 1 ? "s" : ""}
-                    </div>
-                </div>
-                <button
-                    type="button"
-                    onClick={onNext}
-                    disabled={!canAdvance}
-                    style={{
-                        background: canAdvance ? ACCENT : "rgba(255,255,255,0.08)",
-                        color: canAdvance ? "#fff" : "rgba(255,255,255,0.25)",
-                        border: "none",
-                        borderRadius: 8,
-                        padding: "14px 28px",
-                        fontSize: 15,
-                        fontWeight: 700,
-                        cursor: canAdvance ? "pointer" : "not-allowed",
-                        transition: "all 0.2s",
-                        whiteSpace: "nowrap",
-                    }}
-                >
-                    Ver mi propuesta →
-                </button>
-            </div>
-        </div>
-    );
+  const biz = BUSINESS_TYPES.find((b) => b.id === state.businessType)?.label ?? state.businessType;
+  const need = URGENT_NEEDS.find((n) => n.id === state.urgentNeed)?.label ?? state.urgentNeed;
+  const brand = BRAND_STATUS.find((b) => b.id === state.brandStatus)?.label ?? state.brandStatus;
+  const plan = PLAN_CARDS.find((p) => p.id === state.resolvedPlan);
+  return encodeURIComponent(
+    `Hola Haza, hice la cotización en haza.help 🙋\n\n` +
+    `*Tipo de negocio:* ${biz}\n` +
+    `*Lo que más necesito:* ${need}\n` +
+    `*Estado de mi marca:* ${brand}\n` +
+    `*Plan elegido:* ${plan?.label ?? state.resolvedPlan}${plan?.price ? ` — ${plan.price}` : ""}\n\n` +
+    `*Nombre:* ${state.name}\n` +
+    `*WhatsApp:* ${state.phone}`
+  );
 }
 
-// ─── Step 3: Resultado ────────────────────────────────────────────────────────
-
-function StepResultado({
-    selectedDomos,
-    industry,
-    includeAcomp,
-    onToggleAcomp,
-    onBack,
-    onReset,
-}: {
-    selectedDomos: string[];
-    industry: string;
-    includeAcomp: boolean;
-    onToggleAcomp: () => void;
-    onBack: () => void;
-    onReset: () => void;
+function printQuote(state: {
+  businessType: string;
+  urgentNeed: string;
+  brandStatus: string;
+  resolvedPlan: string;
+  name: string;
+  phone: string;
 }) {
-    const type = getRecommendation(selectedDomos);
-    const price = calcPrice(selectedDomos);
-    const waLink = buildWhatsAppLink(type, selectedDomos, industry, price);
-    const selectedData = DOMOS.filter((d) => selectedDomos.includes(d.id));
-
-    return (
-        <div>
-            {/* Top controls */}
-            <div className="d-flex align-items-center justify-content-between mb-50 flex-wrap gap-3">
-                <BackBtn onClick={onBack} />
-                <button
-                    type="button"
-                    onClick={onReset}
-                    style={{
-                        background: "none",
-                        border: BORDER,
-                        color: TEXT_DIM,
-                        borderRadius: 6,
-                        padding: "8px 16px",
-                        fontSize: 13,
-                        cursor: "pointer",
-                    }}
-                >
-                    Empezar de nuevo
-                </button>
-            </div>
-
-            <div className="row g-5">
-                {/* Left: main content */}
-                <div className="col-lg-7">
-                    {/* Badge */}
-                    <span
-                        style={{
-                            background: ACCENT,
-                            color: "#fff",
-                            fontSize: 11,
-                            fontWeight: 700,
-                            padding: "4px 12px",
-                            borderRadius: 20,
-                            letterSpacing: "0.07em",
-                            display: "inline-block",
-                            marginBottom: 20,
-                        }}
-                    >
-                        {type === "integrada" ? "RECOMENDAMOS" : "SOLUCIÓN COMPLETA"}
-                    </span>
-
-                    <h2
-                        className="fw-700 text-white mb-3"
-                        style={{ fontSize: "clamp(2rem, 4vw, 2.8rem)" }}
-                    >
-                        {type === "integrada" ? "App Integrada" : "App a Medida"}
-                    </h2>
-
-                    <p className="mb-4" style={{ color: TEXT_MID, fontSize: 17, lineHeight: 1.6 }}>
-                        {type === "integrada"
-                            ? "La solución perfecta para tu operación. Todos tus módulos en una sola plataforma — web, móvil y escritorio desde el primer día."
-                            : "Con 3 o más módulos, construimos una arquitectura diseñada específicamente para tu operación."}
-                    </p>
-
-                    {/* Price */}
-                    <div style={{ marginBottom: 28 }}>
-                        {type === "integrada" ? (
-                            <>
-                                <div style={{ color: TEXT_DIM, fontSize: 12, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 4 }}>
-                                    Tu inversión
-                                </div>
-                                <div style={{ color: "#fff", fontSize: 38, fontWeight: 700, lineHeight: 1 }}>
-                                    {fmt(price)}
-                                </div>
-                                <div style={{ color: TEXT_DIM, fontSize: 13, marginTop: 4 }}>
-                                    IVA incluido · Entrega estimada: 3-4 semanas
-                                </div>
-                            </>
-                        ) : (
-                            <>
-                                <div style={{ color: "#fff", fontSize: 24, fontWeight: 700 }}>
-                                    Desde $35,000 MXN
-                                </div>
-                                <div style={{ color: TEXT_DIM, fontSize: 13, marginTop: 4 }}>
-                                    Cotización personalizada
-                                </div>
-                            </>
-                        )}
-                    </div>
-
-                    {/* Modules list */}
-                    <div style={{ marginBottom: 28 }}>
-                        <div style={{ color: TEXT_DIM, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 12 }}>
-                            Módulos incluidos
-                        </div>
-                        <ul className="list-unstyled m-0">
-                            {selectedData.map((d) => (
-                                <li key={d.id} className="d-flex align-items-center gap-2 mb-2">
-                                    <span style={{ color: ACCENT, fontSize: 15, flexShrink: 0 }}>✓</span>
-                                    <span style={{ color: "#fff", fontSize: 14 }}>
-                                        {d.icon} {d.name}
-                                    </span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {/* Acompañamiento add-on (integrada only) */}
-                    {type === "integrada" && (
-                        <div
-                            role="button"
-                            tabIndex={0}
-                            onClick={onToggleAcomp}
-                            onKeyDown={(e) => e.key === "Enter" && onToggleAcomp()}
-                            style={{
-                                background: CARD_BG,
-                                border: includeAcomp ? BORDER_ACTIVE : BORDER,
-                                borderRadius: 10,
-                                padding: "16px 18px",
-                                marginBottom: 32,
-                                cursor: "pointer",
-                                transition: "border 0.2s",
-                            }}
-                        >
-                            <div className="d-flex align-items-start justify-content-between gap-3">
-                                <div>
-                                    <div style={{ color: TEXT_DIM, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 5 }}>
-                                        Add-on opcional
-                                    </div>
-                                    <div style={{ color: "#fff", fontWeight: 600, fontSize: 14, marginBottom: 3 }}>
-                                        ¿Quieres que el sistema evolucione contigo?
-                                    </div>
-                                    <div style={{ color: TEXT_MID, fontSize: 13 }}>
-                                        Agrega Acompañamiento Mensual desde $6,000 MXN/mes
-                                    </div>
-                                </div>
-                                {/* Toggle pill */}
-                                <div
-                                    style={{
-                                        width: 44,
-                                        height: 24,
-                                        borderRadius: 12,
-                                        background: includeAcomp ? ACCENT : "rgba(255,255,255,0.15)",
-                                        position: "relative",
-                                        flexShrink: 0,
-                                        transition: "background 0.2s",
-                                    }}
-                                >
-                                    <div
-                                        style={{
-                                            width: 18,
-                                            height: 18,
-                                            borderRadius: "50%",
-                                            background: "#fff",
-                                            position: "absolute",
-                                            top: 3,
-                                            left: includeAcomp ? 23 : 3,
-                                            transition: "left 0.2s",
-                                        }}
-                                    />
-                                </div>
-                            </div>
-                        </div>
-                    )}
-
-                    {/* CTAs */}
-                    <div className="d-flex flex-column gap-3" style={{ maxWidth: 420 }}>
-                        <a
-                            href={waLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={{
-                                background: ACCENT,
-                                color: "#fff",
-                                borderRadius: 8,
-                                padding: "16px 28px",
-                                fontSize: 15,
-                                fontWeight: 700,
-                                textDecoration: "none",
-                                display: "block",
-                                textAlign: "center",
-                            }}
-                        >
-                            {type === "integrada"
-                                ? "Iniciar conversación por WhatsApp"
-                                : "Solicitar propuesta personalizada"}
-                        </a>
-                        <Link
-                            to="/consulta"
-                            style={{
-                                color: TEXT_MID,
-                                fontSize: 14,
-                                textDecoration: "underline",
-                                textAlign: "center",
-                            }}
-                        >
-                            {type === "integrada" ? "Prefiero hablar primero" : "Agendar llamada"}
-                        </Link>
-                    </div>
-                </div>
-
-                {/* Right: summary card */}
-                <div className="col-lg-5">
-                    <div
-                        style={{
-                            background: "#111",
-                            border: BORDER,
-                            borderRadius: 12,
-                            padding: "24px",
-                            position: "sticky",
-                            top: 24,
-                        }}
-                    >
-                        <div style={{ color: TEXT_DIM, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 16 }}>
-                            Resumen de tu propuesta
-                        </div>
-                        <div style={{ color: "#fff", fontWeight: 700, fontSize: 17, marginBottom: 14 }}>
-                            {type === "integrada" ? "App Integrada" : "App a Medida"}
-                        </div>
-                        <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 14, marginBottom: 14 }}>
-                            {selectedData.map((d, idx) => (
-                                <div key={d.id} className="d-flex justify-content-between mb-2">
-                                    <span style={{ color: TEXT_MID, fontSize: 13 }}>
-                                        {d.icon} {d.name}
-                                    </span>
-                                    <span style={{ color: TEXT_DIM, fontSize: 13 }}>
-                                        {idx === 0 ? "Incluido" : `+${fmt(DOMO_PRICES[d.id] ?? 10000)}`}
-                                    </span>
-                                </div>
-                            ))}
-                            {includeAcomp && type === "integrada" && (
-                                <div className="d-flex justify-content-between mb-2">
-                                    <span style={{ color: TEXT_MID, fontSize: 13 }}>Acompañamiento</span>
-                                    <span style={{ color: TEXT_DIM, fontSize: 13 }}>+$6,000/mes</span>
-                                </div>
-                            )}
-                        </div>
-                        <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 14 }}>
-                            <div className="d-flex justify-content-between align-items-end">
-                                <span style={{ color: TEXT_DIM, fontSize: 13 }}>
-                                    {type === "integrada" ? "Total estimado" : "Desde"}
-                                </span>
-                                <span style={{ color: "#fff", fontWeight: 700, fontSize: 22 }}>
-                                    {type === "integrada" ? fmt(price) : "$35,000 MXN"}
-                                </span>
-                            </div>
-                            {type === "integrada" && (
-                                <div style={{ color: "rgba(255,255,255,0.25)", fontSize: 11, textAlign: "right", marginTop: 2 }}>
-                                    IVA incluido
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
+  const biz = BUSINESS_TYPES.find((b) => b.id === state.businessType)?.label ?? state.businessType;
+  const need = URGENT_NEEDS.find((n) => n.id === state.urgentNeed)?.label ?? state.urgentNeed;
+  const brand = BRAND_STATUS.find((b) => b.id === state.brandStatus)?.label ?? state.brandStatus;
+  const plan = PLAN_CARDS.find((p) => p.id === state.resolvedPlan);
+  const win = window.open("", "_blank");
+  if (!win) return;
+  win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Cotización haza.help</title>
+  <style>
+    body{font-family:system-ui,sans-serif;padding:40px;max-width:580px;margin:0 auto;color:#111}
+    .brand{font-size:20px;font-weight:800;color:#FF6530;margin-bottom:24px}
+    h1{font-size:22px;margin-bottom:24px;font-weight:700}
+    .lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;margin-bottom:4px}
+    .val{font-size:16px;font-weight:600;margin-bottom:18px}
+    .price{font-size:34px;font-weight:800;color:#111;margin:8px 0 0}
+    .delivery{font-size:13px;color:#888;margin-bottom:24px}
+    hr{border:none;border-top:1px solid #eee;margin:24px 0}
+    .ft{font-size:12px;color:#aaa}
+    @media print{.noprint{display:none}}
+  </style></head><body>
+  <div class="brand">haza.help</div>
+  <h1>Tu cotización personalizada</h1>
+  <div class="lbl">Tipo de negocio</div><div class="val">${biz}</div>
+  <div class="lbl">Lo que más necesitas</div><div class="val">${need}</div>
+  <div class="lbl">Estado de tu marca</div><div class="val">${brand}</div>
+  <hr/>
+  <div class="lbl">Plan seleccionado</div><div class="val">${plan?.label ?? ""}</div>
+  <div class="price">${plan?.price ?? ""}</div>
+  <div class="delivery">Entrega estimada: ${plan?.delivery ?? ""}</div>
+  <hr/>
+  <div class="lbl">Nombre</div><div class="val">${state.name}</div>
+  <div class="lbl">WhatsApp</div><div class="val">${state.phone}</div>
+  <hr/>
+  <div class="ft">haza.help · hola@hazamunguia.com · WA: +52 1 56 1293 4010 · CDMX, México</div>
+  <script>window.print();<\/script>
+  </body></html>`);
+  win.document.close();
 }
 
-// ─── Main Component ───────────────────────────────────────────────────────────
+// ─── Card components ──────────────────────────────────────────────────────────
+
+function SelectCard({
+  selected,
+  onClick,
+  children,
+  center = false,
+}: {
+  selected: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+  center?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: center ? "center" : "flex-start",
+        textAlign: center ? "center" : "left",
+        gap: 6,
+        background: selected ? ACCENT_BG : CARD_BG,
+        border: selected ? BORDER_ACTIVE : BORDER,
+        borderRadius: 12,
+        padding: center ? "1.4rem 1rem" : "1rem 1.125rem",
+        cursor: "pointer",
+        width: "100%",
+        transition: "border-color 0.2s, background 0.2s, transform 0.15s",
+        transform: selected ? "scale(1.02)" : "scale(1)",
+      }}
+    >
+      {children}
+    </button>
+  );
+}
+
+function StepDot({ n, current, done }: { n: number; current: number; done: boolean }) {
+  const active = n === current;
+  return (
+    <div
+      style={{
+        width: 28,
+        height: 28,
+        borderRadius: "50%",
+        background: done || active ? ACCENT : "rgba(255,255,255,0.1)",
+        color: "#fff",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontSize: 12,
+        fontWeight: 700,
+        flexShrink: 0,
+        transition: "background 0.2s",
+      }}
+    >
+      {done ? "✓" : n}
+    </div>
+  );
+}
+
+// ─── Main component ────────────────────────────────────────────────────────────
 
 export default function CotizadorSection() {
-    const [step, setStep] = useState<1 | 2 | 3>(1);
-    const [industry, setIndustry] = useState("");
-    const [selectedDomos, setSelectedDomos] = useState<string[]>([]);
-    const [includeAcomp, setIncludeAcomp] = useState(false);
+  const [step, setStep] = useState(1);
+  const [businessType, setBusinessType] = useState("");
+  const [urgentNeed, setUrgentNeed] = useState("");
+  const [brandStatus, setBrandStatus] = useState("");
+  const [plan, setPlan] = useState("");
+  const [resolvedPlan, setResolvedPlan] = useState("");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
 
-    const goBack = () => {
-        if (step === 2) setStep(1);
-        if (step === 3) setStep(2);
-    };
+  const canNext = (s: number) => {
+    if (s === 1) return !!businessType;
+    if (s === 2) return !!urgentNeed;
+    if (s === 3) return !!brandStatus;
+    if (s === 4) return !!plan;
+    return false;
+  };
 
-    const toggleDomo = (id: string) =>
-        setSelectedDomos((prev) =>
-            prev.includes(id) ? prev.filter((d) => d !== id) : [...prev, id]
-        );
+  const handleSelectPlan = (id: string) => {
+    setPlan(id);
+    if (id === "ayuda") {
+      setResolvedPlan(getRecommendation(urgentNeed));
+    } else {
+      setResolvedPlan(id);
+    }
+  };
 
-    const reset = () => {
-        setStep(1);
-        setIndustry("");
-        setSelectedDomos([]);
-        setIncludeAcomp(false);
-    };
+  const waState = { businessType, urgentNeed, brandStatus, resolvedPlan, name, phone };
 
-    return (
-        <section
-            className="changeless"
-            style={{ background: "#0c0c0c", minHeight: "100vh" }}
-        >
-            <div className="container" style={{ paddingTop: 120, paddingBottom: 100 }}>
-                <div style={{ maxWidth: "75%", margin: "0 auto", width: "100%" }}>
-                <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
-                    <span style={{
-                        fontSize: "0.75rem",
-                        letterSpacing: "0.2em",
-                        textTransform: "uppercase",
-                        color: ACCENT,
-                        display: "block",
-                        marginBottom: "0.75rem",
-                    }}>
-                        Encuentra tu solución
-                    </span>
-                    <h2 style={{
-                        fontSize: "clamp(2rem, 4vw, 3.5rem)",
-                        fontWeight: 700,
-                        lineHeight: 1.1,
-                        margin: 0,
-                        color: "#fff",
-                    }}>
-                        Cotizador Inteligente
-                    </h2>
-                    <p style={{
-                        marginTop: "0.75rem",
-                        opacity: 0.6,
-                        fontSize: "1rem",
-                        fontWeight: 300,
-                        color: "#fff",
-                        marginBottom: 0,
-                    }}>
-                        Selecciona tu industria y los módulos que necesita tu operación.
-                    </p>
-                </div>
-                <ProgressBar step={step} />
+  const containerStyle: React.CSSProperties = {
+    background: "#111",
+    borderRadius: 16,
+    padding: "clamp(1.5rem, 4vw, 2.5rem)",
+    maxWidth: 680,
+    margin: "0 auto",
+  };
 
-                {step === 1 && (
-                    <StepIndustria
-                        onSelect={(id) => {
-                            setIndustry(id);
-                            setStep(2);
-                        }}
-                    />
-                )}
+  const labelStyle: React.CSSProperties = {
+    fontSize: 12,
+    fontWeight: 700,
+    letterSpacing: "0.08em",
+    textTransform: "uppercase",
+    color: "rgba(255,255,255,0.4)",
+  };
 
-                {step === 2 && (
-                    <StepDomos
-                        industry={industry}
-                        selected={selectedDomos}
-                        onToggle={toggleDomo}
-                        onBack={goBack}
-                        onNext={() => setStep(3)}
-                    />
-                )}
+  const titleStyle: React.CSSProperties = {
+    color: "#fff",
+    fontWeight: 700,
+    fontSize: "clamp(1.1rem, 2.5vw, 1.4rem)",
+    margin: "0.375rem 0 1.25rem",
+    lineHeight: 1.3,
+  };
 
-                {step === 3 && (
-                    <StepResultado
-                        selectedDomos={selectedDomos}
-                        industry={industry}
-                        includeAcomp={includeAcomp}
-                        onToggleAcomp={() => setIncludeAcomp((v) => !v)}
-                        onBack={goBack}
-                        onReset={reset}
-                    />
-                )}
-                </div>
+  const nextBtn: React.CSSProperties = {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 8,
+    background: ACCENT,
+    color: "#fff",
+    border: "none",
+    borderRadius: 8,
+    padding: "13px 28px",
+    fontWeight: 700,
+    fontSize: 15,
+    cursor: "pointer",
+    transition: "opacity 0.2s",
+    marginTop: "1.25rem",
+  };
+
+  return (
+    <div className="container-2200 bg-neutral-50 pt-30" id="cotizador">
+      <section className="pt-100 pb-100 rounded-5 mx-lg-3 mx-2 fix p-relative bg-neutral-0">
+        <div className="container">
+          {/* Header */}
+          <div className="row mb-60">
+            <div className="col-lg-8">
+              <span style={{ ...labelStyle }}>Cotizador</span>
+              <h2 style={{ color: "#fff", fontWeight: 700, fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)", marginTop: 8 }}>
+                ¿Qué necesita tu negocio?
+              </h2>
+              <p style={{ color: "rgba(255,255,255,0.5)", fontSize: 16, marginBottom: 0 }}>
+                Responde 4 preguntas y recibe tu cotización al instante.
+              </p>
             </div>
-        </section>
-    );
+          </div>
+
+          {/* Progress */}
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: "2rem", flexWrap: "wrap" }}>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <div key={n} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <StepDot n={n} current={step} done={n < step} />
+                {n < 5 && (
+                  <div style={{ width: 24, height: 1, background: n < step ? ACCENT : "rgba(255,255,255,0.1)" }} />
+                )}
+              </div>
+            ))}
+            <span style={{ color: "rgba(255,255,255,0.35)", fontSize: 12, marginLeft: 8 }}>
+              Paso {step} de 5
+            </span>
+          </div>
+
+          <div style={containerStyle}>
+
+            {/* ── Step 1 ── */}
+            {step === 1 && (
+              <>
+                <span style={labelStyle}>Paso 1 de 5</span>
+                <h3 style={titleStyle}>¿Qué tipo de negocio tienes?</h3>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 12 }}>
+                  {BUSINESS_TYPES.map((bt) => (
+                    <SelectCard key={bt.id} selected={businessType === bt.id} onClick={() => setBusinessType(bt.id)} center>
+                      <span style={{ fontSize: 42, lineHeight: 1, marginBottom: 10, display: "block" }}>{bt.icon}</span>
+                      <span style={{ color: "#fff", fontWeight: 700, fontSize: 14, display: "block", marginBottom: 4, lineHeight: 1.25 }}>{bt.label}</span>
+                      <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 11, display: "block", lineHeight: 1.4 }}>{bt.sub}</span>
+                    </SelectCard>
+                  ))}
+                </div>
+                <button
+                  style={{ ...nextBtn, opacity: canNext(1) ? 1 : 0.4 }}
+                  disabled={!canNext(1)}
+                  onClick={() => setStep(2)}
+                >
+                  Siguiente →
+                </button>
+              </>
+            )}
+
+            {/* ── Step 2 ── */}
+            {step === 2 && (
+              <>
+                <span style={labelStyle}>Paso 2 de 5</span>
+                <h3 style={titleStyle}>¿Qué te urge resolver más ahorita?</h3>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                  {URGENT_NEEDS.map((n) => (
+                    <SelectCard key={n.id} selected={urgentNeed === n.id} onClick={() => setUrgentNeed(n.id)}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 14, width: "100%" }}>
+                        <span style={{ fontSize: 30, flexShrink: 0 }}>{n.icon}</span>
+                        <div>
+                          <span style={{ color: "#fff", fontWeight: 600, fontSize: 14, display: "block", marginBottom: 2 }}>{n.label}</span>
+                          <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 12 }}>{n.sub}</span>
+                        </div>
+                      </div>
+                    </SelectCard>
+                  ))}
+                </div>
+                <div style={{ display: "flex", gap: 10, marginTop: "1.25rem" }}>
+                  <button style={{ ...nextBtn, background: "rgba(255,255,255,0.08)" }} onClick={() => setStep(1)}>← Atrás</button>
+                  <button style={{ ...nextBtn, opacity: canNext(2) ? 1 : 0.4 }} disabled={!canNext(2)} onClick={() => setStep(3)}>Siguiente →</button>
+                </div>
+              </>
+            )}
+
+            {/* ── Step 3 ── */}
+            {step === 3 && (
+              <>
+                <span style={labelStyle}>Paso 3 de 5</span>
+                <h3 style={titleStyle}>¿Qué tan lista está tu marca?</h3>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                  {BRAND_STATUS.map((b) => (
+                    <SelectCard key={b.id} selected={brandStatus === b.id} onClick={() => setBrandStatus(b.id)}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 14, width: "100%" }}>
+                        <span style={{ fontSize: 30, flexShrink: 0 }}>{b.icon}</span>
+                        <div>
+                          <span style={{ color: "#fff", fontWeight: 600, fontSize: 14, display: "block", marginBottom: 2 }}>{b.label}</span>
+                          <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 12 }}>{b.sub}</span>
+                        </div>
+                      </div>
+                    </SelectCard>
+                  ))}
+                </div>
+                <div style={{ display: "flex", gap: 10, marginTop: "1.25rem" }}>
+                  <button style={{ ...nextBtn, background: "rgba(255,255,255,0.08)" }} onClick={() => setStep(2)}>← Atrás</button>
+                  <button style={{ ...nextBtn, opacity: canNext(3) ? 1 : 0.4 }} disabled={!canNext(3)} onClick={() => setStep(4)}>Siguiente →</button>
+                </div>
+              </>
+            )}
+
+            {/* ── Step 4 ── */}
+            {step === 4 && (
+              <>
+                <span style={labelStyle}>Paso 4 de 5</span>
+                <h3 style={titleStyle}>Elige lo que tu negocio necesita</h3>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                  {PLAN_CARDS.map((pc) => (
+                    <SelectCard key={pc.id} selected={plan === pc.id} onClick={() => handleSelectPlan(pc.id)}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 14, width: "100%" }}>
+                        <span style={{ fontSize: 28, flexShrink: 0 }}>{pc.icon}</span>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
+                            <span style={{ color: "#fff", fontWeight: 700, fontSize: 14 }}>{pc.label}</span>
+                            {pc.price && (
+                              <span style={{ color: ACCENT, fontWeight: 700, fontSize: 13, whiteSpace: "nowrap", flexShrink: 0 }}>{pc.price}</span>
+                            )}
+                          </div>
+                          <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 12, display: "block", marginTop: 2 }}>{pc.desc}</span>
+                          {pc.delivery && (
+                            <span style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", display: "block", marginTop: 2 }}>Entrega: {pc.delivery}</span>
+                          )}
+                        </div>
+                      </div>
+                    </SelectCard>
+                  ))}
+                </div>
+                {plan === "ayuda" && resolvedPlan && (
+                  <div style={{ marginTop: "1rem", padding: "0.75rem 1rem", background: ACCENT_BG, borderRadius: 8, border: BORDER_ACTIVE }}>
+                    <span style={{ color: ACCENT, fontWeight: 700, fontSize: 13 }}>
+                      Te recomendamos: {PLAN_CARDS.find((p) => p.id === resolvedPlan)?.label}
+                    </span>
+                    <span style={{ color: "rgba(255,255,255,0.5)", fontSize: 12, display: "block", marginTop: 2 }}>
+                      Basado en tu necesidad principal
+                    </span>
+                  </div>
+                )}
+                <div style={{ display: "flex", gap: 10, marginTop: "1.25rem" }}>
+                  <button style={{ ...nextBtn, background: "rgba(255,255,255,0.08)" }} onClick={() => setStep(3)}>← Atrás</button>
+                  <button style={{ ...nextBtn, opacity: canNext(4) ? 1 : 0.4 }} disabled={!canNext(4)} onClick={() => setStep(5)}>Ver mi cotización →</button>
+                </div>
+              </>
+            )}
+
+            {/* ── Step 5 ── */}
+            {step === 5 && (
+              <>
+                <span style={labelStyle}>Paso 5 de 5 — Tu cotización</span>
+                <h3 style={titleStyle}>Tu cotización está lista</h3>
+
+                {/* Summary */}
+                <div style={{ background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: "1rem 1.25rem", marginBottom: "1.5rem" }}>
+                  {[
+                    { lbl: "Negocio", val: BUSINESS_TYPES.find((b) => b.id === businessType)?.label },
+                    { lbl: "Necesidad principal", val: URGENT_NEEDS.find((n) => n.id === urgentNeed)?.label },
+                    { lbl: "Marca", val: BRAND_STATUS.find((b) => b.id === brandStatus)?.label },
+                    { lbl: "Plan", val: PLAN_CARDS.find((p) => p.id === resolvedPlan)?.label },
+                    { lbl: "Inversión", val: PLAN_CARDS.find((p) => p.id === resolvedPlan)?.price },
+                  ].map(({ lbl, val }) => val ? (
+                    <div key={lbl} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "6px 0", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+                      <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 13 }}>{lbl}</span>
+                      <span style={{ color: "#fff", fontWeight: 600, fontSize: 13, textAlign: "right" }}>{val}</span>
+                    </div>
+                  ) : null)}
+                </div>
+
+                {/* Name + Phone inputs */}
+                <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: "1.5rem" }}>
+                  <div>
+                    <label style={{ ...labelStyle, display: "block", marginBottom: 6 }}>Tu nombre</label>
+                    <input
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Nombre completo"
+                      style={{
+                        width: "100%",
+                        background: CARD_BG,
+                        border: BORDER,
+                        borderRadius: 8,
+                        padding: "12px 14px",
+                        color: "#fff",
+                        fontSize: 14,
+                        outline: "none",
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ ...labelStyle, display: "block", marginBottom: 6 }}>Tu WhatsApp</label>
+                    <input
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+52 1 55 1234 5678"
+                      style={{
+                        width: "100%",
+                        background: CARD_BG,
+                        border: BORDER,
+                        borderRadius: 8,
+                        padding: "12px 14px",
+                        color: "#fff",
+                        fontSize: 14,
+                        outline: "none",
+                      }}
+                    />
+                  </div>
+                </div>
+
+                {/* Action buttons */}
+                <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                  <button
+                    style={{ ...nextBtn, background: "rgba(255,255,255,0.08)" }}
+                    onClick={() => printQuote(waState)}
+                  >
+                    Descargar PDF
+                  </button>
+                  <a
+                    href={`https://wa.me/${WA_NUMBER}?text=${buildWAMessage(waState)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ ...nextBtn, textDecoration: "none", opacity: name && phone ? 1 : 0.5, pointerEvents: name && phone ? "auto" : "none" }}
+                  >
+                    Enviar por WhatsApp →
+                  </a>
+                </div>
+                <button
+                  style={{ ...labelStyle, marginTop: "1rem", background: "none", border: "none", cursor: "pointer", display: "block" }}
+                  onClick={() => { setStep(1); setBusinessType(""); setUrgentNeed(""); setBrandStatus(""); setPlan(""); setResolvedPlan(""); setName(""); setPhone(""); }}
+                >
+                  Empezar de nuevo
+                </button>
+              </>
+            )}
+
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }

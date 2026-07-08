@@ -157,12 +157,13 @@ function AnchorSwap({ href, label, external }: { href: string; label: string; ex
   return (
     <a
       href={href}
-      className="at-link-swap"
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
     >
-      <span className="text-1">{label}</span>
-      <span className="text-2">{label}</span>
+      <span className="at-link-swap">
+        <span className="text-1">{label}</span>
+        <span className="text-2">{label}</span>
+      </span>
     </a>
   );
 }
@@ -174,7 +175,7 @@ export default function MainMenu() {
         <AnchorSwap href="#precios" label="Precios" />
       </li>
       <li>
-        <AnchorSwap href="#clientes" label="Clientes" />
+        <AnchorSwap href="#cotizador" label="Cotizador" />
       </li>
       <li>
         <AnchorSwap

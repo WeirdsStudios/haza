@@ -8,6 +8,7 @@ type ScrollSmootherInstance = {
     config?: { speed?: unknown; lag?: unknown; effectsPadding?: number; refresh?: boolean },
   ) => unknown;
   refresh?: (safe?: boolean) => void;
+  scrollTo?: (target: Element | string | number, smooth?: boolean, position?: string) => void;
 };
 type TimelineInstance = { kill?: () => void };
 
@@ -79,6 +80,16 @@ export default function SmoothScrollEffect() {
         });
         // Expose smoother globally so MainLayout hash-link handler can use scrollTo
         (window as unknown as Record<string, unknown>).__gsapSmoother = scrollSmootherRef.current;
+        // Scroll to hash captured in main.tsx once layout is stable
+        const _ih = (window as unknown as Record<string, unknown>).__initialHash as string | undefined;
+        if (_ih && _ih.length > 1) {
+          delete (window as unknown as Record<string, unknown>).__initialHash;
+          setTimeout(() => {
+            if (!mounted) return;
+            const _t = document.querySelector(_ih);
+            if (_t) scrollSmootherRef.current?.scrollTo?.(_t, false);
+          }, 600);
+        }
       }
 
       if (!mounted) return;

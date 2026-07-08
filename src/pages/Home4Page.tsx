@@ -8,13 +8,14 @@ import Section6 from "@/shared/sections/index-4/Section6";
 import Section7 from "@/shared/sections/index-4/Section7";
 import Section8 from "@/shared/sections/index-4/Section8";
 import Section9 from "@/shared/sections/index-4/Section9";
+import FloatingButtons from "@/shared/elements/FloatingButtons";
 
 export default function Home4Page() {
   return (
     <>
       <PageMeta
         title="Haza Munguia — Sitio web para tu negocio desde $5,499 MXN"
-        description="Diseño mobile-first, cotizador en línea y SEO básico incluidos. Entrega en 7-9 días. Sin sorpresas de precio. CDMX, México."
+        description="Diseño mobile-first, cotizador en línea y SEO básico incluidos. Entrega en 3 semanas. Sin sorpresas de precio. CDMX, México."
       />
       <Section1 />
       <CotizadorSection />
@@ -25,6 +26,7 @@ export default function Home4Page() {
       <Section7 />
       <Section8 />
       <Section9 />
+      <FloatingButtons />
     </>
   );
 }

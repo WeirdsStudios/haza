@@ -1,11 +1,15 @@
-// Home 4 Section 3 - Precios (Plan Negocio + Plan Tienda)
+// Home 4 Section 3 - Precios (4 planes + mantenimiento)
 import RevealText from "@/shared/effects/RevealText";
+import { CLIENTES_NEGOCIO, CLIENTES_TIENDA } from "@/hm/clientes-config";
 
 const WA_NUMBER = "5215612934010";
 
 function waLink(msg: string) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
+
+const DEMO_APP_URL = "#"; // TODO: reemplazar cuando exista el sitio real
+const DEMO_MEDIDA_URL = "#"; // TODO: reemplazar cuando exista el sitio real
 
 const CHECK = (
   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
@@ -26,7 +30,7 @@ const PLAN_NEGOCIO_FEATURES = [
   "Cotizador interactivo (resumen + PDF + botón de WhatsApp)",
   "SEO básico + guía de configuración de Google Business Profile",
   "Diseño mobile-first optimizado para celular",
-  "Entrega en 7-9 días",
+  "Entrega en 3 semanas",
 ];
 
 const PLAN_TIENDA_FEATURES = [
@@ -35,25 +39,86 @@ const PLAN_TIENDA_FEATURES = [
   "Pasarela de pago en línea — Mercado Pago",
   "Control de inventario y stock básico",
   "Confirmación de pedido automática",
-  "Entrega en 10-14 días",
+  "Entrega en 3-4 semanas",
 ];
+
+const PLAN_APP_FEATURES = [
+  "Sistema de reservas automáticas (citas, turnos, clases)",
+  "Control de inventario en tiempo real",
+  "Panel multi-usuario para tu equipo",
+  "App nativa (iOS + Android) o web app instalable (PWA)",
+  "Integraciones con WhatsApp, Google Calendar y más",
+  "Entrega en 4-6 semanas",
+];
+
+const PLAN_MEDIDA_FEATURES = [
+  "Levantamiento de requerimientos personalizado",
+  "Arquitectura diseñada para tu operación específica",
+  "Cualquier integración que tu negocio necesite",
+  "Capacitación completa del equipo",
+  "Soporte prioritario durante 3 meses",
+  "Tiempo de entrega: definido en la llamada inicial",
+];
+
+function ClientChips({ clientes }: { clientes: typeof CLIENTES_NEGOCIO }) {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: "1rem" }}>
+      {clientes.map((c) => (
+        <a
+          key={c.nombre}
+          href={c.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={c.desc}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 4,
+            fontSize: 11,
+            fontWeight: 600,
+            color: "#FF6530",
+            background: "rgba(255,101,48,0.08)",
+            border: "1px solid rgba(255,101,48,0.2)",
+            borderRadius: 20,
+            padding: "3px 10px",
+            textDecoration: "none",
+            transition: "background 0.15s",
+          }}
+          onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(255,101,48,0.16)"; }}
+          onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(255,101,48,0.08)"; }}
+        >
+          {c.nombre} ↗
+        </a>
+      ))}
+      <span style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", alignSelf: "center" }}>clientes reales</span>
+    </div>
+  );
+}
 
 function PlanCard({
   badge,
   name,
   price,
+  delivery,
+  priceUnit,
   features,
   cta,
   waMsg,
   highlighted,
+  demoUrl,
+  clientChips,
 }: {
   badge?: string;
   name: string;
   price: string;
+  delivery: string;
+  priceUnit?: string;
   features: string[];
   cta: string;
   waMsg: string;
   highlighted?: boolean;
+  demoUrl?: string;
+  clientChips?: typeof CLIENTES_NEGOCIO;
 }) {
   return (
     <div
@@ -89,13 +154,13 @@ function PlanCard({
         </div>
       )}
 
-      <div style={{ marginBottom: "1.25rem", marginTop: badge ? "0.5rem" : 0 }}>
+      <div style={{ marginBottom: "1rem", marginTop: badge ? "0.5rem" : 0 }}>
         <h5
           style={{
             color: highlighted ? "#fff" : "#111",
             fontWeight: 700,
             fontSize: 18,
-            marginBottom: "0.5rem",
+            marginBottom: "0.375rem",
           }}
         >
           {name}
@@ -105,17 +170,22 @@ function PlanCard({
             style={{
               color: highlighted ? "#fff" : "#111",
               fontWeight: 800,
-              fontSize: "clamp(2rem, 5vw, 2.8rem)",
+              fontSize: "clamp(1.6rem, 4vw, 2.4rem)",
               lineHeight: 1,
             }}
           >
             {price}
           </span>
           <span style={{ color: highlighted ? "rgba(255,255,255,0.45)" : "#999", fontSize: 13, marginBottom: 4 }}>
-            MXN · pago único
+            {priceUnit ?? "MXN · pago único"}
           </span>
         </div>
+        <div style={{ fontSize: 12, color: highlighted ? "rgba(255,255,255,0.4)" : "#888", marginTop: 2 }}>
+          Entrega: {delivery}
+        </div>
       </div>
+
+      {clientChips && <ClientChips clientes={clientChips} />}
 
       <ul className="list-unstyled m-0 mb-4 flex-grow-1" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {features.map((f, i) => (
@@ -128,30 +198,56 @@ function PlanCard({
         ))}
       </ul>
 
-      <a
-        href={waLink(waMsg)}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 8,
-          background: "#FF6530",
-          color: "#fff",
-          borderRadius: 8,
-          padding: "13px 20px",
-          fontWeight: 700,
-          fontSize: 15,
-          textDecoration: "none",
-          transition: "opacity 0.2s",
-        }}
-        onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
-        onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
-      >
-        {WA_ICON}
-        {cta}
-      </a>
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <a
+          href={waLink(waMsg)}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 8,
+            background: "#FF6530",
+            color: "#fff",
+            borderRadius: 8,
+            padding: "13px 20px",
+            fontWeight: 700,
+            fontSize: 15,
+            textDecoration: "none",
+            transition: "opacity 0.2s",
+          }}
+          onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
+          onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+        >
+          {WA_ICON}
+          {cta}
+        </a>
+        {demoUrl && demoUrl !== "#" && (
+          <a
+            href={demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 8,
+              background: "transparent",
+              color: highlighted ? "rgba(255,255,255,0.5)" : "#888",
+              border: highlighted ? "1px solid rgba(255,255,255,0.12)" : "1px solid #ddd",
+              borderRadius: 8,
+              padding: "11px 20px",
+              fontWeight: 600,
+              fontSize: 13,
+              textDecoration: "none",
+              transition: "opacity 0.2s",
+            }}
+          >
+            Ver demo →
+          </a>
+        )}
+      </div>
     </div>
   );
 }
@@ -181,7 +277,7 @@ export default function Section3() {
               </span>
               <h3 className="reveal-text mb-0">
                 <RevealText>
-                  Tu sitio web listo en días. Precio claro desde el primer mensaje.
+                  Tu sitio web listo en semanas. Precio claro desde el primer mensaje.
                 </RevealText>
               </h3>
             </div>
@@ -242,26 +338,56 @@ export default function Section3() {
             </a>
           </div>
 
-          {/* ── Plan cards ── */}
-          <div className="row g-4">
-            <div className="col-lg-6">
+          {/* ── Plan Negocio + Plan Tienda ── */}
+          <div className="row g-4 mb-4">
+            <div className="col-lg-6 at_fade_anim" data-fade-from="bottom" data-delay="0.1">
               <PlanCard
                 badge="IDEAL PARA LA MAYORÍA"
                 name="Plan Negocio"
                 price="$5,499"
+                delivery="3 semanas"
                 features={PLAN_NEGOCIO_FEATURES}
                 cta="Empezar por WhatsApp"
                 waMsg="Hola, me interesa el Plan Negocio ($5,499 MXN). ¿Cuándo podemos hablar?"
                 highlighted
+                clientChips={CLIENTES_NEGOCIO}
               />
             </div>
-            <div className="col-lg-6">
+            <div className="col-lg-6 at_fade_anim" data-fade-from="bottom" data-delay="0.2">
               <PlanCard
                 name="Plan Tienda"
                 price="$8,999"
+                delivery="3-4 semanas"
                 features={PLAN_TIENDA_FEATURES}
                 cta="Empezar por WhatsApp"
                 waMsg="Hola, me interesa el Plan Tienda ($8,999 MXN). ¿Cuándo podemos hablar?"
+                clientChips={CLIENTES_TIENDA}
+              />
+            </div>
+          </div>
+
+          {/* ── Plan App + Plan Medida ── */}
+          <div className="row g-4">
+            <div className="col-lg-6 at_fade_anim" data-fade-from="bottom" data-delay="0.1">
+              <PlanCard
+                name="Plan App"
+                price="desde $28,000"
+                delivery="4-6 semanas"
+                features={PLAN_APP_FEATURES}
+                cta="Agendar llamada"
+                waMsg="Hola, me interesa el Plan App (desde $28,000 MXN). ¿Podemos agendar una llamada?"
+                demoUrl={DEMO_APP_URL}
+              />
+            </div>
+            <div className="col-lg-6 at_fade_anim" data-fade-from="bottom" data-delay="0.2">
+              <PlanCard
+                name="100% a la Medida"
+                price="desde $60,000"
+                delivery="Definido en llamada"
+                features={PLAN_MEDIDA_FEATURES}
+                cta="Agendar llamada"
+                waMsg="Hola, me interesa un proyecto 100% a la medida (desde $60,000 MXN). ¿Podemos hablar?"
+                demoUrl={DEMO_MEDIDA_URL}
               />
             </div>
           </div>
@@ -274,32 +400,58 @@ export default function Section3() {
               border: "1px solid rgba(0,0,0,0.08)",
               borderRadius: 10,
               padding: "1.25rem 1.75rem",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              flexWrap: "wrap",
-              gap: "0.75rem",
             }}
           >
-            <div>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.75rem", marginBottom: "0.75rem" }}>
               <span style={{ fontWeight: 700, fontSize: 15, color: "#111" }}>Mantenimiento mensual</span>
-              <span style={{ color: "#555", fontSize: 14, marginLeft: 10 }}>
-                $399 MXN/mes — hosting, dominio, cambios menores de contenido y soporte por WhatsApp.
+              <span
+                style={{
+                  background: "rgba(0,0,0,0.06)",
+                  color: "#555",
+                  fontSize: 12,
+                  fontWeight: 600,
+                  padding: "4px 12px",
+                  borderRadius: 20,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                Opcional
               </span>
             </div>
-            <span
-              style={{
-                background: "rgba(0,0,0,0.06)",
-                color: "#555",
-                fontSize: 12,
-                fontWeight: 600,
-                padding: "4px 12px",
-                borderRadius: 20,
-                whiteSpace: "nowrap",
-              }}
-            >
-              Opcional
-            </span>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+              <div
+                style={{
+                  flex: "1 1 200px",
+                  background: "#fff",
+                  border: "1px solid #e5e5e5",
+                  borderRadius: 8,
+                  padding: "0.875rem 1rem",
+                }}
+              >
+                <div style={{ fontWeight: 700, fontSize: 14, color: "#111", marginBottom: 4 }}>
+                  Esencial — $399/mes
+                </div>
+                <div style={{ color: "#555", fontSize: 13, lineHeight: 1.5 }}>
+                  Hosting, dominio, cambios menores de contenido y soporte por WhatsApp.
+                </div>
+              </div>
+              <div
+                style={{
+                  flex: "1 1 200px",
+                  background: "#fff",
+                  border: "1px solid #e5e5e5",
+                  borderRadius: 8,
+                  padding: "0.875rem 1rem",
+                }}
+              >
+                <div style={{ fontWeight: 700, fontSize: 14, color: "#111", marginBottom: 4 }}>
+                  Prioritario — $799/mes
+                </div>
+                <div style={{ color: "#555", fontSize: 13, lineHeight: 1.5 }}>
+                  Todo el Esencial + cambios de diseño, prioridad de atención y respuesta en 24h.
+                </div>
+              </div>
+            </div>
           </div>
 
         </div>

@@ -25,7 +25,7 @@ const CARDS_IMGS = [
     "/assets/imgs/pages/img-75.webp",
 ];
 
-const TAGS = ["Diseño Web", "Precio desde $5,499", "Entrega en 7-9 días", "Cotizador incluido"];
+const TAGS = ["Diseño Web", "Precio desde $5,499", "Entrega en 3 semanas", "Cotizador incluido"];
 
 const FOOTER_NAV = [
     { label: "Plan Negocio ↗", href: "#precios" },
@@ -43,16 +43,19 @@ function AtBtn({
     children: React.ReactNode;
     className?: string;
 }) {
-    const cls = `at-btn text-white rounded-0 ${className}`.trim();
+    const cls = `at-btn text-white rounded-3 ${className}`.trim();
+    const hoverIn = (e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(0,0,0,0.45)'; };
+    const hoverOut = (e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; };
     const inner = <><span>{children}</span><i>{ARROW_SVG}{ARROW_SVG}</i></>;
+    const baseStyle: React.CSSProperties = { transition: 'transform 0.18s ease, box-shadow 0.18s ease' };
     if (href.startsWith("http") || href.startsWith("#")) {
         return (
-            <a href={href} className={cls} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>
+            <a href={href} className={cls} style={baseStyle} onMouseEnter={hoverIn} onMouseLeave={hoverOut} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>
                 {inner}
             </a>
         );
     }
-    return <Link to={href} className={cls}>{inner}</Link>;
+    return <Link to={href} className={cls} style={baseStyle} onMouseEnter={hoverIn as never} onMouseLeave={hoverOut as never}>{inner}</Link>;
 }
 
 function AtBtnBorder({ href, label }: { href: string; label: string }) {
@@ -95,7 +98,7 @@ export default function Section1() {
                                     [ Sitios web para negocios ]
                                 </span>
                             </div>
-                            <div className="col-xxl-5 col-lg-5 mb-5 mb-lg-0 pe-xxl-5">
+                            <div className="col-xxl-5 col-lg-5 mb-5 mb-lg-0 pe-xxl-5 at_fade_anim" data-fade-from="bottom" data-delay="0.1">
                                 <h4 className="sec-1-home-4__headline fw-600 text-white mb-3 lh-1">
                                     Construimos software a medida para empresas que ya operan y quieren escalar.
                                 </h4>
@@ -126,7 +129,7 @@ export default function Section1() {
                                         </div>
                                     ))}
                                 </div>
-                                <div className="sec-1-home-4__tags d-flex flex-wrap gap-3 mt-40">
+                                <div className="sec-1-home-4__tags d-flex flex-wrap gap-3 mt-40 at_fade_anim" data-fade-from="bottom" data-delay="0.3">
                                     {TAGS.map((tag, i) => (
                                         <Link key={i} to="#" className="sec-1-home-4__tag">
                                             {tag}
