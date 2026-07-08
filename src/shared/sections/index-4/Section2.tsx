@@ -113,7 +113,7 @@ const SERVICES = [
 
 export default function Section2() {
     return (
-        <div style={{ background: '#0a0a0a' }}>
+        <div id="servicios" style={{ background: '#0a0a0a' }}>
             <section className="sec-2-home-4 portfolio-area pt-80 pb-80 fix">
                 <div className="container">
                     <div className="row pb-60">

@@ -77,7 +77,7 @@ const TESTIMONIALS = [
 
 export default function Section7() {
     return (
-        <section className="home-4-section-7 p-relative bg-neutral-50">
+        <section id="testimonios" className="home-4-section-7 p-relative bg-neutral-50">
             <div className="container">
                 <div className="row g-2">
                     {/* header panel */}

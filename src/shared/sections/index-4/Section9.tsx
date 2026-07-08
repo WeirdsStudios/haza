@@ -8,7 +8,7 @@ const BULLETS = [
 
 export default function Section9() {
     return (
-        <section className="pt-120 pb-120 bg-neutral-50">
+        <section id="chat" className="pt-120 pb-120 bg-neutral-50">
             <div className="container">
                 <div className="row g-5 align-items-center" style={{ minHeight: 500 }}>
                     {/* Left column */}

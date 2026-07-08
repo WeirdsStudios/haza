@@ -59,7 +59,7 @@ const ARTICLES = [
 
 export default function Section8() {
     return (
-        <section className="home-4-section-8 bg-cover pt-120 pb-120">
+        <section id="blog" className="home-4-section-8 bg-cover pt-120 pb-120">
             <div className="container">
                 <div className="row align-items-end mb-50">
                     <div className="col-lg-3">

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { MessageCircle, ClipboardList } from "lucide-react";
 import { ChatWidget } from "@/shared/elements/ChatWidget";
 
@@ -40,7 +41,10 @@ export default function FloatingButtons() {
     boxShadow: "0 4px 16px rgba(0,0,0,0.35)",
   };
 
-  return (
+  // createPortal saca el componente del #smooth-content para que position:fixed
+  // funcione correctamente — GSAP ScrollSmoother aplica transform al wrapper
+  // y eso rompe position:fixed en descendientes.
+  return createPortal(
     <>
       {/* Chat overlay */}
       {chatOpen && (
@@ -112,6 +116,7 @@ export default function FloatingButtons() {
           <span>Cotizar</span>
         </button>
       </div>
-    </>
+    </>,
+    document.body
   );
 }

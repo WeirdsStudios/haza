@@ -4,23 +4,24 @@
 
 ## Página principal (Home4Page)
 
-| Qué ves en el sitio | Archivo(s) | Qué contiene |
-|---|---|---|
-| **Header / Navegación** | `src/shared/header/Header4.tsx` | Logo, links de nav (Precios, Cotizador, WhatsApp), menú móvil |
-| **Nav items (texto y hrefs)** | `src/shared/MainMenu.tsx` | 3 ítems: Precios `#precios`, Cotizador `#cotizador`, WhatsApp externo |
-| **Hero — sección 1** | `src/shared/sections/index-4/Section1.tsx` | Tagline, headline, subtítulo, 2 botones CTA, 3 imágenes, 4 etiquetas de servicio |
-| **Cotizador — 5 pasos** | `src/shared/sections/index-4/CotizadorSection.tsx` | Preguntas, opciones (FA icons), lógica de recomendación, resumen, PDF, link WA |
-| **Servicios — sección 2** | `src/shared/sections/index-4/Section2.tsx` | 3 stats, 4 tarjetas de servicio (Diseño Web, Cotizador, SEO Local, Tienda), botón |
-| **Precios — 4 planes** | `src/shared/sections/index-4/Section3.tsx` | 4 tarjetas de plan, banner de oferta, mantenimiento; datos vienen de la misma sección |
-| **Datos de clientes en precios** | `src/hm/clientes-config.ts` | Greek Gym, Las Frescas — nombre, link, descripción por plan |
-| **Demos en vivo — sección 4** | `src/shared/sections/index-4/Section4.tsx` | 5 tarjetas demo, bloque "Plan App desde $28k", lista "Lo que te llevas" |
-| **Quién soy — sección 6** | `src/shared/sections/index-4/Section6.tsx` | Foto, nombre, cargo, bio, habilidades, counters |
-| **Testimonios — sección 7** | `src/shared/sections/index-4/Section7.tsx` | Reseñas de clientes (texto + rating), fondo con imagen |
-| **Blog / Artículos — sección 8** | `src/shared/sections/index-4/Section8.tsx` | 4 tarjetas de artículos, links al blog |
-| **Chatbot — sección 9** | `src/shared/sections/index-4/Section9.tsx` | Chat por reglas, bienvenida, bullets de contexto |
-| **Footer** | `src/shared/footer/Footer1.tsx` | Logo, links, contacto (email + WA), copyright |
-| **Botones flotantes (bottom-right)** | `src/shared/elements/FloatingButtons.tsx` | "Cotizar" (scroll a #cotizador) + "WhatsApp" — aparecen 1.8s tras carga |
-| **Banner PWA instalación** | `src/shared/elements/PwaInstallBanner.tsx` | iOS vs Android — detecta si ya está instalado |
+| Qué ves en el sitio | Archivo(s) | ID de scroll | Qué contiene |
+|---|---|---|---|
+| **Header / Navegación** | `src/shared/header/Header4.tsx` | — | Logo haza.help, nav con 9 secciones (desktop), botón WhatsApp, hamburguesa mobile |
+| **Nav items (texto y hrefs)** | `src/shared/MainMenu.tsx` | — | 9 ítems: Inicio, Servicios, Precios, Cotizador, Ejemplos, Quién soy, Testimonios, Blog, Chat |
+| **Hero — sección 1** | `src/shared/sections/index-4/Section1.tsx` | `#inicio` / `#cotizador` | Tagline, headline, subtítulo, 2 botones CTA, cotizador embebido en columna derecha |
+| **Cotizador embebido** | `src/shared/sections/index-4/CotizadorSection.tsx` (export `CotizadorWizard`) | `#cotizador` | Wizard de 5 pasos dentro del hero; también existe como sección autónoma (export default) |
+| **Servicios — sección 2** | `src/shared/sections/index-4/Section2.tsx` | `#servicios` | 3 stats, 4 tarjetas de servicio, botón |
+| **Precios — 4 planes** | `src/shared/sections/index-4/Section3.tsx` | `#precios` | 4 tarjetas de plan, banner de oferta, mantenimiento |
+| **Datos de clientes en precios** | `src/hm/clientes-config.ts` | — | Greek Gym, Las Frescas — nombre, link, descripción por plan |
+| **Ejemplos / Demos — sección 4** | `src/shared/sections/index-4/Section4.tsx` | `#demos` | 5 tarjetas demo por industria + tarjeta "100% a la Medida" + tarjeta PWA install/uninstall |
+| **Quién está detrás — sección 6** | `src/shared/sections/index-4/Section6.tsx` | `#quien` | Foto, nombre, cargo, bio, habilidades, counter "10+ años", bloque "Lo que te llevas" (4 checks) |
+| **Testimonios — sección 7** | `src/shared/sections/index-4/Section7.tsx` | `#testimonios` | Reseñas de clientes (texto + rating), fondo con imagen |
+| **Blog / Artículos — sección 8** | `src/shared/sections/index-4/Section8.tsx` | `#blog` | 4 tarjetas de artículos, links al blog |
+| **Chat — sección 9** | `src/shared/sections/index-4/Section9.tsx` | `#chat` | Chatbot por reglas (ChatWidget), bullets de contexto |
+| **Footer** | `src/shared/footer/Footer1.tsx` | — | Logo, links, contacto (email + WA), copyright |
+| **Botones flotantes (bottom-right)** | `src/shared/elements/FloatingButtons.tsx` | — | "Chat" (abre ChatWidget overlay) + "Cotizar" (scroll a #cotizador). **Usan createPortal para salir del smooth-wrapper de GSAP.** |
+| **Widget de chat reutilizable** | `src/shared/elements/ChatWidget.tsx` | — | Lógica y UI del chatbot; acepta prop `onClose` para uso como overlay |
+| **Banner PWA instalación** | `src/shared/elements/PwaInstallBanner.tsx` | — | iOS vs Android — detecta si ya está instalado; también aparece en tarjeta PWA de Section4 |
 
 ## Datos y configuración
 
@@ -54,7 +55,17 @@
 
 ## Reglas de código importantes
 
-- **Íconos**: SIEMPRE Font Awesome Pro 6 Light (`fa-light fa-<nombre>`). La hoja de estilos está cargada en `index.html`. NUNCA emojis.
+- **Íconos**: SIEMPRE Lucide React (`import { NombreIcono } from "lucide-react"`). NUNCA Font Awesome ni emojis.
 - **Precios y plazos de entrega**: edítalos en `src/hm/precios-config.ts` (fuente de verdad) y en `src/shared/sections/index-4/Section3.tsx` (renderizado). Verificar consistencia con `index.html` (JSON-LD) al cambiar.
 - **URLs de demos pendientes**: `DEMO_APP_URL = "#"` y `DEMO_MEDIDA_URL = "#"` en `Section3.tsx` y `precios-config.ts` — reemplazar cuando existan los sitios reales.
-- **Número de WhatsApp**: `5215612934010` — aparece en `MainMenu.tsx`, `Section1.tsx`, `Section3.tsx`, `Section4.tsx`, `FloatingButtons.tsx`, `chatbot-data.ts`.
+- **Número de WhatsApp**: `5215612934010` — aparece en `MainMenu.tsx`, `Section1.tsx`, `Section3.tsx`, `Section4.tsx`, `chatbot-data.ts`, `Header4.tsx`.
+- **Botones flotantes**: usan `createPortal(content, document.body)` para salir del `#smooth-content` y que `position:fixed` funcione con GSAP ScrollSmoother.
+- **IDs de scroll**: ver tabla de secciones arriba. Agregar `id="X"` al elemento raíz de cualquier nueva sección y el link correspondiente en `MainMenu.tsx`.
+
+## Componentes eliminados o fusionados en esta sesión
+
+- **Topbar.tsx** (`src/shared/header/Topbar.tsx`): ya no se usa en Header4 — tenía datos placeholder del template (dirección de París). El archivo existe pero no se importa.
+- **Sección "Proyecto a Medida" independiente**: fusionada como tarjeta dentro de Section4.
+- **Bloque "Lo que te llevas" en Section4**: movido a Section6 (Quién está detrás).
+- **Bloque editorial "¿Tu operación necesita más...?"**: reemplazado por tarjeta en grid.
+- **FOOTER_NAV en Section1**: eliminado (era la franja de 4 atajos al fondo del hero).
