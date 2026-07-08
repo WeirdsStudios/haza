@@ -174,7 +174,7 @@ export default function MainMenu() {
         <AnchorSwap href="#precios" label="Precios" />
       </li>
       <li>
-        <AnchorSwap href="#portafolio" label="Portafolio" />
+        <AnchorSwap href="#clientes" label="Clientes" />
       </li>
       <li>
         <AnchorSwap

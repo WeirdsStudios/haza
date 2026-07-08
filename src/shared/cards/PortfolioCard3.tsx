@@ -21,6 +21,16 @@ export type PortfolioCard3Props = {
     linkLabel?: string;
 };
 
+function CardLink({ to, className, children }: { to: string; className?: string; children: React.ReactNode }) {
+    if (to.startsWith("http") || to.startsWith("//")) {
+        return <a href={to} className={className} target="_blank" rel="noopener noreferrer">{children}</a>;
+    }
+    if (to.startsWith("#")) {
+        return <a href={to} className={className}>{children}</a>;
+    }
+    return <Link to={to} className={className}>{children}</Link>;
+}
+
 export default function PortfolioCard3({
     classList = "",
     category = "",
@@ -41,14 +51,14 @@ export default function PortfolioCard3({
         >
             <div className="card_case__studies-card card_case__studies-card--overlay">
                 <div className="card_case__studies-visual">
-                    <Link to={link}>
+                    <CardLink to={link}>
                         <img
                             src={img}
                             alt={title}
                             width={600}
                             height={400}
                             className="w-100 h-100 img-cover" loading="lazy" />
-                    </Link>
+                    </CardLink>
                     <div className="card_case__studies-metric-overlay">
                         <h4 className="card_case__studies-metric-value mb-0">
                             {Number.isNaN(Number(metricValue)) ? (
@@ -65,20 +75,20 @@ export default function PortfolioCard3({
                     </div>
                     <div className="card_case__studies-tags-overlay">
                         {tags.map((tag) => (
-                            <Link key={tag} to="#" className="card_case__studies-tag">
+                            <span key={tag} className="card_case__studies-tag">
                                 {tag}
-                            </Link>
+                            </span>
                         ))}
                     </div>
                 </div>
                 <div className="card_case__studies-footer mt-10">
                     <h5 className="card_case__studies-footer-title">
-                        <Link to={link}>{title}</Link>
+                        <CardLink to={link}>{title}</CardLink>
                     </h5>
-                    <Link to={link} className="card_case__studies-link text-white">
+                    <CardLink to={link} className="card_case__studies-link text-white">
                         <span className="text-white text-nowrap">{linkLabel}</span>
                         {PLUS_ICON}
-                    </Link>
+                    </CardLink>
                 </div>
             </div>
         </div>

@@ -2,8 +2,14 @@ import { Link } from "react-router-dom";
 import PortfolioCard3 from "@/shared/cards/PortfolioCard3";
 import OdometerCounter from "@/shared/elements/OdometerCounter";
 import RevealText from "@/shared/effects/RevealText";
+import PwaInstallBanner from "@/shared/elements/PwaInstallBanner";
 
-// Home 4 Section 4 - Case Studies + Award + Trusted by
+// Home 4 Section 4 - Case Studies + Clientes + App + Lo que te llevas
+
+// TAREA 5: placeholder URL for the App demo — replace before publishing
+const DEMO_CLINICA_URL = "#"; // TODO: reemplazar con URL real antes de publicar
+
+const WA_APP = "https://wa.me/5215612934010?text=Hola%2C+me+interesa+una+aplicaci%C3%B3n+a+medida+para+mi+negocio.";
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -37,6 +43,12 @@ const DIAMOND_ICON = (
             d="M41.5 0H0L41.5 41.5H0L41.5 83H83L41.5 41.5H83L41.5 0Z"
             fill="currentColor"
         />
+    </svg>
+);
+
+const CHECK_ICON = (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+        <path d="M3 9L7 13L15 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 );
 
@@ -81,38 +93,45 @@ const DEMO_CARDS = [
     },
 ];
 
-const PORTFOLIO_CARDS = [
+// TAREA 4: Clientes reales (antes PORTFOLIO_CARDS)
+const CLIENTES_CARDS = [
     {
         classList: "col-lg-6",
-        link: "#precios",
+        link: "https://greek-gym.vercel.app",
         img: "/assets/imgs/pages/img-87.webp",
-        title: "Presencia profesional · Lista en 7-9 días",
-        metricPrefix: "desde ",
-        metricValue: "$5,499",
-        metricSuffix: " MXN",
-        metricLabel: "Plan Negocio",
-        tags: ["DISEÑO WEB", "SEO", "COTIZADOR", "MOBILE-FIRST"],
-        linkLabel: "VER PLAN",
+        title: "Greek Gym — Gimnasio y entrenamientos",
+        metricPrefix: "",
+        metricValue: "Plan Negocio",
+        metricSuffix: "",
+        metricLabel: "En producción",
+        tags: ["DISEÑO WEB", "MOBILE-FIRST", "SEO"],
+        linkLabel: "VER SITIO",
     },
     {
         classList: "col-lg-6",
-        link: "#precios",
+        link: "https://lasfrescas.vercel.app",
         img: "/assets/imgs/pages/img-88.webp",
-        title: "Tienda en línea · Con pagos y carrito real",
-        metricPrefix: "desde ",
-        metricValue: "$8,999",
-        metricSuffix: " MXN",
-        metricLabel: "Plan Tienda",
-        tags: ["TIENDA EN LÍNEA", "MERCADO PAGO", "INVENTARIO", "PEDIDOS"],
-        linkLabel: "VER PLAN",
+        title: "Las Frescas — Paletas artesanales · EDOMEX",
+        metricPrefix: "",
+        metricValue: "Plan Negocio",
+        metricSuffix: "",
+        metricLabel: "En producción",
+        tags: ["LANDING PAGE", "EDOMEX", "EVENTOS"],
+        linkLabel: "VER SITIO",
     },
 ];
 
-const TECH_STACK = ["Flutter", "Firebase", "Figma", "MercadoPago", "Google Cloud", "Supabase"];
+// TAREA 3: Lo que te llevas (reemplaza CONSTRUIDO CON)
+const DELIVERABLES = [
+    "Precio fijo — sin sorpresas de presupuesto",
+    "Tu sitio es tuyo — los archivos te pertenecen",
+    "Entrega en el tiempo prometido — o te aviso antes",
+    "Soporte real por WhatsApp — conmigo directo, sin intermediarios",
+];
 
 export default function Section4() {
     return (
-        <div className="container-2200 bg-neutral-50 pt-30" id="portafolio">
+        <div className="container-2200 bg-neutral-50 pt-30" id="clientes">
             <section className="sec-4-home-4 pt-100 pb-100 rounded-5 mx-lg-3 mx-2 fix p-relative bg-neutral-0 border-100">
                 <div className="container">
                     <div className="row align-items-end g-4">
@@ -236,7 +255,8 @@ export default function Section4() {
                             </div>
                         </div>
 
-                        {PORTFOLIO_CARDS.map((card) => (
+                        {/* TAREA 4: Clientes reales */}
+                        {CLIENTES_CARDS.map((card) => (
                             <PortfolioCard3
                                 key={card.title}
                                 classList={card.classList}
@@ -254,6 +274,40 @@ export default function Section4() {
                     </div>
                 </div>
 
+                {/* TAREA 5: App product — editorial block */}
+                <div className="container pt-80">
+                    <div className="row align-items-center gy-5" style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: 60 }}>
+                        <div className="col-lg-7">
+                            <span className="neutral-500 fw-600 text-uppercase d-block mb-20" style={{ fontSize: 11, letterSpacing: '0.12em' }}>
+                                proyecto a medida
+                            </span>
+                            <h4 className="mb-20 reveal-text">
+                                <RevealText>
+                                    ¿Tu operación necesita más que un sitio web?
+                                </RevealText>
+                            </h4>
+                            <p className="neutral-500 mb-0" style={{ maxWidth: 520, lineHeight: 1.7 }}>
+                                Reservas automáticas, inventario en tiempo real, múltiples usuarios, app nativa o portal para clientes. Cada aplicación se estima según tu operación — sin plantillas.
+                            </p>
+                        </div>
+                        <div className="col-lg-5 d-flex flex-column align-items-lg-end gap-3">
+                            <span className="fw-700" style={{ fontSize: 30, letterSpacing: '-0.02em' }}>Desde $28,000 MXN</span>
+                            <a
+                                href={WA_APP}
+                                className="at-btn text-white rounded-0"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Agenda una llamada por WhatsApp"
+                            >
+                                <span>Agenda una llamada.</span>
+                                <i>{ARROW_SVG}{ARROW_SVG}</i>
+                            </a>
+                            <PwaInstallBanner />
+                        </div>
+                    </div>
+                </div>
+
+                {/* TAREA 3: Award text + Lo que te llevas */}
                 <div className="container pt-120">
                     <div className="row g-5">
                         <div className="col-lg-6 col-12">
@@ -269,21 +323,19 @@ export default function Section4() {
                             </div>
                         </div>
                         <div className="col-lg-6">
-                            <span className="neutral-500 fw-600 text-uppercase">CONSTRUIDO CON</span>
-                            <div className="d-flex align-items-center flex-wrap gap-lg-5 gap-4 mb-30 pt-30">
-                                {TECH_STACK.slice(0, 3).map((name) => (
-                                    <span key={name} className="fw-700 text-uppercase" style={{ fontSize: 13, letterSpacing: '0.04em', opacity: 0.55 }}>
-                                        {name}
-                                    </span>
+                            <span className="neutral-500 fw-600 text-uppercase d-block mb-30" style={{ fontSize: 11, letterSpacing: '0.12em' }}>
+                                Lo que te llevas
+                            </span>
+                            <ul className="list-unstyled d-flex flex-column gap-3 mb-0">
+                                {DELIVERABLES.map((item) => (
+                                    <li key={item} className="d-flex align-items-start gap-3">
+                                        <span className="flex-shrink-0 mt-1" style={{ color: 'var(--at-theme-primary, currentColor)' }}>
+                                            {CHECK_ICON}
+                                        </span>
+                                        <span className="fw-500" style={{ lineHeight: 1.55 }}>{item}</span>
+                                    </li>
                                 ))}
-                            </div>
-                            <div className="d-flex align-items-center flex-wrap gap-lg-5 gap-4">
-                                {TECH_STACK.slice(3).map((name) => (
-                                    <span key={name} className="fw-700 text-uppercase" style={{ fontSize: 13, letterSpacing: '0.04em', opacity: 0.55 }}>
-                                        {name}
-                                    </span>
-                                ))}
-                            </div>
+                            </ul>
                         </div>
                     </div>
                 </div>

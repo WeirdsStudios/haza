@@ -97,7 +97,7 @@ export default function Section1() {
                             </div>
                             <div className="col-xxl-5 col-lg-5 mb-5 mb-lg-0 pe-xxl-5">
                                 <h4 className="sec-1-home-4__headline fw-600 text-white mb-3 lh-1">
-                                    Tu sitio web profesional, listo en 7 días. Precio claro desde el primer mensaje.
+                                    Construimos software a medida para empresas que ya operan y quieren escalar.
                                 </h4>
                                 <p className="text-white opacity-75 mb-4 mb-md-5" style={{ fontSize: 16, lineHeight: 1.6 }}>
                                     Diseño mobile-first, cotizador en línea y SEO básico incluidos. Sin contratos largos, sin letra chica — solo tu negocio en internet funcionando.

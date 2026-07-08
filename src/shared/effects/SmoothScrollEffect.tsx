@@ -77,6 +77,8 @@ export default function SmoothScrollEffect() {
           smoothTouch: 0.15,
           ignoreMobileResize: true,
         });
+        // Expose smoother globally so MainLayout hash-link handler can use scrollTo
+        (window as unknown as Record<string, unknown>).__gsapSmoother = scrollSmootherRef.current;
       }
 
       if (!mounted) return;

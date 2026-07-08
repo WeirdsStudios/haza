@@ -152,6 +152,27 @@ export default function MainLayout({
           header.classList.toggle("is-menu-open", !isOpen);
           btn?.setAttribute("aria-expanded", String(!isOpen));
         }
+        return;
+      }
+      // Bug B fix: intercept hash anchor clicks — close menus, prevent native jump, smooth-scroll
+      const anchor = t.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (anchor) {
+        const href = anchor.getAttribute("href");
+        if (href && href.length > 1) {
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            setSidebarOpen(false);
+            setHamburgerMenuOpen(false);
+            const smoother = (window as unknown as { __gsapSmoother?: { scrollTo: (el: Element, smooth: boolean) => void } }).__gsapSmoother;
+            if (smoother?.scrollTo) {
+              smoother.scrollTo(target, true);
+            } else {
+              target.scrollIntoView({ behavior: "smooth" });
+            }
+            history.pushState(null, "", href);
+          }
+        }
       }
     };
     document.addEventListener("click", onClick);
