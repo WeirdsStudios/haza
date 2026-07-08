@@ -12,7 +12,6 @@ function scrollToSection(hash: string) {
   } else {
     target.scrollIntoView({ behavior: "smooth" });
   }
-  history.pushState(null, "", hash);
 }
 
 export default function FloatingButtons() {

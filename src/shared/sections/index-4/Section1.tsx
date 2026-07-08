@@ -91,11 +91,7 @@ export default function Section1() {
                                 className="col-xxl-6 col-lg-7 ms-lg-auto"
                                 style={{ marginTop: 0 }}
                             >
-                                {/* Altura máxima + scroll interno para que el wizard
-                                    no empuje el resto de la página */}
-                                <div style={{ maxHeight: '70vh', overflowY: 'auto', paddingRight: 2 }}>
-                                    <CotizadorWizard />
-                                </div>
+                                <CotizadorWizard />
                             </div>
 
                         </div>

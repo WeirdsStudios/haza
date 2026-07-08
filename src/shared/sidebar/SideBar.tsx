@@ -158,8 +158,8 @@ export default function SideBar({ open, hamburgerOpen, onClose }: SideBarProps) 
                 </a>
               </li>
               <li>
-                <a className="fz-font-lg" href="mailto:hola@hazamunguia.com">
-                  hola@hazamunguia.com
+                <a className="fz-font-lg" href="mailto:hola@haza.help">
+                  hola@haza.help
                 </a>
               </li>
               <li>

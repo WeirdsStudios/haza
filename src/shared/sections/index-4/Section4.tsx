@@ -87,6 +87,7 @@ function DemoCard({ title, badge, desc, img, link }: typeof DEMO_CARDS[0]) {
 
 export default function Section4() {
     return (
+        <>
         <div className="container-2200 bg-neutral-50 pt-30" id="demos">
             <section className="sec-4-home-4 pt-100 pb-100 rounded-5 mx-lg-3 mx-2 fix p-relative border-100" style={{ background: '#101010' }}>
                 <div className="container">
@@ -101,9 +102,8 @@ export default function Section4() {
                                 </span>
                                 <i>{ARROW_SVG}{ARROW_SVG}</i>
                             </span>
-                            {/* Título actualizado: total de tarjetas = 5 demos + 1 a la medida + 1 PWA = 7 */}
                             <h3 className="reveal-text mb-0">
-                                <RevealText>7 ejemplos reales de sitios y herramientas para diferentes tipos de negocio.</RevealText>
+                                <RevealText>6 ejemplos reales de sitios y herramientas para diferentes tipos de negocio.</RevealText>
                             </h3>
                         </div>
                         <div className="col-lg-3 ms-auto d-flex justify-content-lg-end">
@@ -128,17 +128,16 @@ export default function Section4() {
                                         <span className="card_case__studies-featured-tag">DISPONIBLE AHORA</span>
                                         <h4 className="card_case__studies-title">
                                             <Link to="/creaciones">
-                                                7 ejemplos reales de sitios para negocios
+                                                6 ejemplos reales de sitios para negocios
                                             </Link>
                                         </h4>
                                         <p className="card_case__studies-desc">
-                                            Consultorio, restaurante, tienda, servicios profesionales, spa — todos con cotizador o tienda integrada. Más una opción 100% a la medida y demo para instalar como app en tu celular.
+                                            Consultorio, restaurante, tienda, servicios profesionales, spa — todos con cotizador o tienda integrada. Más una opción 100% a la medida para proyectos personalizados.
                                         </p>
-                                        {/* Contador de ejemplos actualizado */}
                                         <div className="card_case__studies-metrics">
                                             <div className="card_case__studies-metric">
                                                 <h4 className="card_case__studies-metric-value mb-0">
-                                                    <OdometerCounter count={7} prefix="" suffix="" />
+                                                    <OdometerCounter count={6} prefix="" suffix="" />
                                                 </h4>
                                                 <span className="card_case__studies-metric-label">Ejemplos disponibles</span>
                                             </div>
@@ -166,8 +165,7 @@ export default function Section4() {
                                     {/* Columna derecha: grid 2×3 de tarjetas
                                         Fila 1: demos 1 y 2
                                         Fila 2: demos 3 y 4
-                                        Fila 3: demo 5 y tarjeta "100% a la Medida"
-                                        Fila 4: tarjeta PWA centrada */}
+                                        Fila 3: demo 5 y tarjeta "100% a la Medida" */}
                                     <div className="card_case__studies-right">
                                         <div className="row g-3">
 
@@ -219,12 +217,6 @@ export default function Section4() {
                                                 </div>
                                             </div>
 
-                                            {/* Tarjeta PWA — cómo instalar/desinstalar haza.help como app
-                                                Centrada sola en su fila usando offset */}
-                                            <div className="col-6 offset-3">
-                                                <PwaCard />
-                                            </div>
-
                                         </div>
                                     </div>
 
@@ -236,60 +228,42 @@ export default function Section4() {
 
             </section>
         </div>
-    );
-}
 
-// Tarjeta de demo PWA — invite a instalar haza.help como app y explica cómo desinstalar
-function PwaCard() {
-    return (
-        <div style={{ borderRadius: 12, overflow: 'hidden', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', height: '100%', display: 'flex', flexDirection: 'column' }}>
-            {/* Encabezado visual */}
-            <div style={{ height: 130, background: 'linear-gradient(135deg, #0a0f1a 0%, #0d1a2e 50%, #0a0f1a 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, gap: 16 }}>
-                {/* Ícono de pantalla de inicio con app encima */}
-                <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ opacity: 0.7 }}>
-                    <rect x="2" y="2" width="32" height="32" rx="8" stroke="rgba(255,255,255,0.4)" strokeWidth="1.5" />
-                    <rect x="8" y="8" width="9" height="9" rx="2.5" fill="rgba(255,255,255,0.15)" />
-                    <rect x="19" y="8" width="9" height="9" rx="2.5" fill="rgba(255,255,255,0.15)" />
-                    <rect x="8" y="19" width="9" height="9" rx="2.5" fill="#FF6530" fillOpacity="0.8" />
-                    <rect x="19" y="19" width="9" height="9" rx="2.5" fill="rgba(255,255,255,0.15)" />
-                </svg>
-            </div>
-
-            <div style={{ padding: '0.875rem', flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--at-theme-primary)', display: 'block' }}>
-                    DEMO: PWA
+        {/* PWA install banner — full width, below demos grid */}
+        <div
+            className="container-2200 mx-lg-3 mx-2 at_fade_anim"
+            data-fade-from="bottom"
+            data-delay="0.1"
+            style={{
+                marginTop: '2rem',
+                marginBottom: '2rem',
+                background: 'rgba(255,255,255,0.03)',
+                border: '1px solid rgba(255,255,255,0.08)',
+                borderRadius: 16,
+                padding: 'clamp(1.5rem, 4vw, 2.5rem)',
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: 'clamp(1rem, 3vw, 2rem)',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+            }}
+        >
+            <div style={{ flex: 1, minWidth: 220 }}>
+                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', display: 'block', marginBottom: 8 }}>
+                    PWA · Progresive Web App
                 </span>
-                <h6 style={{ color: '#fff', fontSize: 13, fontWeight: 700, marginBottom: 0, lineHeight: 1.2 }}>
-                    Instala este sitio como app
-                </h6>
-
-                {/* Instrucciones de instalación */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                    <span style={{ fontSize: 10, fontWeight: 600, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Instalar</span>
-                    <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: 10.5, lineHeight: 1.45, margin: 0 }}>
-                        <strong style={{ color: 'rgba(255,255,255,0.75)' }}>Android/Chrome:</strong> toca los 3 puntos → "Instalar app" o usa el botón de abajo.
-                    </p>
-                    <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: 10.5, lineHeight: 1.45, margin: 0 }}>
-                        <strong style={{ color: 'rgba(255,255,255,0.75)' }}>iPhone/Safari:</strong> toca <strong>Compartir</strong> (cuadro con flecha) → <strong>"Agregar a inicio"</strong>.
-                    </p>
-                </div>
-
-                {/* Instrucciones de desinstalación */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                    <span style={{ fontSize: 10, fontWeight: 600, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Desinstalar</span>
-                    <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: 10.5, lineHeight: 1.45, margin: 0 }}>
-                        <strong style={{ color: 'rgba(255,255,255,0.75)' }}>Android:</strong> mantén presionado el ícono → <strong>"Desinstalar"</strong> o arrástralo a la papelera.
-                    </p>
-                    <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: 10.5, lineHeight: 1.45, margin: 0 }}>
-                        <strong style={{ color: 'rgba(255,255,255,0.75)' }}>iPhone:</strong> mantén presionado el ícono → <strong>"Eliminar marcador web"</strong>.
-                    </p>
-                </div>
-
-                {/* Botón de instalación automática — solo aparece si el navegador lo permite */}
-                <div style={{ marginTop: 'auto' }}>
-                    <PwaInstallBanner />
-                </div>
+                <p style={{ color: '#fff', fontWeight: 700, fontSize: 'clamp(1rem, 2vw, 1.25rem)', margin: '0 0 6px', lineHeight: 1.3 }}>
+                    haza.help también funciona como app — sin App Store.
+                </p>
+                <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 14, margin: 0, lineHeight: 1.55 }}>
+                    Android/Chrome: toca los 3 puntos → "Instalar app". iPhone/Safari: toca Compartir → "Agregar a inicio".
+                    Para desinstalar: mantén el ícono → Eliminar / Desinstalar.
+                </p>
+            </div>
+            <div style={{ flexShrink: 0 }}>
+                <PwaInstallBanner />
             </div>
         </div>
+        </>
     );
 }

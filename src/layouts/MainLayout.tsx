@@ -170,7 +170,6 @@ export default function MainLayout({
             } else {
               target.scrollIntoView({ behavior: "smooth" });
             }
-            history.pushState(null, "", href);
           }
         }
       }

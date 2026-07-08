@@ -127,7 +127,7 @@ function printQuote(state: {
   <div class="lbl">Nombre</div><div class="val">${state.name}</div>
   <div class="lbl">WhatsApp</div><div class="val">${state.phone}</div>
   <hr/>
-  <div class="ft">haza.help · hola@hazamunguia.com · WA: +52 1 56 1293 4010 · CDMX, México</div>
+  <div class="ft">haza.help · hola@haza.help · WA: +52 1 56 1293 4010 · CDMX, México</div>
   <script>window.print();<\/script>
   </body></html>`);
   win.document.close();
@@ -265,9 +265,9 @@ export function CotizadorWizard() {
   };
 
   return (
-    <>
+    <div style={cardStyle}>
       {/* Progress */}
-      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: "1.25rem", flexWrap: "wrap" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: "1.5rem", flexWrap: "wrap" }}>
         {[1, 2, 3, 4, 5].map((n) => (
           <div key={n} style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <StepDot n={n} current={step} done={n < step} />
@@ -281,12 +281,9 @@ export function CotizadorWizard() {
         </span>
       </div>
 
-      <div style={cardStyle}>
-
         {/* ── Step 1 ── */}
         {step === 1 && (
           <>
-            <span style={labelStyle}>Paso 1 de 5</span>
             <h3 style={titleStyle}>¿Qué tipo de negocio tienes?</h3>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(130px, 1fr))", gap: 10 }}>
               {BUSINESS_TYPES.map((bt) => (
@@ -310,7 +307,6 @@ export function CotizadorWizard() {
         {/* ── Step 2 ── */}
         {step === 2 && (
           <>
-            <span style={labelStyle}>Paso 2 de 5</span>
             <h3 style={titleStyle}>¿Qué te urge resolver más ahorita?</h3>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {URGENT_NEEDS.map((n) => (
@@ -335,7 +331,6 @@ export function CotizadorWizard() {
         {/* ── Step 3 ── */}
         {step === 3 && (
           <>
-            <span style={labelStyle}>Paso 3 de 5</span>
             <h3 style={titleStyle}>¿Qué tan lista está tu marca?</h3>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {BRAND_STATUS.map((b) => (
@@ -360,7 +355,6 @@ export function CotizadorWizard() {
         {/* ── Step 4 ── */}
         {step === 4 && (
           <>
-            <span style={labelStyle}>Paso 4 de 5</span>
             <h3 style={titleStyle}>Elige lo que tu negocio necesita</h3>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {PLAN_CARDS.map((pc) => (
@@ -403,7 +397,6 @@ export function CotizadorWizard() {
         {/* ── Step 5 ── */}
         {step === 5 && (
           <>
-            <span style={labelStyle}>Paso 5 de 5 — Tu cotización</span>
             <h3 style={titleStyle}>Tu cotización está lista</h3>
 
             {/* Summary */}
@@ -490,8 +483,7 @@ export function CotizadorWizard() {
           </>
         )}
 
-      </div>
-    </>
+    </div>
   );
 }
 
