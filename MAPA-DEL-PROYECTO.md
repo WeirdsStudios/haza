@@ -2,6 +2,10 @@
 
 > Actualizado cada vez que se termina una tarea. Úsalo para saber exactamente dónde vive cada cosa.
 
+## ⚠️ Archivos sin usar
+
+Todo lo que no está en uso (plantillas del template original, demos, páginas de ejemplo) vive en **`_sin-usar-revisar/`** en la raíz del repo. No lo necesitas para nada — puedes borrar esa carpeta cuando quieras. El sitio en vivo funciona igual sin ella.
+
 ## Página principal (Home4Page)
 
 | Qué ves en el sitio | Archivo(s) | ID de scroll | Qué contiene |
