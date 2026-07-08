@@ -77,8 +77,8 @@ const SERVICES = [
         type: "card-1",
         background: "/assets/imgs/pages/img-76.webp",
         icon: ICON_STRATEGY,
-        title: "Ventas digitales",
-        description: "Tienda online, POS o delivery en una sola plataforma.",
+        title: "Diseño web",
+        description: "Mobile-first, rápido y con tu identidad. Listo en 7-9 días.",
         textWhite: true,
     },
     {
@@ -86,8 +86,8 @@ const SERVICES = [
         img: "/assets/imgs/pages/img-77.webp",
         imgPosition: "bottom",
         icon: ICON_DESIGN,
-        title: "CRM y reservas",
-        description: "Agenda, historial y seguimiento de clientes, automatizado.",
+        title: "Cotizador en línea",
+        description: "El cliente arma su cotización y tú recibes el lead listo.",
         textWhite: false,
     },
     {
@@ -95,8 +95,8 @@ const SERVICES = [
         imgTop: "/assets/imgs/pages/img-78.webp",
         imgBottom: "/assets/imgs/pages/img-79.webp",
         icon: ICON_NETWORK,
-        title: "Cotizadores inteligentes",
-        description: "El cliente llega a un precio sin que intervengas.",
+        title: "SEO local",
+        description: "Visible en Google y con Google Business configurado desde el día uno.",
         textWhite: true,
     },
     {
@@ -105,8 +105,8 @@ const SERVICES = [
         imgPosition: "bottom",
         contentPosition: "top-50",
         icon: ICON_BUILD,
-        title: "Atención automatizada",
-        description: "Un agente que responde y califica sin parar.",
+        title: "Tienda en línea",
+        description: "Carrito real y pagos con Mercado Pago. Plan Tienda.",
         textWhite: false,
     },
 ];
@@ -120,8 +120,8 @@ export default function Section2() {
                         <div className="col-lg-2 col-md-3">
                             <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                                 <span className="text-uppercase">
-                                    <span className="text-1">lo que construimos</span>
-                                    <span className="text-2">lo que construimos</span>
+                                    <span className="text-1">lo que incluye</span>
+                                    <span className="text-2">lo que incluye</span>
                                 </span>
                                 <i>
                                     {ARROW_SVG}
@@ -141,7 +141,7 @@ export default function Section2() {
                         <div className="col-lg-6 col-md-9">
                             <h3 className="reveal-text lh-1">
                                 <RevealText>
-                                    Tu operación digitalizada. Tu equipo enfocado en lo que importa.
+                                    Tu negocio en internet. Tu sitio vendiendo mientras tú duermes.
                                 </RevealText>
                             </h3>
                         </div>
@@ -163,7 +163,7 @@ export default function Section2() {
                             <div className="d-flex gap-3 pt-30">
                                 <div>{QUOTE_SVG}</div>
                                 <span className="neutral-900">
-                                    Construimos apps modulares que resuelven cómo tu empresa vende, atiende, cotiza y da seguimiento a sus clientes. Cada módulo funciona solo o como parte de un sistema completo que crece con tu negocio — Disponible en web, móvil y escritorio desde el primer día.
+                                    Diseñamos sitios web para negocios mexicanos que necesitan presencia profesional, clientes que lleguen por Google y una forma de cotizar o vender en línea sin complicaciones — entregados en 7-9 días.
                                 </span>
                             </div>
                         </div>
@@ -172,16 +172,16 @@ export default function Section2() {
                     {/* Stats */}
                     <div className="row g-4 pb-50">
                         <div className="col-lg-4 col-md-4 text-center">
+                            <h2 className="fw-700 mb-1">7-9</h2>
+                            <p className="neutral-900 mb-0">Días de entrega promedio</p>
+                        </div>
+                        <div className="col-lg-4 col-md-4 text-center">
+                            <h2 className="fw-700 mb-1">2</h2>
+                            <p className="neutral-900 mb-0">Planes claros, sin opciones extra</p>
+                        </div>
+                        <div className="col-lg-4 col-md-4 text-center">
                             <h2 className="fw-700 mb-1">10+</h2>
-                            <p className="neutral-900 mb-0">Años en diseño e ingeniería</p>
-                        </div>
-                        <div className="col-lg-4 col-md-4 text-center">
-                            <h2 className="fw-700 mb-1">3</h2>
-                            <p className="neutral-900 mb-0">Plataformas: web, móvil y escritorio</p>
-                        </div>
-                        <div className="col-lg-4 col-md-4 text-center">
-                            <h2 className="fw-700 mb-1">5</h2>
-                            <p className="neutral-900 mb-0">Módulos disponibles</p>
+                            <p className="neutral-900 mb-0">Años en diseño web y digital</p>
                         </div>
                     </div>
 
@@ -268,16 +268,16 @@ export default function Section2() {
                     </div>
                     <div className="row pt-50">
                         <div className="col-12 d-flex justify-content-center">
-                            <Link to="/sistema" className="at-btn text-white rounded-0">
+                            <a href="#precios" className="at-btn text-white rounded-0">
                                 <span>
-                                    <span className="text-1">Ver el Sistema</span>
-                                    <span className="text-2">Ver el Sistema</span>
+                                    <span className="text-1">Ver precios</span>
+                                    <span className="text-2">Ver precios</span>
                                 </span>
                                 <i>
                                     {ARROW_SVG}
                                     {ARROW_SVG}
                                 </i>
-                            </Link>
+                            </a>
                         </div>
                     </div>
                 </div>

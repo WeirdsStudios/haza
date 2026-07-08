@@ -50,33 +50,33 @@ const FEATURED_TAGS = [
 
 const DEMO_CARDS = [
     {
-        title: "CotizaPro",
-        badge: "SERVICIOS PROFESIONALES",
-        desc: "Genera cotizaciones automáticas al instante. Para despachos, consultoras y empresas de servicios.",
+        title: "Consultorio + Cotizador",
+        badge: "SALUD Y BIENESTAR",
+        desc: "Sitio para consultorio o spa con galería, servicios, cotizador de tratamientos y WhatsApp.",
         img: "/assets/imgs/pages/img-80.webp",
     },
     {
-        title: "Reserva+",
-        badge: "HOSPITALIDAD Y TURISMO",
-        desc: "Reservas, disponibilidad y perfil de huésped en tiempo real. Para hoteles, experiencias y eventos.",
+        title: "Restaurante + Menú digital",
+        badge: "RESTAURANTES Y ALIMENTOS",
+        desc: "Menú en línea, galería de platillos y botón de pedido por WhatsApp o llamada.",
         img: "/assets/imgs/pages/img-81.webp",
     },
     {
-        title: "VidaClínica",
-        badge: "SALUD Y BIENESTAR",
-        desc: "Agenda de citas, historial de pacientes y recordatorios automáticos. Para clínicas y spas.",
+        title: "Clínica + Citas en línea",
+        badge: "CLÍNICAS Y DENTISTAS",
+        desc: "Sitio con calendario de citas, galería de casos y mapa de ubicación. Listo para Google.",
         img: "/assets/imgs/pages/img-82.webp",
     },
     {
-        title: "La Carta",
-        badge: "RESTAURANTES Y ALIMENTOS",
-        desc: "Menú digital, pedidos en línea y panel de administración. Para restaurantes y dark kitchens.",
+        title: "Taller + Catálogo de servicios",
+        badge: "SERVICIOS TÉCNICOS",
+        desc: "Servicios listados con precios referenciales, cotizador de reparaciones y fotos de trabajos.",
         img: "/assets/imgs/pages/img-83.webp",
     },
     {
-        title: "Selecto",
-        badge: "RETAIL Y E-COMMERCE",
-        desc: "Tienda completa con carrito, pagos y gestión de inventario. Para tiendas físicas y en línea.",
+        title: "Tienda en línea completa",
+        badge: "RETAIL Y BOUTIQUE",
+        desc: "Catálogo con fotos, carrito de compra y pago con Mercado Pago. Plan Tienda $8,999 MXN.",
         img: "/assets/imgs/pages/img-84.webp",
     },
 ];
@@ -84,27 +84,27 @@ const DEMO_CARDS = [
 const PORTFOLIO_CARDS = [
     {
         classList: "col-lg-6",
-        link: "/sistema",
+        link: "#precios",
         img: "/assets/imgs/pages/img-87.webp",
-        title: "Modular · Escalable a tu ritmo",
-        metricPrefix: "",
-        metricValue: "App Integrada",
-        metricSuffix: "",
-        metricLabel: "",
-        tags: ["MÓDULOS", "ESCALABLE", "MULTIDOMO", "FLEXIBLE"],
-        linkLabel: "VER DETALLE",
+        title: "Presencia profesional · Lista en 7-9 días",
+        metricPrefix: "desde ",
+        metricValue: "$5,499",
+        metricSuffix: " MXN",
+        metricLabel: "Plan Negocio",
+        tags: ["DISEÑO WEB", "SEO", "COTIZADOR", "MOBILE-FIRST"],
+        linkLabel: "VER PLAN",
     },
     {
         classList: "col-lg-6",
-        link: "/sistema",
+        link: "#precios",
         img: "/assets/imgs/pages/img-88.webp",
-        title: "Exclusivo · Construido para tu operación",
-        metricPrefix: "",
-        metricValue: "App a Medida",
-        metricSuffix: "",
-        metricLabel: "",
-        tags: ["CUSTOM", "EXCLUSIVO", "ARQUITECTURA PROPIA", "ÚNICO"],
-        linkLabel: "VER DETALLE",
+        title: "Tienda en línea · Con pagos y carrito real",
+        metricPrefix: "desde ",
+        metricValue: "$8,999",
+        metricSuffix: " MXN",
+        metricLabel: "Plan Tienda",
+        tags: ["TIENDA EN LÍNEA", "MERCADO PAGO", "INVENTARIO", "PEDIDOS"],
+        linkLabel: "VER PLAN",
     },
 ];
 
@@ -112,7 +112,7 @@ const TECH_STACK = ["Flutter", "Firebase", "Figma", "MercadoPago", "Google Cloud
 
 export default function Section4() {
     return (
-        <div className="container-2200 bg-neutral-50 pt-30">
+        <div className="container-2200 bg-neutral-50 pt-30" id="portafolio">
             <section className="sec-4-home-4 pt-100 pb-100 rounded-5 mx-lg-3 mx-2 fix p-relative bg-neutral-0 border-100">
                 <div className="container">
                     <div className="row align-items-end g-4">
@@ -128,7 +128,7 @@ export default function Section4() {
                                 </i>
                             </span>
                             <h3 className="reveal-text mb-0">
-                                <RevealText>Explora sistemas reales funcionando en diferentes industrias.</RevealText>
+                                <RevealText>Ejemplos reales de sitios y herramientas para diferentes tipos de negocio.</RevealText>
                             </h3>
                         </div>
                         <div className="col-lg-3 ms-auto d-flex justify-content-lg-end">
@@ -161,11 +161,11 @@ export default function Section4() {
                                         <span className="card_case__studies-featured-tag">DISPONIBLE AHORA</span>
                                         <h4 className="card_case__studies-title">
                                             <Link to="/creaciones">
-                                                5 demos funcionales listos para explorar
+                                                5 ejemplos reales de sitios para negocios
                                             </Link>
                                         </h4>
                                         <p className="card_case__studies-desc">
-                                            Reservas, tiendas, cotizadores, menús digitales y sistemas de citas — todos funcionando con datos reales. Cada demo muestra también la vista del dueño del negocio.
+                                            Consultorio, restaurante, tienda, servicios profesionales, spa — todos con cotizador o tienda integrada. Así se ve tu sitio antes de comprarlo.
                                         </p>
                                         <div className="card_case__studies-metrics">
                                             <div className="card_case__studies-metric">
@@ -173,16 +173,16 @@ export default function Section4() {
                                                     <OdometerCounter count={5} prefix="" suffix="" />
                                                 </h4>
                                                 <span className="card_case__studies-metric-label">
-                                                    Demos disponibles
+                                                    Ejemplos disponibles
                                                 </span>
                                             </div>
                                             <div className="card_case__studies-metric-divider" />
                                             <div className="card_case__studies-metric">
                                                 <h4 className="card_case__studies-metric-value mb-0">
-                                                    <OdometerCounter count={4} prefix="" suffix="" />
+                                                    <OdometerCounter count={2} prefix="" suffix="" />
                                                 </h4>
                                                 <span className="card_case__studies-metric-label">
-                                                    Módulos disponibles
+                                                    Planes claros de precio
                                                 </span>
                                             </div>
                                         </div>
@@ -262,7 +262,7 @@ export default function Section4() {
                                 <div className="content">
                                     <h5 className="revert-text mb-0 reveal-text">
                                         <RevealText>
-                                            Haza Munguia Studio construye sistemas digitales que transforman la operación de tu empresa. Pensamos como estrategas y ejecutamos con claridad, creatividad y rendimiento.
+                                            Haza Munguia diseña y entrega sitios web para negocios mexicanos con precio claro, entrega rápida y resultados concretos.
                                         </RevealText>
                                     </h5>
                                 </div>

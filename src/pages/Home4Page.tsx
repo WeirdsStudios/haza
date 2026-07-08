@@ -12,7 +12,10 @@ import Section9 from "@/shared/sections/index-4/Section9";
 export default function Home4Page() {
   return (
     <>
-      <PageMeta title="Haza Munguia Studio — Sistemas digitales que impulsan tu negocio" />
+      <PageMeta
+        title="Haza Munguia — Sitio web para tu negocio desde $5,499 MXN"
+        description="Diseño mobile-first, cotizador en línea y SEO básico incluidos. Entrega en 7-9 días. Sin sorpresas de precio. CDMX, México."
+      />
       <Section1 />
       <CotizadorSection />
       <Section2 />

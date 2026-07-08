@@ -153,17 +153,35 @@ function LinkSwap({ label }: { label: string }) {
   );
 }
 
+function AnchorSwap({ href, label, external }: { href: string; label: string; external?: boolean }) {
+  return (
+    <a
+      href={href}
+      className="at-link-swap"
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+    >
+      <span className="text-1">{label}</span>
+      <span className="text-2">{label}</span>
+    </a>
+  );
+}
+
 export default function MainMenu() {
   return (
     <MainMenuRootList>
       <li>
-        <MenuLink to="/sistema"><LinkSwap label="Sistema" /></MenuLink>
+        <AnchorSwap href="#precios" label="Precios" />
       </li>
       <li>
-        <MenuLink to="/creaciones"><LinkSwap label="Creaciones" /></MenuLink>
+        <AnchorSwap href="#portafolio" label="Portafolio" />
       </li>
       <li>
-        <MenuLink to="/consulta"><LinkSwap label="Consultar" /></MenuLink>
+        <AnchorSwap
+          href="https://wa.me/5215612934010?text=Hola%2C+quiero+un+sitio+web+para+mi+negocio."
+          label="WhatsApp"
+          external
+        />
       </li>
     </MainMenuRootList>
   );

@@ -19,7 +19,7 @@ const SOCIAL_ARROW = (
   </svg>
 );
 
-const FOOTER_SERVICES = ["App Integrada", "App a Medida", "Acompañamiento", "Consulta"];
+const FOOTER_SERVICES = ["Plan Negocio $5,499", "Plan Tienda $8,999", "Mantenimiento $399/mes", "WhatsApp directo"];
 
 const SOCIAL_LINKS = [
   { label: "Instagram", href: "https://instagram.com/hazamunguia" },
@@ -28,9 +28,9 @@ const SOCIAL_LINKS = [
 ] as const;
 
 const NAV_LINKS = [
-  { label: "Sistema", href: "/sistema" },
-  { label: "Creaciones", href: "/creaciones" },
-  { label: "Consultar", href: "/consulta" },
+  { label: "Precios", href: "#precios" },
+  { label: "Cotizador", href: "#cotizador" },
+  { label: "WhatsApp", href: "https://wa.me/5215612934010?text=Hola%2C+quiero+un+sitio+web+para+mi+negocio." },
 ] as const;
 
 function FooterServiceTag({ label }: { label: string }) {
@@ -94,7 +94,10 @@ export default function Footer1() {
                     <ul>
                       {NAV_LINKS.map(({ label, href }) => (
                         <li key={label} className="mb-15">
-                          <Link to={href}>{label}</Link>
+                          {href.startsWith("http") || href.startsWith("#")
+                            ? <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>{label}</a>
+                            : <Link to={href}>{label}</Link>
+                          }
                         </li>
                       ))}
                     </ul>

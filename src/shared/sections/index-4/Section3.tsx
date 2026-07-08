@@ -1,184 +1,309 @@
-import { Link } from "react-router-dom";
+// Home 4 Section 3 - Precios (Plan Negocio + Plan Tienda)
 import RevealText from "@/shared/effects/RevealText";
 
-// Home 4 Section 3 - How we work / Process cards
+const WA_NUMBER = "5215612934010";
 
-const ARROW_SVG = (
-    <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path
-            d="M0.21967 9.40717C-0.0732232 9.70006 -0.0732232 10.1749 0.21967 10.4678C0.512563 10.7607 0.987437 10.7607 1.28033 10.4678L0.21967 9.40717ZM10.6875 0.75C10.6875 0.335786 10.3517 2.97145e-09 9.9375 1.50485e-07L3.1875 -2.70983e-07C2.77329 -2.70983e-07 2.4375 0.335786 2.4375 0.75C2.4375 1.16421 2.77329 1.5 3.1875 1.5H9.1875V7.5C9.1875 7.91421 9.52329 8.25 9.9375 8.25C10.3517 8.25 10.6875 7.91421 10.6875 7.5L10.6875 0.75ZM0.75 9.9375L1.28033 10.4678L10.4678 1.28033L9.9375 0.75L9.40717 0.21967L0.21967 9.40717L0.75 9.9375Z"
-            fill="currentColor"
-        />
-    </svg>
+function waLink(msg: string) {
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+}
+
+const CHECK = (
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
+    <path d="M2 7L5.5 10.5L12 3.5" stroke="#FF6530" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
 );
 
-const ARROW_CIRCLE = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 16 15" fill="none">
-        <path
-            d="M0.0001297 8.99993L0 3.00407e-05L2 0L2.0001 6.99993L12.1719 7.00003L8.22224 3.05027L9.63644 1.63606L16.0003 8.00003L9.63644 14.364L8.22224 12.9497L12.1719 9.00003L0.0001297 8.99993Z"
-            fill="currentColor"
-        />
-    </svg>
+const WA_ICON = (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0 }}>
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.122 1.528 5.855L.057 23.882l6.174-1.617A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.882a9.877 9.877 0 0 1-5.032-1.374l-.36-.214-3.742.98 1.003-3.638-.235-.374A9.848 9.848 0 0 1 2.118 12C2.118 6.535 6.535 2.118 12 2.118c5.465 0 9.882 4.417 9.882 9.882 0 5.465-4.417 9.882-9.882 9.882z" />
+  </svg>
 );
 
-const PROCESS_CARDS = [
-    {
-        cardClass: "card-1",
-        pillClass: "card__process-pill--1",
-        num: "01",
-        title: "App Integrada",
-        description:
-            "Un sistema construido desde módulos funcionales que digitalizan la operación completa de tu empresa. Elige los módulos que necesitas hoy y escala cuando estés listo.",
-        price: "Desde $15,000 MXN · IVA incluido",
-    },
-    {
-        cardClass: "card-2",
-        pillClass: "card__process-pill--2",
-        num: "02",
-        title: "App a Medida",
-        description:
-            "Para empresas que necesitan una solución construida desde cero alrededor de sus procesos únicos. Sin compromisos con plantillas ni soluciones genéricas.",
-        price: "Desde $35,000 MXN · IVA incluido",
-    },
-    {
-        cardClass: "card-3",
-        pillClass: "card__process-pill--3",
-        num: "03",
-        title: "Acompañamiento",
-        description: "Te llevamos de la mano en el manejo y evolución de tu plataforma. Tu equipo siempre tiene soporte, actualizaciones y mejoras continuas mes a mes.",
-        price: "Desde $6,000 MXN / mes · mínimo 6 meses",
-    },
-    {
-        cardClass: "card-4",
-        pillClass: "card__process-pill--4",
-        num: "04",
-        title: "Consulta Gratuita",
-        description: "Antes de cualquier propuesta, entendemos tu operación a fondo. Sin costo, sin compromiso. Solo una conversación honesta sobre lo que necesitas.",
-        price: "Sin costo · Sin compromiso",
-    },
+const PLAN_NEGOCIO_FEATURES = [
+  "Sitio completo: inicio, nosotros, servicios, galería, testimonios, contacto",
+  "Catálogo de productos o servicios",
+  "Cotizador interactivo (resumen + PDF + botón de WhatsApp)",
+  "SEO básico + guía de configuración de Google Business Profile",
+  "Diseño mobile-first optimizado para celular",
+  "Entrega en 7-9 días",
 ];
 
-const QUOTE_ICON = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="42" height="48" viewBox="0 0 42 48" fill="none">
-        <path d="M21 16L14 12V4L21 0L28 4V12L21 16Z" fill="currentColor" />
-        <path d="M35 24L28 20V12L35 8L42 12V20L35 24Z" fill="currentColor" />
-        <path d="M28 36V28L35 24L42 28V36L35 40L28 36Z" fill="currentColor" />
-        <path d="M14 36L21 32L28 36V44L21 48L14 44V36Z" fill="currentColor" />
-        <path d="M7 24L14 28V36L7 40L0 36V28L7 24Z" fill="currentColor" />
-        <path d="M7 24L14 20V12L7 8L0 12V20L7 24Z" fill="currentColor" />
-    </svg>
-);
+const PLAN_TIENDA_FEATURES = [
+  "Todo lo incluido en Plan Negocio",
+  "Carrito de compra real (no solo cotizador)",
+  "Pasarela de pago en línea — Mercado Pago",
+  "Control de inventario y stock básico",
+  "Confirmación de pedido automática",
+  "Entrega en 10-14 días",
+];
+
+function PlanCard({
+  badge,
+  name,
+  price,
+  features,
+  cta,
+  waMsg,
+  highlighted,
+}: {
+  badge?: string;
+  name: string;
+  price: string;
+  features: string[];
+  cta: string;
+  waMsg: string;
+  highlighted?: boolean;
+}) {
+  return (
+    <div
+      style={{
+        background: highlighted ? "#1a1a1a" : "#f8f8f8",
+        border: highlighted ? "1.5px solid rgba(255,255,255,0.12)" : "1.5px solid #e5e5e5",
+        borderRadius: 16,
+        padding: "clamp(1.5rem, 3vw, 2rem)",
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        position: "relative",
+      }}
+    >
+      {badge && (
+        <div
+          style={{
+            position: "absolute",
+            top: -14,
+            left: "50%",
+            transform: "translateX(-50%)",
+            background: "#FF6530",
+            color: "#fff",
+            fontSize: 11,
+            fontWeight: 700,
+            letterSpacing: "0.08em",
+            padding: "4px 16px",
+            borderRadius: 20,
+            whiteSpace: "nowrap",
+          }}
+        >
+          {badge}
+        </div>
+      )}
+
+      <div style={{ marginBottom: "1.25rem", marginTop: badge ? "0.5rem" : 0 }}>
+        <h5
+          style={{
+            color: highlighted ? "#fff" : "#111",
+            fontWeight: 700,
+            fontSize: 18,
+            marginBottom: "0.5rem",
+          }}
+        >
+          {name}
+        </h5>
+        <div style={{ display: "flex", alignItems: "flex-end", gap: 6, marginBottom: 2 }}>
+          <span
+            style={{
+              color: highlighted ? "#fff" : "#111",
+              fontWeight: 800,
+              fontSize: "clamp(2rem, 5vw, 2.8rem)",
+              lineHeight: 1,
+            }}
+          >
+            {price}
+          </span>
+          <span style={{ color: highlighted ? "rgba(255,255,255,0.45)" : "#999", fontSize: 13, marginBottom: 4 }}>
+            MXN · pago único
+          </span>
+        </div>
+      </div>
+
+      <ul className="list-unstyled m-0 mb-4 flex-grow-1" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        {features.map((f, i) => (
+          <li key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
+            {CHECK}
+            <span style={{ color: highlighted ? "rgba(255,255,255,0.75)" : "#333", fontSize: 14, lineHeight: 1.45 }}>
+              {f}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <a
+        href={waLink(waMsg)}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 8,
+          background: "#FF6530",
+          color: "#fff",
+          borderRadius: 8,
+          padding: "13px 20px",
+          fontWeight: 700,
+          fontSize: 15,
+          textDecoration: "none",
+          transition: "opacity 0.2s",
+        }}
+        onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.88")}
+        onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+      >
+        {WA_ICON}
+        {cta}
+      </a>
+    </div>
+  );
+}
 
 export default function Section3() {
-    return (
-        <div className="container-2200 bg-neutral-50">
-            <section className="sec-3-home-4 pt-130 rounded-5 mx-lg-3 mx-2 fix p-relative bg-neutral-0">
-                {/* Background grid */}
-                <div className="position-absolute w-100 h-100 d-grid top-0 md:grid-cols-7 gap-0 z-0 opacity-10">
-                    {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-                        <div
-                            key={i}
-                            className={
-                                i === 3
-                                    ? "position-relative h-100 border-r border-dark/01 md:border-none"
-                                    : "position-relative h-100 overflow-hidden d-md-block border-dark/01"
-                            }
-                        >
-                            <div className="absolute bottom-0 left-0 right-0 border-white/10" />
-                            {i === 3 && (
-                                <div className="absolute top-[20%] left-0 right-0 h-[30%] bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
-                            )}
-                        </div>
-                    ))}
-                </div>
+  return (
+    <div className="container-2200 bg-neutral-50" id="precios">
+      <section className="sec-3-home-4 pt-100 pb-100 rounded-5 mx-lg-3 mx-2 fix p-relative bg-neutral-0">
+        <div className="container">
 
-                <div className="container p-relative z-1">
-                    <div className="row align-items-end g-4">
-                        <div className="col-lg-6 col-md-10">
-                            <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
-                                <span className="text-uppercase">
-                                    <span className="text-1">El Sistema</span>
-                                    <span className="text-2">El Sistema</span>
-                                </span>
-                                <i>
-                                    {ARROW_SVG}
-                                    {ARROW_SVG}
-                                </i>
-                            </span>
-                            <h3 className="reveal-text mb-0">
-                                <RevealText>
-                                    Todo lo que necesitas para digitalizar tu operación.
-                                </RevealText>
-                            </h3>
-                        </div>
-                        <div className="col-lg-3 ms-auto d-flex justify-content-lg-end">
-                            <div
-                                className="at-btn-group at_fade_anim"
-                                data-delay=".4"
-                                data-fade-from="bottom"
-                                data-ease="bounce"
-                            >
-                                <Link className="at-btn-circle" to="/consulta">
-                                    {ARROW_CIRCLE}
-                                </Link>
-                                <Link className="at-btn z-index-1" to="/consulta">
-                                    Consultar
-                                </Link>
-                                <Link className="at-btn-circle" to="/consulta">
-                                    {ARROW_CIRCLE}
-                                </Link>
-                            </div>
-                        </div>
-                    </div>
+          {/* ── Header ── */}
+          <div className="row align-items-end g-4 mb-60">
+            <div className="col-lg-6 col-md-10">
+              <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
+                <span className="text-uppercase">
+                  <span className="text-1">Precios</span>
+                  <span className="text-2">Precios</span>
+                </span>
+                <i>
+                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0.21967 9.40717C-0.0732232 9.70006 -0.0732232 10.1749 0.21967 10.4678C0.512563 10.7607 0.987437 10.7607 1.28033 10.4678L0.21967 9.40717ZM10.6875 0.75C10.6875 0.335786 10.3517 2.97145e-09 9.9375 1.50485e-07L3.1875 -2.70983e-07C2.77329 -2.70983e-07 2.4375 0.335786 2.4375 0.75C2.4375 1.16421 2.77329 1.5 3.1875 1.5H9.1875V7.5C9.1875 7.91421 9.52329 8.25 9.9375 8.25C10.3517 8.25 10.6875 7.91421 10.6875 7.5L10.6875 0.75ZM0.75 9.9375L1.28033 10.4678L10.4678 1.28033L9.9375 0.75L9.40717 0.21967L0.21967 9.40717L0.75 9.9375Z" fill="currentColor" />
+                  </svg>
+                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0.21967 9.40717C-0.0732232 9.70006 -0.0732232 10.1749 0.21967 10.4678C0.512563 10.7607 0.987437 10.7607 1.28033 10.4678L0.21967 9.40717ZM10.6875 0.75C10.6875 0.335786 10.3517 2.97145e-09 9.9375 1.50485e-07L3.1875 -2.70983e-07C2.77329 -2.70983e-07 2.4375 0.335786 2.4375 0.75C2.4375 1.16421 2.77329 1.5 3.1875 1.5H9.1875V7.5C9.1875 7.91421 9.52329 8.25 9.9375 8.25C10.3517 8.25 10.6875 7.91421 10.6875 7.5L10.6875 0.75ZM0.75 9.9375L1.28033 10.4678L10.4678 1.28033L9.9375 0.75L9.40717 0.21967L0.21967 9.40717L0.75 9.9375Z" fill="currentColor" />
+                  </svg>
+                </i>
+              </span>
+              <h3 className="reveal-text mb-0">
+                <RevealText>
+                  Tu sitio web listo en días. Precio claro desde el primer mensaje.
+                </RevealText>
+              </h3>
+            </div>
+            <div className="col-lg-4 ms-auto">
+              <p style={{ color: "#555", fontSize: 16, lineHeight: 1.6, margin: 0 }}>
+                Sin cotizar por 3 semanas, sin sorpresas al final. Ves el precio, dices sí y tu sitio está listo.
+              </p>
+            </div>
+          </div>
 
-                    <div className="row g-4 pt-60">
-                        {PROCESS_CARDS.map((card) => (
-                            <div key={card.num} className="col-lg-3 col-md-6">
-                                <div className={`card__process-card at_fade_anim ${card.cardClass}`} data-delay=".4" data-fade-from="bottom" data-ease="bounce">
-                                    <div className="card__process-visual">
-                                        <div className={`card__process-pill ${card.pillClass}`} />
-                                        <span className="card__process-num">{card.num}</span>
-                                    </div>
-                                    <div className="card__process-content">
-                                        <h6 className="card__process-title">{card.title}</h6>
-                                        <p className="card__process-desc">{card.description}</p>
-                                        <span style={{ fontSize: 11, fontWeight: 300, opacity: 0.45, letterSpacing: '0.02em', display: 'block', marginTop: 6 }}>
-                                            {card.price}
-                                        </span>
-                                        <div className="card__process-divider" />
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+          {/* ── Launch offer banner ── */}
+          <div
+            style={{
+              background: "linear-gradient(135deg, #FF6530 0%, #e84e1a 100%)",
+              borderRadius: 12,
+              padding: "clamp(1rem, 3vw, 1.5rem) clamp(1.25rem, 4vw, 2rem)",
+              marginBottom: "2.5rem",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: "1rem",
+            }}
+          >
+            <div>
+              <div style={{ color: "rgba(255,255,255,0.85)", fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 6 }}>
+                ⚡ Oferta de lanzamiento · Solo 8 lugares
+              </div>
+              <div style={{ color: "#fff", fontWeight: 700, fontSize: "clamp(1.1rem, 3vw, 1.5rem)", lineHeight: 1.2, marginBottom: 4 }}>
+                Plan Negocio a $4,499 MXN
+                <span style={{ fontWeight: 400, fontSize: "0.7em", marginLeft: 10, opacity: 0.75, textDecoration: "line-through" }}>
+                  $5,499 normal
+                </span>
+              </div>
+              <div style={{ color: "rgba(255,255,255,0.85)", fontSize: 13 }}>
+                + Primer mes de mantenimiento gratis ($399 de valor)
+              </div>
+            </div>
+            <a
+              href={waLink("Hola, vi la oferta de lanzamiento del Plan Negocio a $4,499 MXN. ¿Quedan lugares disponibles?")}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                background: "#fff",
+                color: "#FF6530",
+                borderRadius: 8,
+                padding: "11px 22px",
+                fontWeight: 800,
+                fontSize: 14,
+                textDecoration: "none",
+                whiteSpace: "nowrap",
+                flexShrink: 0,
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.92")}
+              onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
+            >
+              Quiero este precio →
+            </a>
+          </div>
 
-                    <div className="row align-items-center g-md-5 g-4 mt-lg-0 mt-20">
-                        <div className="col-lg-3 order-lg-1 order-2">
-                            <div
-                                className="at_fade_anim"
-                                data-delay=".4"
-                                data-fade-from="bottom"
-                                data-ease="bounce"
-                            >
-                                <img
-                                    src="/assets/imgs/pages/img-85.webp"
-                                    alt="Haza Munguia"
-                                    width={400}
-                                    height={400}
-                                    className="w-100" loading="lazy" />
-                            </div>
-                        </div>
-                        <div className="col-lg-4 order-lg-2 order-1">
-                            <div className="mb-3">{QUOTE_ICON}</div>
-                            <span className="fz-font-3xl neutral-900 reveal-text">
-                                <RevealText>
-                                    Diseñamos sistemas inteligentes que ayudan a las empresas a pensar, decidir y crecer más rápido.
-                                </RevealText>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </section>
+          {/* ── Plan cards ── */}
+          <div className="row g-4">
+            <div className="col-lg-6">
+              <PlanCard
+                badge="IDEAL PARA LA MAYORÍA"
+                name="Plan Negocio"
+                price="$5,499"
+                features={PLAN_NEGOCIO_FEATURES}
+                cta="Empezar por WhatsApp"
+                waMsg="Hola, me interesa el Plan Negocio ($5,499 MXN). ¿Cuándo podemos hablar?"
+                highlighted
+              />
+            </div>
+            <div className="col-lg-6">
+              <PlanCard
+                name="Plan Tienda"
+                price="$8,999"
+                features={PLAN_TIENDA_FEATURES}
+                cta="Empezar por WhatsApp"
+                waMsg="Hola, me interesa el Plan Tienda ($8,999 MXN). ¿Cuándo podemos hablar?"
+              />
+            </div>
+          </div>
+
+          {/* ── Mantenimiento ── */}
+          <div
+            style={{
+              marginTop: "2rem",
+              background: "rgba(0,0,0,0.04)",
+              border: "1px solid rgba(0,0,0,0.08)",
+              borderRadius: 10,
+              padding: "1.25rem 1.75rem",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: "0.75rem",
+            }}
+          >
+            <div>
+              <span style={{ fontWeight: 700, fontSize: 15, color: "#111" }}>Mantenimiento mensual</span>
+              <span style={{ color: "#555", fontSize: 14, marginLeft: 10 }}>
+                $399 MXN/mes — hosting, dominio, cambios menores de contenido y soporte por WhatsApp.
+              </span>
+            </div>
+            <span
+              style={{
+                background: "rgba(0,0,0,0.06)",
+                color: "#555",
+                fontSize: 12,
+                fontWeight: 600,
+                padding: "4px 12px",
+                borderRadius: 20,
+                whiteSpace: "nowrap",
+              }}
+            >
+              Opcional
+            </span>
+          </div>
+
         </div>
-    );
+      </section>
+    </div>
+  );
 }

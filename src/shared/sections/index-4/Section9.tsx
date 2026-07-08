@@ -3,9 +3,9 @@ import { getBotResponse, ChatMessage } from "@/hm/chatbot-engine";
 import { BOT_WELCOME } from "@/hm/chatbot-data";
 
 const BULLETS = [
-    "Describe tu negocio y tu operación actual",
-    "Cuéntanos qué problema quieres resolver",
-    "Recibe una propuesta personalizada",
+    "Dime qué tipo de negocio tienes y dónde estás",
+    "Cuéntame qué quieres lograr con tu sitio web",
+    "Te respondo con plan y precio en el mismo día",
 ];
 
 const SEND_ICON = (
@@ -81,12 +81,11 @@ export default function Section9() {
                 <div className="row g-5 align-items-center" style={{ minHeight: 500 }}>
                     {/* Left column */}
                     <div className="col-lg-5">
-                        <h2 className="fw-700 mb-4">¿Listo para digitalizar tu operación?</h2>
+                        <h2 className="fw-700 mb-4">¿Cuánto cuesta el sitio que necesitas?</h2>
                         <p className="fz-font-lg mb-4 opacity-75">
-                            Aquí puedes iniciar una conversación directa con nuestro sistema. Cuéntanos
-                            cómo funciona tu operación hoy, qué problemas quieres resolver y qué esperas
-                            de un sistema digital. Sin formularios, sin pasos complicados — solo una
-                            conversación honesta sobre lo que necesitas.
+                            Cuéntame qué tipo de negocio tienes y qué quieres lograr con tu sitio.
+                            Te respondo con una propuesta clara — sin formularios largos,
+                            sin esperar días. Solo una conversación directa sobre lo que necesitas.
                         </p>
                         <ul className="list-unstyled mb-4">
                             {BULLETS.map((b) => (
@@ -97,12 +96,12 @@ export default function Section9() {
                             ))}
                         </ul>
                         <a
-                            href="https://wa.me/5215612934010"
+                            href="https://wa.me/5215612934010?text=Hola%2C+quiero+un+sitio+web+para+mi+negocio."
                             target="_blank"
                             rel="noopener noreferrer"
                             className="fw-600 text-decoration-underline"
                         >
-                            Prefiero WhatsApp →
+                            Prefiero WhatsApp directo →
                         </a>
                     </div>
 
@@ -151,7 +150,7 @@ export default function Section9() {
                                 </div>
                                 <div>
                                     <div style={{ color: "#fff", fontWeight: 600, fontSize: 14, lineHeight: 1.2 }}>
-                                        Haza Munguia Studio
+                                        Haza Munguia
                                     </div>
                                     <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 3 }}>
                                         <span

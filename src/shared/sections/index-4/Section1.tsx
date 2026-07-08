@@ -25,13 +25,13 @@ const CARDS_IMGS = [
     "/assets/imgs/pages/img-75.webp",
 ];
 
-const TAGS = ["Ventas Digitales", "CRM y Reservas", "Cotizadores IA", "Agentes de Servicio"];
+const TAGS = ["Diseño Web", "Precio desde $5,499", "Entrega en 7-9 días", "Cotizador incluido"];
 
 const FOOTER_NAV = [
-    { label: "App Integrada ↗", href: "/sistema" },
-    { label: "App a Medida ↗", href: "/sistema" },
-    { label: "Acompañamiento ↗", href: "/sistema" },
-    { label: "Consulta Gratuita ↗", href: "/consulta" },
+    { label: "Plan Negocio ↗", href: "#precios" },
+    { label: "Plan Tienda ↗", href: "#precios" },
+    { label: "Demo Cotizador ↗", href: "#cotizador" },
+    { label: "WhatsApp ↗", href: "https://wa.me/5215612934010?text=Hola%2C+me+interesa+un+sitio+web+para+mi+negocio." },
 ];
 
 function AtBtn({
@@ -43,23 +43,23 @@ function AtBtn({
     children: React.ReactNode;
     className?: string;
 }) {
-    return (
-        <Link to={href} className={`at-btn text-white rounded-0 ${className}`.trim()}>
-            <span>{children}</span>
-            <i>
-                {ARROW_SVG}
-                {ARROW_SVG}
-            </i>
-        </Link>
-    );
+    const cls = `at-btn text-white rounded-0 ${className}`.trim();
+    const inner = <><span>{children}</span><i>{ARROW_SVG}{ARROW_SVG}</i></>;
+    if (href.startsWith("http") || href.startsWith("#")) {
+        return (
+            <a href={href} className={cls} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>
+                {inner}
+            </a>
+        );
+    }
+    return <Link to={href} className={cls}>{inner}</Link>;
 }
 
 function AtBtnBorder({ href, label }: { href: string; label: string }) {
-    return (
-        <Link
-            to={href}
-            className="at-btn at-btn-border-white ps-2 pt-20 pb-20 pe-2 text-white bg-transparent rounded-0 border-bottom-0 border-start-0 border-end-0 w-100"
-        >
+    const isExternal = href.startsWith("http") || href.startsWith("#");
+    const cls = "at-btn at-btn-border-white ps-2 pt-20 pb-20 pe-2 text-white bg-transparent rounded-0 border-bottom-0 border-start-0 border-end-0 w-100";
+    const inner = (
+        <>
             <span>
                 <span className="text-1">{label}</span>
                 <span className="text-2">{label}</span>
@@ -68,8 +68,16 @@ function AtBtnBorder({ href, label }: { href: string; label: string }) {
                 {ARROW_SVG}
                 {ARROW_SVG}
             </i>
-        </Link>
+        </>
     );
+    if (isExternal) {
+        return (
+            <a href={href} className={cls} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>
+                {inner}
+            </a>
+        );
+    }
+    return <Link to={href} className={cls}>{inner}</Link>;
 }
 
 export default function Section1() {
@@ -84,24 +92,24 @@ export default function Section1() {
                         <div className="row align-items-start">
                             <div className="col-12">
                                 <span className="sec-1-home-4__tagline d-inline-block mb-30">
-                                    [ Design Engineering Studio ]
+                                    [ Sitios web para negocios ]
                                 </span>
                             </div>
                             <div className="col-xxl-5 col-lg-5 mb-5 mb-lg-0 pe-xxl-5">
                                 <h4 className="sec-1-home-4__headline fw-600 text-white mb-3 lh-1">
-                                    Construimos software a medida para empresas que ya operan y quieren escalar.
+                                    Tu sitio web profesional, listo en 7 días. Precio claro desde el primer mensaje.
                                 </h4>
                                 <p className="text-white opacity-75 mb-4 mb-md-5" style={{ fontSize: 16, lineHeight: 1.6 }}>
-                                    Apps construidas desde módulos funcionales que digitalizan tu operación completa. Una sola plataforma — web, móvil y escritorio.
+                                    Diseño mobile-first, cotizador en línea y SEO básico incluidos. Sin contratos largos, sin letra chica — solo tu negocio en internet funcionando.
                                 </p>
                                 <div className="sec-1-home-4__btns d-flex flex-wrap gap-3">
-                                    <AtBtn href="/creaciones">
-                                        <span className="text-1">VER DEMOS</span>
-                                        <span className="text-2">VER DEMOS</span>
+                                    <AtBtn href="#precios">
+                                        <span className="text-1">VER PRECIOS</span>
+                                        <span className="text-2">VER PRECIOS</span>
                                     </AtBtn>
-                                    <AtBtn href="/consulta">
-                                        <span className="text-1">CONSULTAR</span>
-                                        <span className="text-2">CONSULTAR</span>
+                                    <AtBtn href="https://wa.me/5215612934010?text=Hola%2C+quiero+un+sitio+web+para+mi+negocio.">
+                                        <span className="text-1">WHATSAPP</span>
+                                        <span className="text-2">WHATSAPP</span>
                                     </AtBtn>
                                 </div>
                             </div>

@@ -13,12 +13,12 @@ const ARROW_SVG = (
 const ARTICLES = [
     {
         classList: "col-lg-3 col-md-6 col-12",
-        linkPost: "/blog/senales-sistema-digital",
+        linkPost: "/blog/necesitas-sitio-web",
         linkAuthor: "/",
         img: "/assets/imgs/pages/img-97.webp",
         category: "Estrategia Digital",
-        title: "5 señales de que tu negocio ya está listo para su primer sistema digital",
-        excerpt: "Si llevas más de 3 años operando y todavía manejas clientes por WhatsApp o Excel, probablemente ya perdiste tiempo y dinero sin darte cuenta. Aquí las señales que lo confirman.",
+        title: "5 señales de que tu negocio necesita un sitio web ya (y no Instagram)",
+        excerpt: "Las redes sociales se rentan, los clientes de Google son tuyos para siempre. Si llevas más de 2 años operando sin sitio propio, esto te cuesta más de lo que crees.",
         author: "Haza Munguia",
         date: "Junio 2025",
     },
@@ -27,31 +27,31 @@ const ARTICLES = [
         linkPost: "/blog/whatsapp-no-es-suficiente",
         linkAuthor: "/",
         img: "/assets/imgs/pages/img-98.webp",
-        category: "Operación",
-        title: "¿Por qué WhatsApp ya no es suficiente para manejar tus clientes?",
-        excerpt: "WhatsApp fue un parche brillante. Pero cuando tu negocio crece, los parches se rompen. Te explicamos qué pasa cuando tu agenda, tus cotizaciones y tu seguimiento viven en una app de mensajería.",
+        category: "Ventas",
+        title: "¿Por qué WhatsApp ya no es suficiente para conseguir clientes nuevos?",
+        excerpt: "WhatsApp cierra ventas pero no las genera. Te explicamos la diferencia entre atender clientes y conseguir clientes nuevos — y cómo tu sitio web hace el segundo trabajo.",
         author: "Haza Munguia",
         date: "Mayo 2025",
     },
     {
         classList: "col-lg-3 col-md-6 col-12",
-        linkPost: "/blog/integrada-vs-medida",
+        linkPost: "/blog/plan-negocio-vs-tienda",
         linkAuthor: "/",
         img: "/assets/imgs/pages/img-99.webp",
         category: "Guía de Compra",
-        title: "App Integrada vs App a Medida: ¿cuál necesita tu negocio?",
-        excerpt: "No todas las empresas necesitan lo mismo. Esta guía te ayuda a entender cuál de nuestros dos productos resuelve mejor tu operación — sin tecnicismos y sin rodeos.",
+        title: "Plan Negocio vs Plan Tienda: ¿cuál necesita tu negocio hoy?",
+        excerpt: "Si vendes servicios o quieres que te encuentren en Google, el Plan Negocio es suficiente. Si vendes productos físicos y quieres cobrar en línea, el Plan Tienda es el camino.",
         author: "Haza Munguia",
         date: "Abril 2025",
     },
     {
         classList: "col-lg-3 col-md-6 col-12",
-        linkPost: "/blog/costo-sin-sistema",
+        linkPost: "/blog/costo-sin-sitio-web",
         linkAuthor: "/",
         img: "/assets/imgs/pages/img-100.webp",
         category: "ROI",
-        title: "El costo real de no tener sistema: lo que pierde tu negocio cada mes sin saberlo",
-        excerpt: "Cada mes sin sistema es tiempo de tu equipo perdido, clientes que no regresan y dinero que se va sin rastrearse. Hacemos los números de lo que cuesta operar sin orden digital.",
+        title: "¿Cuánto te cuesta no tener sitio web? Los números que nadie hace",
+        excerpt: "Cada mes sin sitio es un cliente que buscó en Google y eligió a tu competencia. Estimamos cuántos clientes pierdes y cuánto dinero representa al año.",
         author: "Haza Munguia",
         date: "Marzo 2025",
     },
@@ -65,8 +65,8 @@ export default function Section8() {
                     <div className="col-lg-3">
                         <span className="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
                             <span className="text-uppercase">
-                                <span className="text-1">DESDE EL ESTUDIO</span>
-                                <span className="text-2">DESDE EL ESTUDIO</span>
+                                <span className="text-1">RECURSOS</span>
+                                <span className="text-2">RECURSOS</span>
                             </span>
                             <i>
                                 {ARROW_SVG}
@@ -74,12 +74,12 @@ export default function Section8() {
                             </i>
                         </span>
                         <h3 className="alt-section-title lh-1 neutral-900 fw-700 mb-30 reveal-text mb-0">
-                            Desde el estudio
+                            Para tu negocio
                         </h3>
                     </div>
                     <div className="col-lg-4 col-md-8">
                         <p className="fz-font-lg neutral-900 fw-500 mb-0">
-                            Ideas, casos y aprendizajes para empresas que quieren digitalizar bien.
+                            Guías prácticas para dueños de negocio que quieren entrar a internet sin gastar de más.
                         </p>
                     </div>
                     <div className="col-lg-3 col-md-4 ms-auto text-md-end">

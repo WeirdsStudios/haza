@@ -18,7 +18,7 @@ const TEAM_MEMBERS = [
         name: "Haza Munguia",
         delay: ".2",
         position: "Design Engineer · Fundador",
-        bio: "Más de 10 años construyendo productos digitales donde el diseño y la ingeniería no se separan. Dirijo cada proyecto con visión estratégica, apoyado en los mejores colaboradores y herramientas disponibles — orientado a un solo resultado: que tu negocio funcione mejor.",
+        bio: "Más de 10 años construyendo sitios y productos digitales para negocios en México. Diseño, desarrollo y entrego — sin intermediarios, sin agencias caras. Un solo punto de contacto por WhatsApp y tu sitio listo en menos de 10 días.",
         skills: ["UX Design", "Flutter", "Next.js", "Estrategia", "CDMX"],
     },
 ];
@@ -42,7 +42,7 @@ export default function Section6() {
                     </div>
                     <div className="col-lg-7 col-md-7">
                         <h3 className="reveal-text">
-                            Dirijo cada proyecto con visión estratégica, apoyado en los mejores colaboradores y herramientas disponibles.
+                            Trato tu sitio como si fuera el mío. Tú hablas conmigo directamente, no con un coordinador de cuenta.
                         </h3>
                     </div>
                     <div className="col-lg-3 col-md-5 ms-auto text-center">
