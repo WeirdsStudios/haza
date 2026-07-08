@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-// Home 4 Section 1 - Hero (AI & Technology Agency)
+import { CotizadorWizard } from "@/shared/sections/index-4/CotizadorSection";
+// Home 4 Section 1 - Hero
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -10,22 +11,6 @@ const ARROW_SVG = (
     </svg>
 );
 
-const TAG_ARROW_SVG = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="9" height="10" viewBox="0 0 9 10" fill="none">
-        <path
-            d="M5.62494 9.99994L0.562517 10L0.5625 8.75003L4.49994 8.74996L4.5 2.39273L2.27828 4.86124L1.48278 3.97739L5.0625 0L8.64225 3.97739L7.84676 4.86124L5.625 2.3927L5.62494 9.99994Z"
-            fill="currentColor"
-        />
-    </svg>
-);
-
-const CARDS_IMGS = [
-    "/assets/imgs/pages/img-43-lg.webp",
-    "/assets/imgs/pages/img-74.webp",
-    "/assets/imgs/pages/img-75.webp",
-];
-
-const TAGS = ["Diseño Web", "Precio desde $5,499", "Entrega en 3 semanas", "Cotizador incluido"];
 
 const FOOTER_NAV = [
     { label: "Plan Negocio ↗", href: "#precios" },
@@ -116,26 +101,9 @@ export default function Section1() {
                                     </AtBtn>
                                 </div>
                             </div>
-                            <div className="col-xxl-4 col-lg-6 col-md-10 ms-lg-auto mt-lg-0 mt-4">
-                                <div className="sec-1-home-4__cards d-flex gap-3 mb-4">
-                                    {CARDS_IMGS.map((src, i) => (
-                                        <div key={i} className="sec-1-home-4__card rounded-3 overflow-hidden">
-                                            <img
-                                                src={src}
-                                                alt="Haza Munguia"
-                                                width={280}
-                                                height={200}
-                                                className="img-cover w-100 h-100" loading="lazy" />
-                                        </div>
-                                    ))}
-                                </div>
-                                <div className="sec-1-home-4__tags d-flex flex-wrap gap-3 mt-40 at_fade_anim" data-fade-from="bottom" data-delay="0.3">
-                                    {TAGS.map((tag, i) => (
-                                        <Link key={i} to="#" className="sec-1-home-4__tag">
-                                            {tag}
-                                            {TAG_ARROW_SVG}
-                                        </Link>
-                                    ))}
+                            <div id="cotizador" className="col-xxl-5 col-lg-6 ms-lg-auto mt-lg-0 mt-5">
+                                <div style={{ maxHeight: "72vh", overflowY: "auto", paddingRight: 2 }}>
+                                    <CotizadorWizard />
                                 </div>
                             </div>
                         </div>

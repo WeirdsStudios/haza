@@ -109,8 +109,8 @@ export default function Section4() {
                         <div className="col-xxl-6 col-lg-6">
                             <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
                                 <span className="text-uppercase">
-                                    <span className="text-1">Demos en vivo</span>
-                                    <span className="text-2">Demos en vivo</span>
+                                    <span className="text-1">Sitios que construimos</span>
+                                    <span className="text-2">Sitios que construimos</span>
                                 </span>
                                 <i>
                                     {ARROW_SVG}

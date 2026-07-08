@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { X } from "lucide-react";
 
 const POPULAR_SEARCHES = [
   "UI / UX Design",
@@ -42,7 +43,7 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
                   </Link>
                 </div>
                 <button type="button" className="at-search-close" onClick={onClose} aria-label="Close search">
-                  <i className="fa-light fa-xmark" />
+                  <X size={16} />
                 </button>
               </div>
             </div>
