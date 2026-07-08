@@ -1,5 +1,6 @@
-// File: /Users/hgmunguia/haza/src/shared/sections/index-4/CotizadorSection.tsx
 // Full 5-step cotizador wizard
+// REGLA: NUNCA usar emojis en este sitio. Siempre usar Font Awesome Pro 6 Light
+// (fa-light fa-<nombre>) — la librería ya está cargada en index.html via font-awesome-pro.css
 
 import { useState } from "react";
 
@@ -14,33 +15,34 @@ const WA_NUMBER = "5215612934010";
 
 // ─── Step data ────────────────────────────────────────────────────────────────
 
+// íconos = clase FA Pro 6 sin prefijo de peso (se renderiza con fa-light)
 const BUSINESS_TYPES = [
-  { id: "restaurante", icon: "🍽️", label: "Restaurante / Comida", sub: "Taquería, café, delivery, catering..." },
-  { id: "tienda", icon: "🛍️", label: "Tienda / Retail", sub: "Ropa, accesorios, productos físicos..." },
-  { id: "servicios", icon: "⚖️", label: "Servicios profesionales", sub: "Despacho, consultoría, coaching..." },
-  { id: "gimnasio", icon: "💪", label: "Gimnasio / Fitness", sub: "Gym, crossfit, yoga, pilates..." },
-  { id: "belleza", icon: "💆", label: "Belleza / Spa", sub: "Salón, spa, barber, uñas, bronceado..." },
-  { id: "otro", icon: "🏢", label: "Otro tipo de negocio", sub: "Cuéntanos, te orientamos" },
+  { id: "restaurante", icon: "fa-utensils",   label: "Restaurante / Comida",       sub: "Taquería, café, delivery, catering..." },
+  { id: "tienda",      icon: "fa-bag-shopping", label: "Tienda / Retail",           sub: "Ropa, accesorios, productos físicos..." },
+  { id: "servicios",   icon: "fa-briefcase",   label: "Servicios profesionales",    sub: "Despacho, consultoría, coaching..." },
+  { id: "gimnasio",    icon: "fa-dumbbell",    label: "Gimnasio / Fitness",         sub: "Gym, crossfit, yoga, pilates..." },
+  { id: "belleza",     icon: "fa-scissors",    label: "Belleza / Spa",              sub: "Salón, spa, barber, uñas, bronceado..." },
+  { id: "otro",        icon: "fa-building",    label: "Otro tipo de negocio",       sub: "Cuéntanos, te orientamos" },
 ];
 
 const URGENT_NEEDS = [
-  { id: "google", icon: "🔍", label: "No aparezco en Google", sub: "Mis clientes no me encuentran cuando buscan", planHint: "negocio" },
-  { id: "precios", icon: "💬", label: "Contesto las mismas preguntas de precio todo el día", sub: "Quiero automatizar mis cotizaciones", planHint: "negocio" },
-  { id: "viejo", icon: "🌐", label: "Mi sitio se ve viejo o no tengo uno", sub: "Necesito presencia profesional", planHint: "negocio" },
-  { id: "vender", icon: "🛒", label: "Quiero vender en línea, no solo mostrar", sub: "Catálogo + carrito + pagos reales", planHint: "tienda" },
-  { id: "profesional", icon: "⭐", label: "Quiero verme más profesional que mi competencia", sub: "Imagen, credibilidad y confianza", planHint: "negocio" },
+  { id: "google",      icon: "fa-magnifying-glass", label: "No aparezco en Google",                              sub: "Mis clientes no me encuentran cuando buscan",  planHint: "negocio" },
+  { id: "precios",     icon: "fa-message",          label: "Contesto las mismas preguntas de precio todo el día", sub: "Quiero automatizar mis cotizaciones",           planHint: "negocio" },
+  { id: "viejo",       icon: "fa-globe",            label: "Mi sitio se ve viejo o no tengo uno",                sub: "Necesito presencia profesional",                planHint: "negocio" },
+  { id: "vender",      icon: "fa-cart-shopping",    label: "Quiero vender en línea, no solo mostrar",            sub: "Catálogo + carrito + pagos reales",             planHint: "tienda"  },
+  { id: "profesional", icon: "fa-star",             label: "Quiero verme más profesional que mi competencia",    sub: "Imagen, credibilidad y confianza",              planHint: "negocio" },
 ];
 
 const BRAND_STATUS = [
-  { id: "completo", icon: "✅", label: "Ya tengo logo y colores", sub: "Puedo enviar mis archivos de marca" },
-  { id: "parcial", icon: "🎨", label: "Tengo algo, pero se puede mejorar", sub: "Logo básico o referencias visuales" },
-  { id: "cero", icon: "🚀", label: "Estoy empezando de cero", sub: "Necesito ayuda con la identidad de marca" },
+  { id: "completo", icon: "fa-circle-check", label: "Ya tengo logo y colores",            sub: "Puedo enviar mis archivos de marca" },
+  { id: "parcial",  icon: "fa-palette",      label: "Tengo algo, pero se puede mejorar", sub: "Logo básico o referencias visuales" },
+  { id: "cero",     icon: "fa-rocket",       label: "Estoy empezando de cero",           sub: "Necesito ayuda con la identidad de marca" },
 ];
 
 const PLAN_CARDS = [
   {
     id: "negocio",
-    icon: "🏪",
+    icon: "fa-store",
     label: "Plan Negocio",
     price: "$5,499 MXN",
     delivery: "3 semanas",
@@ -48,7 +50,7 @@ const PLAN_CARDS = [
   },
   {
     id: "tienda",
-    icon: "🛍️",
+    icon: "fa-bag-shopping",
     label: "Plan Tienda",
     price: "$8,999 MXN",
     delivery: "3-4 semanas",
@@ -56,7 +58,7 @@ const PLAN_CARDS = [
   },
   {
     id: "app",
-    icon: "📱",
+    icon: "fa-mobile-screen",
     label: "Plan App",
     price: "desde $28,000 MXN",
     delivery: "4-6 semanas",
@@ -64,7 +66,7 @@ const PLAN_CARDS = [
   },
   {
     id: "medida",
-    icon: "⚙️",
+    icon: "fa-sliders",
     label: "100% a la Medida",
     price: "desde $60,000 MXN",
     delivery: "Definido en llamada",
@@ -72,7 +74,7 @@ const PLAN_CARDS = [
   },
   {
     id: "ayuda",
-    icon: "🤝",
+    icon: "fa-circle-question",
     label: "No estoy seguro, ayúdame a decidir",
     price: "",
     delivery: "",
@@ -104,7 +106,7 @@ function buildWAMessage(state: {
   const brand = BRAND_STATUS.find((b) => b.id === state.brandStatus)?.label ?? state.brandStatus;
   const plan = PLAN_CARDS.find((p) => p.id === state.resolvedPlan);
   return encodeURIComponent(
-    `Hola Haza, hice la cotización en haza.help 🙋\n\n` +
+    `Hola Haza, hice la cotización en haza.help\n\n` +
     `*Tipo de negocio:* ${biz}\n` +
     `*Lo que más necesito:* ${need}\n` +
     `*Estado de mi marca:* ${brand}\n` +
@@ -217,7 +219,7 @@ function StepDot({ n, current, done }: { n: number; current: number; done: boole
         transition: "background 0.2s",
       }}
     >
-      {done ? "✓" : n}
+      {done ? <i className="fa-light fa-check" style={{ fontSize: 11 }} /> : n}
     </div>
   );
 }
@@ -335,7 +337,7 @@ export default function CotizadorSection() {
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 12 }}>
                   {BUSINESS_TYPES.map((bt) => (
                     <SelectCard key={bt.id} selected={businessType === bt.id} onClick={() => setBusinessType(bt.id)} center>
-                      <span style={{ fontSize: 42, lineHeight: 1, marginBottom: 10, display: "block" }}>{bt.icon}</span>
+                      <i className={`fa-light ${bt.icon}`} style={{ fontSize: 36, marginBottom: 12, display: "block", color: businessType === bt.id ? ACCENT : "rgba(255,255,255,0.7)" }} />
                       <span style={{ color: "#fff", fontWeight: 700, fontSize: 14, display: "block", marginBottom: 4, lineHeight: 1.25 }}>{bt.label}</span>
                       <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 11, display: "block", lineHeight: 1.4 }}>{bt.sub}</span>
                     </SelectCard>
@@ -360,7 +362,7 @@ export default function CotizadorSection() {
                   {URGENT_NEEDS.map((n) => (
                     <SelectCard key={n.id} selected={urgentNeed === n.id} onClick={() => setUrgentNeed(n.id)}>
                       <div style={{ display: "flex", alignItems: "center", gap: 14, width: "100%" }}>
-                        <span style={{ fontSize: 30, flexShrink: 0 }}>{n.icon}</span>
+                        <i className={`fa-light ${n.icon} fa-fw`} style={{ fontSize: 22, flexShrink: 0, color: urgentNeed === n.id ? ACCENT : "rgba(255,255,255,0.55)", width: 28, textAlign: "center" }} />
                         <div>
                           <span style={{ color: "#fff", fontWeight: 600, fontSize: 14, display: "block", marginBottom: 2 }}>{n.label}</span>
                           <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 12 }}>{n.sub}</span>
@@ -385,7 +387,7 @@ export default function CotizadorSection() {
                   {BRAND_STATUS.map((b) => (
                     <SelectCard key={b.id} selected={brandStatus === b.id} onClick={() => setBrandStatus(b.id)}>
                       <div style={{ display: "flex", alignItems: "center", gap: 14, width: "100%" }}>
-                        <span style={{ fontSize: 30, flexShrink: 0 }}>{b.icon}</span>
+                        <i className={`fa-light ${b.icon} fa-fw`} style={{ fontSize: 22, flexShrink: 0, color: brandStatus === b.id ? ACCENT : "rgba(255,255,255,0.55)", width: 28, textAlign: "center" }} />
                         <div>
                           <span style={{ color: "#fff", fontWeight: 600, fontSize: 14, display: "block", marginBottom: 2 }}>{b.label}</span>
                           <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 12 }}>{b.sub}</span>
@@ -410,7 +412,7 @@ export default function CotizadorSection() {
                   {PLAN_CARDS.map((pc) => (
                     <SelectCard key={pc.id} selected={plan === pc.id} onClick={() => handleSelectPlan(pc.id)}>
                       <div style={{ display: "flex", alignItems: "center", gap: 14, width: "100%" }}>
-                        <span style={{ fontSize: 28, flexShrink: 0 }}>{pc.icon}</span>
+                        <i className={`fa-light ${pc.icon} fa-fw`} style={{ fontSize: 22, flexShrink: 0, color: plan === pc.id ? ACCENT : "rgba(255,255,255,0.55)", width: 28, textAlign: "center" }} />
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
                             <span style={{ color: "#fff", fontWeight: 700, fontSize: 14 }}>{pc.label}</span>

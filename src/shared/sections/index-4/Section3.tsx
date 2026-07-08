@@ -304,7 +304,7 @@ export default function Section3() {
           >
             <div>
               <div style={{ color: "rgba(255,255,255,0.85)", fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 6 }}>
-                ⚡ Oferta de lanzamiento · Solo 8 lugares
+                Oferta de lanzamiento · Solo 8 lugares
               </div>
               <div style={{ color: "#fff", fontWeight: 700, fontSize: "clamp(1.1rem, 3vw, 1.5rem)", lineHeight: 1.2, marginBottom: 4 }}>
                 Plan Negocio a $4,499 MXN
