@@ -7,13 +7,10 @@ import { MainMenuRootList } from "@/shared/mobile-menu/MobileMenuCloneContext";
 const NAV_ITEMS = [
   { label: "Inicio",       href: "#inicio" },
   { label: "Servicios",    href: "#servicios" },
-  { label: "Precios",      href: "#precios" },
   { label: "Cotizador",    href: "#cotizador" },
   { label: "Ejemplos",     href: "#demos" },
   { label: "Quién soy",    href: "#quien" },
-  { label: "Testimonios",  href: "#testimonios" },
   { label: "Blog",         href: "#blog" },
-  { label: "Chat",         href: "#chat" },
 ] as const;
 
 function AnchorSwap({ href, label }: { href: string; label: string }) {

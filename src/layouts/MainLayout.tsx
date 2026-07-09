@@ -124,19 +124,6 @@ export default function MainLayout({
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  // Sticky header on scroll (mirrors useHeaderInteractive behaviour for all headers)
-  useEffect(() => {
-    const el = document.getElementById("header-sticky");
-    if (!el) return;
-    const onScroll = () => {
-      const y = window.scrollY ?? window.pageYOffset;
-      el.classList.toggle("header-sticky", y >= 20);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   const HeaderComponent = HEADER_COMPONENTS[headerStyle] ?? Header4;
   const FooterComponent = FOOTER_COMPONENTS[footerStyle] ?? Footer1;
 
@@ -146,17 +133,17 @@ export default function MainLayout({
       <SmoothScrollEffect />
       <GlobalEffects />
       <ThemeRouteSync />
-      <HeaderComponent
-        {...(headerProps ?? {})}
-        onOpenSearch={handlers.openSearch}
-        onToggleSidebar={handlers.toggleSidebar}
-        onOpenHamburgerMenu={handlers.openHamburgerMenu}
-      />
       <SideBar open={sidebarOpen} hamburgerOpen={hamburgerMenuOpen} onClose={handlers.closeAllMenus} />
       <PopupSearch open={searchOpen} onClose={handlers.closeSearch} />
 
       <div id="smooth-wrapper">
         <div id="smooth-content" className="z-index-3">
+          <HeaderComponent
+            {...(headerProps ?? {})}
+            onOpenSearch={handlers.openSearch}
+            onToggleSidebar={handlers.toggleSidebar}
+            onOpenHamburgerMenu={handlers.openHamburgerMenu}
+          />
           <main className={mainClass}>
             <Outlet />
           </main>

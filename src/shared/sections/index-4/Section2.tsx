@@ -268,10 +268,19 @@ export default function Section2() {
                     </div>
                     <div className="row pt-50">
                         <div className="col-12 d-flex justify-content-center">
-                            <a href="#precios" className="at-btn text-white rounded-3"
-                              style={{ transition: 'transform 0.18s ease, box-shadow 0.18s ease' }}
+                            <button
+                              type="button"
+                              className="at-btn text-white rounded-3"
+                              style={{ transition: 'transform 0.18s ease, box-shadow 0.18s ease', border: 'none', cursor: 'pointer' }}
                               onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(0,0,0,0.45)'; }}
                               onMouseLeave={(e) => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}
+                              onClick={() => {
+                                const t = document.querySelector("#precios");
+                                if (!t) return;
+                                const s = (window as unknown as { __gsapSmoother?: { scrollTo: (el: Element, smooth: boolean) => void } }).__gsapSmoother;
+                                if (s?.scrollTo) s.scrollTo(t, true);
+                                else t.scrollIntoView({ behavior: "smooth" });
+                              }}
                             >
                                 <span>
                                     <span className="text-1">Ver precios</span>
@@ -281,7 +290,7 @@ export default function Section2() {
                                     {ARROW_SVG}
                                     {ARROW_SVG}
                                 </i>
-                            </a>
+                            </button>
                         </div>
                     </div>
                 </div>

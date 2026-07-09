@@ -59,16 +59,23 @@ export default function Section1() {
                                 </p>
                                 {/* Botones CTA principales */}
                                 <div className="d-flex flex-wrap gap-3">
-                                    <a
-                                        href="#precios"
+                                    <button
+                                        type="button"
                                         className="at-btn text-white rounded-3"
-                                        style={{ padding: '14px 28px', fontSize: 13, fontWeight: 700 }}
+                                        style={{ padding: '14px 28px', fontSize: 13, fontWeight: 700, border: 'none', cursor: 'pointer' }}
+                                        onClick={() => {
+                                            const t = document.querySelector("#precios");
+                                            if (!t) return;
+                                            const s = (window as unknown as { __gsapSmoother?: { scrollTo: (el: Element, smooth: boolean) => void } }).__gsapSmoother;
+                                            if (s?.scrollTo) s.scrollTo(t, true);
+                                            else t.scrollIntoView({ behavior: "smooth" });
+                                        }}
                                     >
                                         <span>
                                             <span className="text-1">VER PRECIOS</span>
                                             <span className="text-2">VER PRECIOS</span>
                                         </span>
-                                    </a>
+                                    </button>
                                     <a
                                         href="https://wa.me/5215612934010?text=Hola%2C+quiero+un+sitio+web+para+mi+negocio."
                                         target="_blank"

@@ -6,11 +6,13 @@ import App from "@/App";
 // Bug C: prevent browser from restoring scroll position when URL has a hash
 window.history.scrollRestoration = "manual";
 
-// Capture and clear hash BEFORE React renders to prevent Chrome's DOM-retry scroll
-const _initHash = window.location.hash;
-if (_initHash && _initHash.length > 1) {
+// Clear any hash from the URL immediately and force scroll to top.
+// Hash anchors are navigation shortcuts, not page state — we never want to
+// auto-scroll to a section on load/reload because it causes the "page loads
+// at the bottom" bug (GSAP ScrollSmoother would restore the position later).
+if (window.location.hash) {
   history.replaceState(null, "", window.location.pathname + window.location.search);
-  (window as unknown as Record<string, unknown>).__initialHash = _initHash;
+  window.scrollTo(0, 0);
 }
 
 // PWA service worker
