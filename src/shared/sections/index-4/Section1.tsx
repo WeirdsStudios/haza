@@ -35,7 +35,7 @@ export default function Section1() {
                         <div className="row mb-2">
                             <div className="col-12">
                                 <span className="sec-1-home-4__tagline d-inline-block">
-                                    [ Sitios web para negocios ]
+                                    [ Sitios web y apps en México ]
                                 </span>
                             </div>
                         </div>
@@ -51,11 +51,10 @@ export default function Section1() {
                                 data-delay="0.1"
                             >
                                 <h4 className="sec-1-home-4__headline fw-600 text-white mb-3 lh-1">
-                                    Tu negocio en internet, funcionando en 3 semanas.
+                                    Cada negocio es distinto.<br></br> Lo que necesitas también.
                                 </h4>
-                                <p className="text-white opacity-75 mb-4" style={{ fontSize: 16, lineHeight: 1.65 }}>
-                                    Diseño mobile-first, cotizador interactivo y SEO básico incluidos.
-                                    Sin contratos largos, sin letra chica — precio fijo desde el primer mensaje.
+                                <p className="text-white opacity-75 mb-4" style={{ fontSize: 22, lineHeight: 1.65 }}>
+                                    Cuéntanos qué vendes y qué te urge resolver. En unos minutos sabrás qué plan encaja contigo, sin adivinar, ni sentirte presionado.
                                 </p>
                                 {/* Botones CTA principales */}
                                 <div className="d-flex flex-wrap gap-3">
