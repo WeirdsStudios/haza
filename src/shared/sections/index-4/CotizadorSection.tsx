@@ -82,7 +82,7 @@ function buildWAMessage(state: {
   const brand = BRAND_STATUS.find((b) => b.id === state.brandStatus)?.label ?? state.brandStatus;
   const plan = PLAN_CARDS.find((p) => p.id === state.resolvedPlan);
   return encodeURIComponent(
-    `Hola Haza, hice la cotización en haza.help\n\n` +
+    `Hola Haza, hice la cotización en Haza\n\n` +
     `*Tipo de negocio:* ${biz}\n` +
     `*Lo que más necesito:* ${need}\n` +
     `*Estado de mi marca:* ${brand}\n` +
@@ -106,7 +106,7 @@ function printQuote(state: {
   const plan = PLAN_CARDS.find((p) => p.id === state.resolvedPlan);
   const win = window.open("", "_blank");
   if (!win) return;
-  win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Cotización haza.help</title>
+  win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Cotización Haza</title>
   <style>
     body{font-family:system-ui,sans-serif;padding:40px;max-width:580px;margin:0 auto;color:#111}
     .brand{font-size:20px;font-weight:800;color:#FF6530;margin-bottom:24px}
@@ -119,7 +119,7 @@ function printQuote(state: {
     .ft{font-size:12px;color:#aaa}
     @media print{.noprint{display:none}}
   </style></head><body>
-  <div class="brand">haza.help</div>
+  <div class="brand">Haza</div>
   <h1>Tu cotización personalizada</h1>
   <div class="lbl">Tipo de negocio</div><div class="val">${biz}</div>
   <div class="lbl">Lo que más necesitas</div><div class="val">${need}</div>
@@ -132,7 +132,7 @@ function printQuote(state: {
   <div class="lbl">Nombre</div><div class="val">${state.name}</div>
   <div class="lbl">WhatsApp</div><div class="val">${state.phone}</div>
   <hr/>
-  <div class="ft">haza.help · hola@haza.help · WA: +52 1 56 1293 4010 · CDMX, México</div>
+  <div class="ft">Haza · hola@haza.help · WA: +52 1 56 1293 4010 · CDMX, México</div>
   <script>window.print();<\/script>
   </body></html>`);
   win.document.close();
@@ -163,8 +163,8 @@ function SelectCard({
         gap: 6,
         background: selected ? ACCENT_BG : CARD_BG,
         border: selected ? BORDER_ACTIVE : BORDER,
-        borderRadius: 12,
-        padding: center ? "1.4rem 1rem" : "1rem 1.125rem",
+        borderRadius: 8,
+        padding: center ? "0.6rem 0.5rem" : "0.45rem 0.6rem",
         cursor: "pointer",
         width: "100%",
         transition: "border-color 0.2s, background 0.2s, transform 0.15s",
@@ -181,21 +181,21 @@ function StepDot({ n, current, done }: { n: number; current: number; done: boole
   return (
     <div
       style={{
-        width: 28,
-        height: 28,
+        width: 20,
+        height: 20,
         borderRadius: "50%",
         background: done || active ? ACCENT : "rgba(255,255,255,0.1)",
         color: "#fff",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        fontSize: 12,
+        fontSize: 10,
         fontWeight: 700,
         flexShrink: 0,
         transition: "background 0.2s",
       }}
     >
-      {done ? <Check size={11} /> : n}
+      {done ? <Check size={9} /> : n}
     </div>
   );
 }
@@ -233,12 +233,12 @@ export function CotizadorWizard() {
 
   const cardStyle: React.CSSProperties = {
     background: "#111",
-    borderRadius: 16,
-    padding: "clamp(1.25rem, 3vw, 2rem)",
+    borderRadius: 12,
+    padding: "clamp(0.75rem, 1.5vw, 1rem)",
   };
 
   const labelStyle: React.CSSProperties = {
-    fontSize: 12,
+    fontSize: 10,
     fontWeight: 700,
     letterSpacing: "0.08em",
     textTransform: "uppercase",
@@ -248,40 +248,40 @@ export function CotizadorWizard() {
   const titleStyle: React.CSSProperties = {
     color: "#fff",
     fontWeight: 700,
-    fontSize: "clamp(1rem, 2.5vw, 1.3rem)",
-    margin: "0.375rem 0 1.25rem",
+    fontSize: "clamp(0.8rem, 1.8vw, 0.95rem)",
+    margin: "0.2rem 0 0.6rem",
     lineHeight: 1.3,
   };
 
   const nextBtn: React.CSSProperties = {
     display: "inline-flex",
     alignItems: "center",
-    gap: 8,
+    gap: 6,
     background: ACCENT,
     color: "#fff",
     border: "none",
-    borderRadius: 8,
-    padding: "13px 28px",
+    borderRadius: 6,
+    padding: "7px 14px",
     fontWeight: 700,
-    fontSize: 15,
+    fontSize: 12,
     cursor: "pointer",
     transition: "opacity 0.2s",
-    marginTop: "1.25rem",
+    marginTop: "0.6rem",
   };
 
   return (
     <div style={cardStyle}>
       {/* Progress */}
-      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: "1.5rem", flexWrap: "wrap" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: "0.75rem", flexWrap: "wrap" }}>
         {[1, 2, 3, 4, 5].map((n) => (
-          <div key={n} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div key={n} style={{ display: "flex", alignItems: "center", gap: 5 }}>
             <StepDot n={n} current={step} done={n < step} />
             {n < 5 && (
-              <div style={{ width: 24, height: 1, background: n < step ? ACCENT : "rgba(255,255,255,0.1)" }} />
+              <div style={{ width: 14, height: 1, background: n < step ? ACCENT : "rgba(255,255,255,0.1)" }} />
             )}
           </div>
         ))}
-        <span style={{ color: "rgba(255,255,255,0.35)", fontSize: 12, marginLeft: 8 }}>
+        <span style={{ color: "rgba(255,255,255,0.35)", fontSize: 10, marginLeft: 5 }}>
           Paso {step} de 5
         </span>
       </div>
@@ -290,12 +290,12 @@ export function CotizadorWizard() {
         {step === 1 && (
           <>
             <h3 style={titleStyle}>¿Qué tipo de negocio tienes?</h3>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(130px, 1fr))", gap: 10 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(85px, 1fr))", gap: 6 }}>
               {BUSINESS_TYPES.map((bt) => (
                 <SelectCard key={bt.id} selected={businessType === bt.id} onClick={() => setBusinessType(bt.id)} center>
-                  <bt.icon size={32} color={businessType === bt.id ? ACCENT : "rgba(255,255,255,0.7)"} style={{ marginBottom: 10 }} />
-                  <span style={{ color: "#fff", fontWeight: 700, fontSize: 13, display: "block", marginBottom: 4, lineHeight: 1.25 }}>{bt.label}</span>
-                  <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 11, display: "block", lineHeight: 1.4 }}>{bt.sub}</span>
+                  <bt.icon size={18} color={businessType === bt.id ? ACCENT : "rgba(255,255,255,0.7)"} style={{ marginBottom: 4 }} />
+                  <span style={{ color: "#fff", fontWeight: 700, fontSize: 11, display: "block", marginBottom: 2, lineHeight: 1.25 }}>{bt.label}</span>
+                  <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 10, display: "block", lineHeight: 1.3 }}>{bt.sub}</span>
                 </SelectCard>
               ))}
             </div>
@@ -313,20 +313,20 @@ export function CotizadorWizard() {
         {step === 2 && (
           <>
             <h3 style={titleStyle}>¿Qué te urge resolver más ahorita?</h3>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
               {URGENT_NEEDS.map((n) => (
                 <SelectCard key={n.id} selected={urgentNeed === n.id} onClick={() => setUrgentNeed(n.id)}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 14, width: "100%" }}>
-                    <n.icon size={22} color={urgentNeed === n.id ? ACCENT : "rgba(255,255,255,0.55)"} style={{ flexShrink: 0, width: 28 }} />
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, width: "100%" }}>
+                    <n.icon size={15} color={urgentNeed === n.id ? ACCENT : "rgba(255,255,255,0.55)"} style={{ flexShrink: 0, width: 18 }} />
                     <div>
-                      <span style={{ color: "#fff", fontWeight: 600, fontSize: 14, display: "block", marginBottom: 2 }}>{n.label}</span>
-                      <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 12 }}>{n.sub}</span>
+                      <span style={{ color: "#fff", fontWeight: 600, fontSize: 12, display: "block", marginBottom: 1 }}>{n.label}</span>
+                      <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 10 }}>{n.sub}</span>
                     </div>
                   </div>
                 </SelectCard>
               ))}
             </div>
-            <div style={{ display: "flex", gap: 10, marginTop: "1.25rem" }}>
+            <div style={{ display: "flex", gap: 6, marginTop: "0.6rem" }}>
               <button style={{ ...nextBtn, background: "rgba(255,255,255,0.08)" }} onClick={() => setStep(1)}>← Atrás</button>
               <button style={{ ...nextBtn, opacity: canNext(2) ? 1 : 0.4 }} disabled={!canNext(2)} onClick={() => setStep(3)}>Siguiente →</button>
             </div>
@@ -337,20 +337,20 @@ export function CotizadorWizard() {
         {step === 3 && (
           <>
             <h3 style={titleStyle}>¿Qué tan lista está tu marca?</h3>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
               {BRAND_STATUS.map((b) => (
                 <SelectCard key={b.id} selected={brandStatus === b.id} onClick={() => setBrandStatus(b.id)}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 14, width: "100%" }}>
-                    <b.icon size={22} color={brandStatus === b.id ? ACCENT : "rgba(255,255,255,0.55)"} style={{ flexShrink: 0, width: 28 }} />
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, width: "100%" }}>
+                    <b.icon size={15} color={brandStatus === b.id ? ACCENT : "rgba(255,255,255,0.55)"} style={{ flexShrink: 0, width: 18 }} />
                     <div>
-                      <span style={{ color: "#fff", fontWeight: 600, fontSize: 14, display: "block", marginBottom: 2 }}>{b.label}</span>
-                      <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 12 }}>{b.sub}</span>
+                      <span style={{ color: "#fff", fontWeight: 600, fontSize: 12, display: "block", marginBottom: 1 }}>{b.label}</span>
+                      <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 10 }}>{b.sub}</span>
                     </div>
                   </div>
                 </SelectCard>
               ))}
             </div>
-            <div style={{ display: "flex", gap: 10, marginTop: "1.25rem" }}>
+            <div style={{ display: "flex", gap: 6, marginTop: "0.6rem" }}>
               <button style={{ ...nextBtn, background: "rgba(255,255,255,0.08)" }} onClick={() => setStep(2)}>← Atrás</button>
               <button style={{ ...nextBtn, opacity: canNext(3) ? 1 : 0.4 }} disabled={!canNext(3)} onClick={() => setStep(4)}>Siguiente →</button>
             </div>
@@ -361,21 +361,21 @@ export function CotizadorWizard() {
         {step === 4 && (
           <>
             <h3 style={titleStyle}>Elige lo que tu negocio necesita</h3>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
               {PLAN_CARDS.map((pc) => (
                 <SelectCard key={pc.id} selected={plan === pc.id} onClick={() => handleSelectPlan(pc.id)}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 14, width: "100%" }}>
-                    <pc.icon size={22} color={plan === pc.id ? ACCENT : "rgba(255,255,255,0.55)"} style={{ flexShrink: 0, width: 28 }} />
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, width: "100%" }}>
+                    <pc.icon size={15} color={plan === pc.id ? ACCENT : "rgba(255,255,255,0.55)"} style={{ flexShrink: 0, width: 18 }} />
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
-                        <span style={{ color: "#fff", fontWeight: 700, fontSize: 14 }}>{pc.label}</span>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 6 }}>
+                        <span style={{ color: "#fff", fontWeight: 700, fontSize: 12 }}>{pc.label}</span>
                         {pc.price && (
-                          <span style={{ color: ACCENT, fontWeight: 700, fontSize: 13, whiteSpace: "nowrap", flexShrink: 0 }}>{pc.price}</span>
+                          <span style={{ color: ACCENT, fontWeight: 700, fontSize: 11, whiteSpace: "nowrap", flexShrink: 0 }}>{pc.price}</span>
                         )}
                       </div>
-                      <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 12, display: "block", marginTop: 2 }}>{pc.desc}</span>
+                      <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 10, display: "block", marginTop: 1 }}>{pc.desc}</span>
                       {pc.delivery && (
-                        <span style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", display: "block", marginTop: 2 }}>Entrega: {pc.delivery}</span>
+                        <span style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", display: "block", marginTop: 1 }}>Entrega: {pc.delivery}</span>
                       )}
                     </div>
                   </div>
@@ -383,16 +383,16 @@ export function CotizadorWizard() {
               ))}
             </div>
             {plan === "ayuda" && resolvedPlan && (
-              <div style={{ marginTop: "1rem", padding: "0.75rem 1rem", background: ACCENT_BG, borderRadius: 8, border: BORDER_ACTIVE }}>
-                <span style={{ color: ACCENT, fontWeight: 700, fontSize: 13 }}>
+              <div style={{ marginTop: "0.5rem", padding: "0.4rem 0.6rem", background: ACCENT_BG, borderRadius: 6, border: BORDER_ACTIVE }}>
+                <span style={{ color: ACCENT, fontWeight: 700, fontSize: 11 }}>
                   Te recomendamos: {PLAN_CARDS.find((p) => p.id === resolvedPlan)?.label}
                 </span>
-                <span style={{ color: "rgba(255,255,255,0.5)", fontSize: 12, display: "block", marginTop: 2 }}>
+                <span style={{ color: "rgba(255,255,255,0.5)", fontSize: 10, display: "block", marginTop: 1 }}>
                   Basado en tu necesidad principal
                 </span>
               </div>
             )}
-            <div style={{ display: "flex", gap: 10, marginTop: "1.25rem" }}>
+            <div style={{ display: "flex", gap: 6, marginTop: "0.6rem" }}>
               <button style={{ ...nextBtn, background: "rgba(255,255,255,0.08)" }} onClick={() => setStep(3)}>← Atrás</button>
               <button style={{ ...nextBtn, opacity: canNext(4) ? 1 : 0.4 }} disabled={!canNext(4)} onClick={() => setStep(5)}>Ver mi cotización →</button>
             </div>
@@ -405,7 +405,7 @@ export function CotizadorWizard() {
             <h3 style={titleStyle}>Tu cotización está lista</h3>
 
             {/* Summary */}
-            <div style={{ background: "rgba(255,255,255,0.04)", borderRadius: 10, padding: "1rem 1.25rem", marginBottom: "1.5rem" }}>
+            <div style={{ background: "rgba(255,255,255,0.04)", borderRadius: 8, padding: "0.5rem 0.75rem", marginBottom: "0.75rem" }}>
               {[
                 { lbl: "Negocio", val: BUSINESS_TYPES.find((b) => b.id === businessType)?.label },
                 { lbl: "Necesidad principal", val: URGENT_NEEDS.find((n) => n.id === urgentNeed)?.label },
@@ -413,17 +413,17 @@ export function CotizadorWizard() {
                 { lbl: "Plan", val: PLAN_CARDS.find((p) => p.id === resolvedPlan)?.label },
                 { lbl: "Inversión", val: PLAN_CARDS.find((p) => p.id === resolvedPlan)?.price },
               ].map(({ lbl, val }) => val ? (
-                <div key={lbl} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "6px 0", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-                  <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 13 }}>{lbl}</span>
-                  <span style={{ color: "#fff", fontWeight: 600, fontSize: 13, textAlign: "right" }}>{val}</span>
+                <div key={lbl} style={{ display: "flex", justifyContent: "space-between", gap: 8, padding: "4px 0", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+                  <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 11 }}>{lbl}</span>
+                  <span style={{ color: "#fff", fontWeight: 600, fontSize: 11, textAlign: "right" }}>{val}</span>
                 </div>
               ) : null)}
             </div>
 
             {/* Name + Phone inputs */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: "1.5rem" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: "0.75rem" }}>
               <div>
-                <label style={{ ...labelStyle, display: "block", marginBottom: 6 }}>Tu nombre</label>
+                <label style={{ ...labelStyle, display: "block", marginBottom: 4 }}>Tu nombre</label>
                 <input
                   type="text"
                   value={name}
@@ -433,16 +433,16 @@ export function CotizadorWizard() {
                     width: "100%",
                     background: CARD_BG,
                     border: BORDER,
-                    borderRadius: 8,
-                    padding: "12px 14px",
+                    borderRadius: 6,
+                    padding: "7px 10px",
                     color: "#fff",
-                    fontSize: 14,
+                    fontSize: 12,
                     outline: "none",
                   }}
                 />
               </div>
               <div>
-                <label style={{ ...labelStyle, display: "block", marginBottom: 6 }}>Tu WhatsApp</label>
+                <label style={{ ...labelStyle, display: "block", marginBottom: 4 }}>Tu WhatsApp</label>
                 <input
                   type="tel"
                   value={phone}
@@ -452,10 +452,10 @@ export function CotizadorWizard() {
                     width: "100%",
                     background: CARD_BG,
                     border: BORDER,
-                    borderRadius: 8,
-                    padding: "12px 14px",
+                    borderRadius: 6,
+                    padding: "7px 10px",
                     color: "#fff",
-                    fontSize: 14,
+                    fontSize: 12,
                     outline: "none",
                   }}
                 />
@@ -463,7 +463,7 @@ export function CotizadorWizard() {
             </div>
 
             {/* Action buttons */}
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
               <button
                 style={{ ...nextBtn, background: "rgba(255,255,255,0.08)" }}
                 onClick={() => printQuote(waState)}
@@ -480,7 +480,7 @@ export function CotizadorWizard() {
               </a>
             </div>
             <button
-              style={{ ...labelStyle, marginTop: "1rem", background: "none", border: "none", cursor: "pointer", display: "block" }}
+              style={{ ...labelStyle, marginTop: "0.5rem", background: "none", border: "none", cursor: "pointer", display: "block" }}
               onClick={() => { setStep(1); setBusinessType(""); setUrgentNeed(""); setBrandStatus(""); setPlan(""); setResolvedPlan(""); setName(""); setPhone(""); }}
             >
               Empezar de nuevo

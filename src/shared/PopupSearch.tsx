@@ -39,7 +39,7 @@ export default function PopupSearch({ open, onClose }: PopupSearchProps) {
               <div className="at-search-top d-flex justify-content-between align-items-center">
                 <div className="at-header-logo at-search-logo">
                   <Link to="/" className="text-decoration-none d-inline-flex align-items-center gap-2">
-                    <img data-width="30" src="/assets/imgs/hm/logohm_isotipo.svg" alt="Haza Munguia" style={{ height: 30, width: "auto" }} className="dark-mode-invert" />
+                    <img data-width="30" src="/assets/imgs/hm/logohm_isotipo.svg" alt="Haza" style={{ height: 30, width: "auto" }} className="dark-mode-invert" />
                   </Link>
                 </div>
                 <button type="button" className="at-search-close" onClick={onClose} aria-label="Close search">

@@ -58,7 +58,7 @@ export default function Footer1() {
               <div className="d-flex flex-wrap align-items-start gap-4">
                 <img
                   src="/assets/imgs/hm/logohm_bco_logo.svg"
-                  alt="Haza Munguia"
+                  alt="Haza"
                   style={{ height: 32, width: "auto" }}
                 />
               </div>
@@ -105,7 +105,7 @@ export default function Footer1() {
               </div>
               <div className="col-xxl-9 col-lg-8 col-12 text-lg-end">
                 <h1 className="fz-160 common-white mb-0 text-scale-anim">
-                  haza.help
+                  Haza
                 </h1>
               </div>
             </div>
@@ -115,7 +115,7 @@ export default function Footer1() {
             <div className="row align-items-center g-3">
               <div className="col-lg-2">
                 <div className="at-footer-copyright-wrap text">
-                  <span className="at-footer-copyright">© 2025 haza.help. Todos los derechos reservados.</span>
+                  <span className="at-footer-copyright">© 2025 Haza. Todos los derechos reservados.</span>
                 </div>
               </div>
               <div className="col-lg-8">

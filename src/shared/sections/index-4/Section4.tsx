@@ -253,7 +253,7 @@ export default function Section4() {
                     PWA · Progresive Web App
                 </span>
                 <p style={{ color: '#fff', fontWeight: 700, fontSize: 'clamp(1rem, 2vw, 1.25rem)', margin: '0 0 6px', lineHeight: 1.3 }}>
-                    haza.help también funciona como app — sin App Store.
+                    Haza también funciona como app — sin App Store.
                 </p>
                 <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 14, margin: 0, lineHeight: 1.55 }}>
                     Android/Chrome: toca los 3 puntos → "Instalar app". iPhone/Safari: toca Compartir → "Agregar a inicio".

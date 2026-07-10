@@ -13,7 +13,7 @@ export default function Home4Page() {
   return (
     <>
       <PageMeta
-        title="Haza Munguia — Sitio web para tu negocio desde $5,499 MXN"
+        title="Haza — Sitio web para tu negocio desde $5,499 MXN"
         description="Diseño mobile-first, cotizador en línea y SEO básico incluidos. Entrega en 3 semanas. Sin sorpresas de precio. CDMX, México."
       />
       <Section1 />

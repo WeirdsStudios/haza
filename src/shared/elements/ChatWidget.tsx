@@ -112,7 +112,7 @@ export function ChatWidget({ onClose, height = 480 }: { onClose?: () => void; he
                     </div>
                     <div style={{ flex: 1 }}>
                         <div style={{ color: "#fff", fontWeight: 600, fontSize: 14, lineHeight: 1.2 }}>
-                            Haza Munguia
+                            Haza
                         </div>
                         <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 3 }}>
                             <span

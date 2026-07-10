@@ -131,7 +131,7 @@ export default function Section2() {
                             <div className="pt-40 ps-5 d-none d-md-block">
                                 <img
                                     src="/assets/imgs/pages/img-gemstone.webp"
-                                    alt="Haza Munguia"
+                                    alt="Haza"
                                     width={78}
                                     height={110}
                                     className="portfolio-text"
@@ -152,7 +152,7 @@ export default function Section2() {
                                         <div className="icon-shape size-60 rounded-2 fix">
                                             <img
                                                 src={src}
-                                                alt="Haza Munguia"
+                                                alt="Haza"
                                                 width={60}
                                                 height={60}
                                                 className="img-cover w-100 h-100" loading="lazy" />
@@ -213,7 +213,7 @@ export default function Section2() {
                                         <Link to="#" className="p-absolute top-0 left-0">
                                             <img
                                                 src={service.imgTop!}
-                                                alt="Haza Munguia"
+                                                alt="Haza"
                                                 width={400}
                                                 height={300}
                                                 className="img-cover w-100 h-100" loading="lazy" />
@@ -221,7 +221,7 @@ export default function Section2() {
                                         <Link to="#" className="p-absolute bottom-0 start-0 end-0">
                                             <img
                                                 src={service.imgBottom!}
-                                                alt="Haza Munguia"
+                                                alt="Haza"
                                                 width={400}
                                                 height={300}
                                                 className="img-cover w-100 h-100" loading="lazy" />
@@ -241,7 +241,7 @@ export default function Section2() {
                                         <Link to="#" className="p-absolute bottom-0 start-0 end-0">
                                             <img
                                                 src={service.img!}
-                                                alt="Haza Munguia"
+                                                alt="Haza"
                                                 width={400}
                                                 height={300}
                                                 className="img-cover w-100 h-100" loading="lazy" />

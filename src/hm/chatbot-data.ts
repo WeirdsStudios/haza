@@ -1,7 +1,7 @@
-export const BOT_NAME = "Asistente haza.help";
+export const BOT_NAME = "Asistente Haza";
 
 export const BOT_WELCOME =
-  "Hola, soy el asistente de haza.help. " +
+  "Hola, soy el asistente de Haza. " +
   "Cuéntame: ¿qué tipo de negocio tienes?";
 
 // ── INDUSTRIAS ──────────────────────────────────────

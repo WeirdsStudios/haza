@@ -1,6 +1,6 @@
 import { MainMenuRootList } from "@/shared/mobile-menu/MobileMenuCloneContext";
 
-// Menú de navegación principal — haza.help
+// Menú de navegación principal — Haza
 // Cada item hace scroll suave a su sección correspondiente en la landing.
 // Para agregar o renombrar una sección: edita NAV_ITEMS y agrega el id
 // correspondiente al elemento raíz de esa sección.

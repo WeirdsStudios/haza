@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import MainMenu from "@/shared/MainMenu";
 
-// Navbar principal del sitio haza.help
+// Navbar principal del sitio Haza
 // Altura compacta: sin Topbar, padding mínimo, logo + nav + CTA
 export default function Header4() {
     return (
@@ -20,12 +20,12 @@ export default function Header4() {
                                     <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
                                         <img
                                             src="/assets/imgs/hm/logohm_isotipo.svg"
-                                            alt="Haza Munguia"
+                                            alt="Haza"
                                             style={{ height: 28, width: 'auto' }}
                                             loading="lazy"
                                         />
                                         <span style={{ fontWeight: 800, fontSize: 17, letterSpacing: '-0.02em' }}>
-                                            haza.help
+                                            Haza
                                         </span>
                                     </Link>
                                 </div>

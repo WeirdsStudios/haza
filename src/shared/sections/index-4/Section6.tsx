@@ -50,7 +50,7 @@ export default function Section6() {
                     <div style={{ flexShrink: 0 }}>
                         <img
                             src="/assets/imgs/hm/haza1.webp"
-                            alt="Haza Munguia"
+                            alt="Haza"
                             width={96}
                             height={96}
                             loading="lazy"
@@ -69,7 +69,7 @@ export default function Section6() {
                     <div style={{ flex: 1, minWidth: 220 }}>
                         <div style={{ marginBottom: "0.75rem" }}>
                             <span style={{ color: "#fff", fontWeight: 700, fontSize: 20, display: "block", marginBottom: 2 }}>
-                                Haza Munguia
+                                Haza
                             </span>
                             <span style={{ color: "rgba(255,255,255,0.45)", fontSize: 13 }}>
                                 Design Engineer · Fundador · CDMX
