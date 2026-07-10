@@ -99,7 +99,7 @@ export const INDUSTRIES = [
     label: "Servicios profesionales",
     demo: "CotizaPro",
     demoDesc: "cotizaciones automáticas e inteligentes",
-    module: "Cotizador Inteligente",
+    module: "CotizaPro",
     response:
       "Para servicios profesionales tenemos " +
       "CotizaPro — tus clientes responden unas " +

@@ -19,7 +19,7 @@ const SOCIAL_ARROW = (
   </svg>
 );
 
-const FOOTER_SERVICES = ["Negocio $5,499", "Tienda en Línea $14,900", "Cotizador Inteligente $13,900", "Reservas y Citas $12,900", "Mantenimiento $399/mes"];
+const FOOTER_SERVICES = ["Basics $5,900", "La Carta $12,900", "VidaClínica $12,900", "CotizaPro $12,900", "Selecto $12,900", "Reserva+ $12,900"];
 
 const SOCIAL_LINKS = [
   { label: "Instagram", href: "https://instagram.com/hazamunguia" },

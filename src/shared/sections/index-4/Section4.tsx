@@ -6,7 +6,6 @@ import PwaInstallBanner from "@/shared/elements/PwaInstallBanner";
 // Home 4 — Sección 4: Ejemplos reales
 // Incluye: 5 demos por industria + tarjeta "100% a la Medida" + tarjeta PWA demo
 
-const WA_MEDIDA = "https://wa.me/5215612934010?text=Hola%2C+me+interesa+un+proyecto+100%25+a+la+medida.+%C2%BFPodemos+agendar+una+llamada%3F";
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -59,7 +58,7 @@ const DEMO_CARDS = [
     {
         title: "Tienda en línea completa",
         badge: "RETAIL Y BOUTIQUE",
-        desc: "Catálogo con fotos, carrito de compra y pago con Mercado Pago. Tienda en Línea $14,900 MXN.",
+        desc: "Catálogo con fotos, carrito de compra y pago con Mercado Pago. Selecto $12,900 MXN.",
         img: "/assets/imgs/pages/img-84.webp",
         link: "/creaciones",
     },
@@ -103,7 +102,7 @@ export default function Section4() {
                                 <i>{ARROW_SVG}{ARROW_SVG}</i>
                             </span>
                             <h3 className="reveal-text mb-0">
-                                <RevealText>6 ejemplos reales de sitios y herramientas para diferentes tipos de negocio.</RevealText>
+                                <RevealText>5 ejemplos reales de sitios y herramientas para diferentes tipos de negocio.</RevealText>
                             </h3>
                         </div>
                         <div className="col-lg-3 ms-auto d-flex justify-content-lg-end">
@@ -128,25 +127,25 @@ export default function Section4() {
                                         <span className="card_case__studies-featured-tag">DISPONIBLE AHORA</span>
                                         <h4 className="card_case__studies-title">
                                             <Link to="/creaciones">
-                                                6 ejemplos reales de sitios para negocios
+                                                5 ejemplos reales de sitios para negocios
                                             </Link>
                                         </h4>
                                         <p className="card_case__studies-desc">
-                                            Consultorio, restaurante, tienda, servicios profesionales, spa — todos con cotizador o tienda integrada. Más una opción 100% a la medida para proyectos personalizados.
+                                            Consultorio, restaurante, tienda, servicios profesionales, spa — todos con herramienta especializada integrada.
                                         </p>
                                         <div className="card_case__studies-metrics">
                                             <div className="card_case__studies-metric">
                                                 <h4 className="card_case__studies-metric-value mb-0">
-                                                    <OdometerCounter count={6} prefix="" suffix="" />
+                                                    <OdometerCounter count={5} prefix="" suffix="" />
                                                 </h4>
                                                 <span className="card_case__studies-metric-label">Ejemplos disponibles</span>
                                             </div>
                                             <div className="card_case__studies-metric-divider" />
                                             <div className="card_case__studies-metric">
                                                 <h4 className="card_case__studies-metric-value mb-0">
-                                                    <OdometerCounter count={4} prefix="" suffix="" />
+                                                    <OdometerCounter count={6} prefix="" suffix="" />
                                                 </h4>
-                                                <span className="card_case__studies-metric-label">Planes claros de precio</span>
+                                                <span className="card_case__studies-metric-label">Planes disponibles</span>
                                             </div>
                                         </div>
                                         <div className="d-flex align-items-end justify-content-between mt-auto pt-50">
@@ -176,45 +175,9 @@ export default function Section4() {
                                                 </div>
                                             ))}
 
-                                            {/* Demo 5 y tarjeta "100% a la Medida" en la misma fila */}
-                                            <div className="col-6">
+                                            {/* Demo 5 — full width */}
+                                            <div className="col-12">
                                                 <DemoCard {...DEMO_CARDS[4]} />
-                                            </div>
-
-                                            {/* Tarjeta "100% a la Medida" — misma estética que los demos
-                                                pero con botón de llamada en vez de link a demo */}
-                                            <div className="col-6">
-                                                <div style={{ borderRadius: 12, overflow: 'hidden', background: 'rgba(255,101,48,0.08)', border: '1px solid rgba(255,101,48,0.25)', height: '100%', display: 'flex', flexDirection: 'column' }}>
-                                                    {/* Patrón de fondo decorativo en vez de foto */}
-                                                    <div style={{ height: 130, background: 'linear-gradient(135deg, #1a0d08 0%, #2d1208 50%, #1a0808 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ opacity: 0.35 }}>
-                                                            <path d="M24 4L44 14V34L24 44L4 34V14L24 4Z" stroke="#FF6530" strokeWidth="2" strokeLinejoin="round" />
-                                                            <path d="M24 4V44M4 14L44 34M44 14L4 34" stroke="#FF6530" strokeWidth="1" strokeOpacity="0.5" />
-                                                        </svg>
-                                                    </div>
-                                                    <div style={{ padding: '0.875rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                                                        <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#FF6530', display: 'block', marginBottom: 4 }}>
-                                                            100% A LA MEDIDA
-                                                        </span>
-                                                        <h6 style={{ color: '#fff', fontSize: 13, fontWeight: 700, marginBottom: 4, lineHeight: 1.2 }}>
-                                                            Proyecto personalizado
-                                                        </h6>
-                                                        <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: 11, lineHeight: 1.45, margin: '0 0 0.75rem', flex: 1 }}>
-                                                            Reservas, inventario, multi-usuario, app nativa. Se estima según tu operación — desde $60,000 MXN.
-                                                        </p>
-                                                        {/* Botón de llamada — no hay demo que mostrar */}
-                                                        <a
-                                                            href={WA_MEDIDA}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            style={{ fontSize: 11, fontWeight: 700, color: '#FF6530', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}
-                                                            onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.75')}
-                                                            onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
-                                                        >
-                                                            Agenda una llamada →
-                                                        </a>
-                                                    </div>
-                                                </div>
                                             </div>
 
                                         </div>

@@ -5,10 +5,10 @@
 import { useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
-  Utensils, ShoppingBag, Briefcase, Dumbbell, Scissors, Building2,
+  Utensils, ShoppingBag, Briefcase, Dumbbell, Scissors, Building2, Compass,
   Search, MessageSquare, Globe, ShoppingCart, Star,
   CheckCircle2, Palette, Rocket,
-  Store, Calendar, Sliders, Layers, HelpCircle, Check,
+  Store, Calendar, Sliders, HelpCircle, Check,
 } from "lucide-react";
 
 // Colors (matching existing CotizadorSection palette)
@@ -23,20 +23,21 @@ const WA_NUMBER = "5215612934010";
 // ─── Step data ────────────────────────────────────────────────────────────────
 
 const BUSINESS_TYPES: { id: string; icon: LucideIcon; label: string; sub: string }[] = [
-  { id: "restaurante", icon: Utensils,    label: "Restaurante / Comida",    sub: "Taquería, café, delivery, catering..." },
-  { id: "tienda",      icon: ShoppingBag, label: "Tienda / Retail",         sub: "Ropa, accesorios, productos físicos..." },
-  { id: "servicios",   icon: Briefcase,   label: "Servicios profesionales", sub: "Despacho, consultoría, coaching..." },
-  { id: "gimnasio",    icon: Dumbbell,    label: "Gimnasio / Fitness",      sub: "Gym, crossfit, yoga, pilates..." },
-  { id: "belleza",     icon: Scissors,    label: "Belleza / Spa",           sub: "Salón, spa, barber, uñas, bronceado..." },
-  { id: "otro",        icon: Building2,   label: "Otro tipo de negocio",    sub: "Cuéntanos, te orientamos" },
+  { id: "restaurante",  icon: Utensils,    label: "Restaurante / Comida",    sub: "Taquería, café, delivery, catering..." },
+  { id: "tienda",       icon: ShoppingBag, label: "Tienda / Retail",         sub: "Ropa, accesorios, productos físicos..." },
+  { id: "servicios",    icon: Briefcase,   label: "Servicios profesionales", sub: "Despacho, consultoría, coaching..." },
+  { id: "gimnasio",     icon: Dumbbell,    label: "Gimnasio / Fitness",      sub: "Gym, crossfit, yoga, pilates..." },
+  { id: "belleza",      icon: Scissors,    label: "Belleza / Spa",           sub: "Salón, spa, barber, uñas, bronceado..." },
+  { id: "hospitalidad", icon: Compass,     label: "Hospitalidad / Turismo",  sub: "Hotel, hostal, tours, experiencias..." },
+  { id: "otro",         icon: Building2,   label: "Otro tipo de negocio",    sub: "Cuéntanos, te orientamos" },
 ];
 
 const URGENT_NEEDS: { id: string; icon: LucideIcon; label: string; sub: string; planHint: string }[] = [
-  { id: "google",      icon: Search,        label: "No aparezco en Google",                               sub: "Mis clientes no me encuentran cuando buscan",  planHint: "negocio"    },
-  { id: "precios",     icon: MessageSquare, label: "Contesto las mismas preguntas de precio todo el día", sub: "Quiero automatizar mis cotizaciones",           planHint: "cotizador" },
-  { id: "viejo",       icon: Globe,         label: "Mi sitio se ve viejo o no tengo uno",                 sub: "Necesito presencia profesional",                planHint: "negocio"   },
-  { id: "vender",      icon: ShoppingCart,  label: "Quiero vender en línea, no solo mostrar",             sub: "Catálogo + carrito + pagos reales",             planHint: "tienda"    },
-  { id: "profesional", icon: Star,          label: "Quiero verme más profesional que mi competencia",     sub: "Imagen, credibilidad y confianza",              planHint: "negocio"   },
+  { id: "google",      icon: Search,        label: "No aparezco en Google",                               sub: "Mis clientes no me encuentran cuando buscan",  planHint: "basics"    },
+  { id: "precios",     icon: MessageSquare, label: "Contesto las mismas preguntas de precio todo el día", sub: "Quiero automatizar mis cotizaciones",           planHint: "cotizaPro" },
+  { id: "viejo",       icon: Globe,         label: "Mi sitio se ve viejo o no tengo uno",                 sub: "Necesito presencia profesional",                planHint: "basics"    },
+  { id: "vender",      icon: ShoppingCart,  label: "Quiero vender en línea, no solo mostrar",             sub: "Catálogo + carrito + pagos reales",             planHint: "selecto"   },
+  { id: "profesional", icon: Star,          label: "Quiero verme más profesional que mi competencia",     sub: "Imagen, credibilidad y confianza",              planHint: "basics"    },
 ];
 
 const BRAND_STATUS: { id: string; icon: LucideIcon; label: string; sub: string }[] = [
@@ -46,27 +47,32 @@ const BRAND_STATUS: { id: string; icon: LucideIcon; label: string; sub: string }
 ];
 
 const PLAN_CARDS: { id: string; icon: LucideIcon; label: string; price: string; delivery: string; desc: string }[] = [
-  { id: "negocio",   icon: Store,       label: "Negocio",                          price: "$5,499 MXN",        delivery: "3 semanas",           desc: "Sitio completo + catálogo con botón WhatsApp por ítem + SEO básico." },
-  { id: "tienda",    icon: ShoppingBag, label: "Tienda en Línea",                  price: "$14,900 MXN",       delivery: "3-4 semanas",          desc: "Todo el Negocio más carrito real, Mercado Pago e inventario básico." },
-  { id: "cotizador", icon: Sliders,     label: "Cotizador Inteligente",            price: "$13,900 MXN",       delivery: "3-4 semanas",          desc: "Cotizador con reglas condicionales, panel de leads, PDF y WhatsApp." },
-  { id: "reservas",  icon: Calendar,    label: "Reservas y Citas",                 price: "$12,900 MXN",       delivery: "4-5 semanas",          desc: "Calendario de reservas en línea, confirmaciones y recordatorios automáticos en TU sitio." },
-  { id: "medida",    icon: Layers,      label: "100% a la Medida",                 price: "desde $60,000 MXN", delivery: "Definido en llamada",  desc: "Proyecto completamente personalizado según tu operación." },
-  { id: "ayuda",     icon: HelpCircle,  label: "No estoy seguro, ayúdame a decidir", price: "",              delivery: "",                     desc: "Te recomendaremos la opción ideal según tus respuestas anteriores." },
+  { id: "basics",      icon: Store,       label: "Basics",                            price: "$5,900 MXN",  delivery: "5-7 días",   desc: "Presencia profesional completa: catálogo, WhatsApp, SEO básico." },
+  { id: "laCarta",     icon: Utensils,    label: "La Carta",                          price: "$12,900 MXN", delivery: "2 semanas",  desc: "Menú digital y pedidos por WhatsApp. Para restaurantes y alimentos." },
+  { id: "vidaClinica", icon: Scissors,    label: "VidaClínica",                       price: "$12,900 MXN", delivery: "2 semanas",  desc: "Agenda de citas en tu sitio. Para salud, belleza y wellness." },
+  { id: "cotizaPro",   icon: Sliders,     label: "CotizaPro",                         price: "$12,900 MXN", delivery: "2 semanas",  desc: "Cotizador con reglas condicionales, panel de leads y PDF." },
+  { id: "selecto",     icon: ShoppingBag, label: "Selecto",                           price: "$12,900 MXN", delivery: "2-3 semanas", desc: "Carrito real + Mercado Pago + inventario. Para retail y e-commerce." },
+  { id: "reservaPlus", icon: Calendar,    label: "Reserva+",                          price: "$12,900 MXN", delivery: "2-3 semanas", desc: "Reservas por fecha con cobro de anticipo. Para hospitalidad y turismo." },
+  { id: "ayuda",       icon: HelpCircle,  label: "No estoy seguro, ayúdame a decidir", price: "",           delivery: "",            desc: "Te recomendaremos la opción ideal según tus respuestas anteriores." },
 ];
 
 function getRecommendation(urgentNeedId: string, businessTypeId: string): string {
-  // Gimnasio/Fitness o Belleza/Spa sin intención de vender en línea → Reservas y Citas
-  if ((businessTypeId === "gimnasio" || businessTypeId === "belleza") && urgentNeedId !== "vender") {
-    return "reservas";
-  }
-  const map: Record<string, string> = {
-    google:      "negocio",
-    precios:     "cotizador",
-    viejo:       "negocio",
-    vender:      "tienda",
-    profesional: "negocio",
+  const byType: Record<string, string> = {
+    restaurante:  "laCarta",
+    tienda:       "selecto",
+    servicios:    "cotizaPro",
+    gimnasio:     "vidaClinica",
+    belleza:      "vidaClinica",
+    hospitalidad: "reservaPlus",
   };
-  return map[urgentNeedId] ?? "negocio";
+  if (businessTypeId !== "otro" && byType[businessTypeId]) {
+    return byType[businessTypeId];
+  }
+  const byNeed: Record<string, string> = {
+    precios: "cotizaPro",
+    vender:  "selecto",
+  };
+  return byNeed[urgentNeedId] ?? "basics";
 }
 
 function buildWAMessage(state: {

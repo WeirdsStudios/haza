@@ -3,15 +3,70 @@ export function waLink(msg: string) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
 
-export const DEMO_APP_URL = "#"; // TODO: reemplazar cuando exista el sitio real
-export const DEMO_MEDIDA_URL = "#"; // TODO: reemplazar cuando exista el sitio real
+// ─── 6 Productos ──────────────────────────────────────────────────────────────
 
-export const PLANES = {
-  negocio:              { nombre: "Negocio",              precio: "$5,499",       entrega: "3 semanas" },
-  tiendaEnLinea:        { nombre: "Tienda en Línea",       precio: "$14,900",      entrega: "3-4 semanas" },
-  cotizadorInteligente: { nombre: "Cotizador Inteligente", precio: "$13,900",      entrega: "3-4 semanas" },
-  reservasYCitas:       { nombre: "Reservas y Citas",      precio: "$12,900",      entrega: "4-5 semanas" },
-  medida:               { nombre: "100% a la Medida",      precio: "desde $60,000", entrega: "Definido en llamada" },
-  mantenimientoEsencial:    { nombre: "Mantenimiento Esencial",    precio: "$399/mes" },
-  mantenimientoPrioritario: { nombre: "Mantenimiento Prioritario", precio: "$799/mes" },
+export const BASICS = {
+  nombre: "Basics",
+  precio: "$5,900",
+  entrega: "5-7 días",
+  industria: "Cualquier tipo de negocio",
+  waMsg: "Hola, me interesa Basics ($5,900 MXN). ¿Cuándo podemos hablar?",
+} as const;
+
+export const LA_CARTA = {
+  nombre: "La Carta",
+  precio: "$12,900",
+  entrega: "2 semanas",
+  industria: "Restaurantes y alimentos",
+  waMsg: "Hola, me interesa La Carta ($12,900 MXN). ¿Cuándo podemos hablar?",
+} as const;
+
+export const VIDA_CLINICA = {
+  nombre: "VidaClínica",
+  precio: "$12,900",
+  entrega: "2 semanas",
+  industria: "Salud, belleza y wellness",
+  waMsg: "Hola, me interesa VidaClínica ($12,900 MXN). ¿Cuándo podemos hablar?",
+} as const;
+
+export const COTIZA_PRO = {
+  nombre: "CotizaPro",
+  precio: "$12,900",
+  entrega: "2 semanas",
+  industria: "Servicios profesionales",
+  waMsg: "Hola, me interesa CotizaPro ($12,900 MXN). ¿Cuándo podemos hablar?",
+} as const;
+
+export const SELECTO = {
+  nombre: "Selecto",
+  precio: "$12,900",
+  entrega: "2-3 semanas",
+  industria: "Retail y e-commerce",
+  waMsg: "Hola, me interesa Selecto ($12,900 MXN). ¿Cuándo podemos hablar?",
+} as const;
+
+export const RESERVA_PLUS = {
+  nombre: "Reserva+",
+  precio: "$12,900",
+  entrega: "2-3 semanas",
+  industria: "Hospitalidad, turismo y experiencias",
+  waMsg: "Hola, me interesa Reserva+ ($12,900 MXN). ¿Cuándo podemos hablar?",
+} as const;
+
+// ─── Mantenimiento ────────────────────────────────────────────────────────────
+
+export const MANT_ESENCIAL = {
+  nombre: "Mantenimiento Esencial",
+  precio: "$199",
+  priceUnit: "/mes",
+  para: "Basics y La Carta",
+  waMsg: "Hola, me interesa el Mantenimiento Esencial ($199/mes). ¿Cuándo podemos hablar?",
+} as const;
+
+export const MANT_PRIORITARIO = {
+  nombre: "Mantenimiento Prioritario",
+  precio: "$399",
+  priceUnit: "/mes",
+  para: "VidaClínica, CotizaPro, Selecto y Reserva+",
+  waMsg: "Hola, me interesa el Mantenimiento Prioritario ($399/mes). ¿Cuándo podemos hablar?",
 } as const;
