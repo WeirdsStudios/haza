@@ -244,8 +244,8 @@ export default function Section4() {
                         <div className="col-xxl-6 col-lg-6">
                             <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
                                 <span className="text-uppercase">
-                                    <span className="text-1">Sitios que construimos</span>
-                                    <span className="text-2">Sitios que construimos</span>
+                                    <span className="text-1">Sistemas que construimos</span>
+                                    <span className="text-2">Sistemas que construimos</span>
                                 </span>
                                 <i>{ARROW_SVG}{ARROW_SVG}</i>
                             </span>
@@ -293,7 +293,7 @@ export default function Section4() {
                                                 <h4 className="card_case__studies-metric-value mb-0">
                                                     <OdometerCounter count={REAL_EXAMPLES.length} prefix="" suffix="" />
                                                 </h4>
-                                                <span className="card_case__studies-metric-label">Con ejemplo real</span>
+                                                <span className="card_case__studies-metric-label">Con ejemplo real de como se vera tu sitio web</span>
                                             </div>
                                         </div>
                                         <div className="d-flex align-items-end justify-content-between mt-auto pt-50">

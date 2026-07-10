@@ -291,7 +291,8 @@ export default function Section3() {
               </span>
               <h3 className="reveal-text mb-0">
                 <RevealText>
-                  Tu sitio web listo en semanas. Precio claro desde el primer mensaje.
+                  Tu sitio web listo en semanas.<br>
+                </br>Precios claros, resultados excelentes.
                 </RevealText>
               </h3>
             </div>

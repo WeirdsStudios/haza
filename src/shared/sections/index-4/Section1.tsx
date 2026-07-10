@@ -33,7 +33,7 @@ export default function Section1() {
                                     Cada negocio es distinto.<br /> Lo que necesitas también.
                                 </h4>
                                 <p className="text-white opacity-75 mb-3" style={{ fontSize: 15, lineHeight: 1.5 }}>
-                                    Cuéntanos qué vendes y qué te urge resolver. En unos minutos sabrás qué plan encaja contigo, sin adivinar, ni sentirte presionado.
+                                    Cuéntanos qué vendes y qué te urge resolver. <br></br>En unos minutos sabrás qué plan encaja contigo,<br></br> sin adivinar, ni sentirte presionado.<br></br>
                                 </p>
                             </div>
                         </div>

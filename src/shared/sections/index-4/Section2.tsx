@@ -141,7 +141,7 @@ export default function Section2() {
                         <div className="col-lg-6 col-md-9">
                             <h3 className="reveal-text lh-1">
                                 <RevealText>
-                                    Tu negocio en internet. Tu sitio vendiendo mientras tú duermes.
+                                    Tu negocio en internet. Tu sitio vendiendo mientras tú administras.
                                 </RevealText>
                             </h3>
                         </div>
