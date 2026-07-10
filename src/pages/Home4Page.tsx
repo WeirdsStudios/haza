@@ -1,7 +1,6 @@
 import PageMeta from "@/seo/PageMeta";
 import Section1 from "@/shared/sections/index-4/Section1";
 import Section2 from "@/shared/sections/index-4/Section2";
-import Section3 from "@/shared/sections/index-4/Section3";
 import Section4 from "@/shared/sections/index-4/Section4";
 import Section6 from "@/shared/sections/index-4/Section6";
 import Section7 from "@/shared/sections/index-4/Section7";
@@ -13,12 +12,11 @@ export default function Home4Page() {
   return (
     <>
       <PageMeta
-        title="Haza — Sitio web para tu negocio desde $5,499 MXN"
-        description="Diseño mobile-first, cotizador en línea y SEO básico incluidos. Entrega en 3 semanas. Sin sorpresas de precio. CDMX, México."
+        title="Haza — Sitio web para tu negocio desde $5,900 MXN"
+        description="Basics, La Carta, VidaClínica, CotizaPro, Selecto o Reserva+ — precio fijo, entrega en semanas. Sin sorpresas. CDMX, México."
       />
       <Section1 />
       <Section2 />
-      <Section3 />
       <Section4 />
       <Section6 />
       <Section7 />

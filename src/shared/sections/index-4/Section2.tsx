@@ -176,8 +176,8 @@ export default function Section2() {
                             <p className="neutral-900 mb-0">semanas de entrega</p>
                         </div>
                         <div className="col-lg-4 col-md-4 text-center at_fade_anim" data-fade-from="bottom" data-delay="0.2">
-                            <h2 className="fw-700 mb-1">2</h2>
-                            <p className="neutral-900 mb-0">Planes claros, sin opciones extra</p>
+                            <h2 className="fw-700 mb-1">6</h2>
+                            <p className="neutral-900 mb-0">Planes claros de precio, sin sorpresas</p>
                         </div>
                         <div className="col-lg-4 col-md-4 text-center at_fade_anim" data-fade-from="bottom" data-delay="0.3">
                             <h2 className="fw-700 mb-1">10+</h2>
