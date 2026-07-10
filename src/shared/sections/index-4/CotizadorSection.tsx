@@ -8,7 +8,7 @@ import {
   Utensils, ShoppingBag, Briefcase, Dumbbell, Scissors, Building2,
   Search, MessageSquare, Globe, ShoppingCart, Star,
   CheckCircle2, Palette, Rocket,
-  Store, Smartphone, Sliders, HelpCircle, Check,
+  Store, Calendar, Sliders, Layers, HelpCircle, Check,
 } from "lucide-react";
 
 // Colors (matching existing CotizadorSection palette)
@@ -32,11 +32,11 @@ const BUSINESS_TYPES: { id: string; icon: LucideIcon; label: string; sub: string
 ];
 
 const URGENT_NEEDS: { id: string; icon: LucideIcon; label: string; sub: string; planHint: string }[] = [
-  { id: "google",      icon: Search,        label: "No aparezco en Google",                               sub: "Mis clientes no me encuentran cuando buscan",  planHint: "negocio" },
-  { id: "precios",     icon: MessageSquare, label: "Contesto las mismas preguntas de precio todo el día", sub: "Quiero automatizar mis cotizaciones",           planHint: "negocio" },
-  { id: "viejo",       icon: Globe,         label: "Mi sitio se ve viejo o no tengo uno",                 sub: "Necesito presencia profesional",                planHint: "negocio" },
-  { id: "vender",      icon: ShoppingCart,  label: "Quiero vender en línea, no solo mostrar",             sub: "Catálogo + carrito + pagos reales",             planHint: "tienda"  },
-  { id: "profesional", icon: Star,          label: "Quiero verme más profesional que mi competencia",     sub: "Imagen, credibilidad y confianza",              planHint: "negocio" },
+  { id: "google",      icon: Search,        label: "No aparezco en Google",                               sub: "Mis clientes no me encuentran cuando buscan",  planHint: "negocio"    },
+  { id: "precios",     icon: MessageSquare, label: "Contesto las mismas preguntas de precio todo el día", sub: "Quiero automatizar mis cotizaciones",           planHint: "cotizador" },
+  { id: "viejo",       icon: Globe,         label: "Mi sitio se ve viejo o no tengo uno",                 sub: "Necesito presencia profesional",                planHint: "negocio"   },
+  { id: "vender",      icon: ShoppingCart,  label: "Quiero vender en línea, no solo mostrar",             sub: "Catálogo + carrito + pagos reales",             planHint: "tienda"    },
+  { id: "profesional", icon: Star,          label: "Quiero verme más profesional que mi competencia",     sub: "Imagen, credibilidad y confianza",              planHint: "negocio"   },
 ];
 
 const BRAND_STATUS: { id: string; icon: LucideIcon; label: string; sub: string }[] = [
@@ -46,19 +46,24 @@ const BRAND_STATUS: { id: string; icon: LucideIcon; label: string; sub: string }
 ];
 
 const PLAN_CARDS: { id: string; icon: LucideIcon; label: string; price: string; delivery: string; desc: string }[] = [
-  { id: "negocio", icon: Store,        label: "Plan Negocio",                    price: "$5,499 MXN",       delivery: "3 semanas",         desc: "Sitio web completo + cotizador interactivo + SEO básico." },
-  { id: "tienda",  icon: ShoppingBag,  label: "Plan Tienda",                     price: "$8,999 MXN",       delivery: "3-4 semanas",        desc: "Todo el Plan Negocio más carrito de compra real y Mercado Pago." },
-  { id: "app",     icon: Smartphone,   label: "Plan App",                        price: "desde $28,000 MXN", delivery: "4-6 semanas",       desc: "Sistema a medida: reservas automáticas, inventario, múltiples usuarios." },
-  { id: "medida",  icon: Sliders,      label: "100% a la Medida",                price: "desde $60,000 MXN", delivery: "Definido en llamada", desc: "Proyecto completamente personalizado según tu operación." },
-  { id: "ayuda",   icon: HelpCircle,   label: "No estoy seguro, ayúdame a decidir", price: "",             delivery: "",                   desc: "Te recomendaremos el plan ideal según tus respuestas anteriores." },
+  { id: "negocio",   icon: Store,       label: "Negocio",                          price: "$5,499 MXN",        delivery: "3 semanas",           desc: "Sitio completo + catálogo con botón WhatsApp por ítem + SEO básico." },
+  { id: "tienda",    icon: ShoppingBag, label: "Tienda en Línea",                  price: "$14,900 MXN",       delivery: "3-4 semanas",          desc: "Todo el Negocio más carrito real, Mercado Pago e inventario básico." },
+  { id: "cotizador", icon: Sliders,     label: "Cotizador Inteligente",            price: "$13,900 MXN",       delivery: "3-4 semanas",          desc: "Cotizador con reglas condicionales, panel de leads, PDF y WhatsApp." },
+  { id: "reservas",  icon: Calendar,    label: "Reservas y Citas",                 price: "$12,900 MXN",       delivery: "4-5 semanas",          desc: "Calendario de reservas en línea, confirmaciones y recordatorios automáticos en TU sitio." },
+  { id: "medida",    icon: Layers,      label: "100% a la Medida",                 price: "desde $60,000 MXN", delivery: "Definido en llamada",  desc: "Proyecto completamente personalizado según tu operación." },
+  { id: "ayuda",     icon: HelpCircle,  label: "No estoy seguro, ayúdame a decidir", price: "",              delivery: "",                     desc: "Te recomendaremos la opción ideal según tus respuestas anteriores." },
 ];
 
-function getRecommendation(urgentNeedId: string): string {
+function getRecommendation(urgentNeedId: string, businessTypeId: string): string {
+  // Gimnasio/Fitness o Belleza/Spa sin intención de vender en línea → Reservas y Citas
+  if ((businessTypeId === "gimnasio" || businessTypeId === "belleza") && urgentNeedId !== "vender") {
+    return "reservas";
+  }
   const map: Record<string, string> = {
-    google: "negocio",
-    precios: "negocio",
-    viejo: "negocio",
-    vender: "tienda",
+    google:      "negocio",
+    precios:     "cotizador",
+    viejo:       "negocio",
+    vender:      "tienda",
     profesional: "negocio",
   };
   return map[urgentNeedId] ?? "negocio";
@@ -218,7 +223,7 @@ export function CotizadorWizard() {
   const handleSelectPlan = (id: string) => {
     setPlan(id);
     if (id === "ayuda") {
-      setResolvedPlan(getRecommendation(urgentNeed));
+      setResolvedPlan(getRecommendation(urgentNeed, businessType));
     } else {
       setResolvedPlan(id);
     }

@@ -106,7 +106,7 @@ const SERVICES = [
         contentPosition: "top-50",
         icon: ICON_BUILD,
         title: "Tienda en línea",
-        description: "Carrito real y pagos con Mercado Pago. Plan Tienda.",
+        description: "Carrito real y pagos con Mercado Pago. Tienda en Línea.",
         textWhite: false,
     },
 ];

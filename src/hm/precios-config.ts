@@ -7,10 +7,11 @@ export const DEMO_APP_URL = "#"; // TODO: reemplazar cuando exista el sitio real
 export const DEMO_MEDIDA_URL = "#"; // TODO: reemplazar cuando exista el sitio real
 
 export const PLANES = {
-  negocio: { nombre: "Plan Negocio", precio: "$5,499", entrega: "3 semanas" },
-  tienda: { nombre: "Plan Tienda", precio: "$8,999", entrega: "3-4 semanas" },
-  app: { nombre: "Plan App", precio: "desde $28,000", entrega: "4-6 semanas" },
-  medida: { nombre: "100% a la Medida", precio: "desde $60,000", entrega: "Definido en llamada" },
-  mantenimientoEsencial: { nombre: "Mantenimiento Esencial", precio: "$399/mes" },
+  negocio:              { nombre: "Negocio",              precio: "$5,499",       entrega: "3 semanas" },
+  tiendaEnLinea:        { nombre: "Tienda en Línea",       precio: "$14,900",      entrega: "3-4 semanas" },
+  cotizadorInteligente: { nombre: "Cotizador Inteligente", precio: "$13,900",      entrega: "3-4 semanas" },
+  reservasYCitas:       { nombre: "Reservas y Citas",      precio: "$12,900",      entrega: "4-5 semanas" },
+  medida:               { nombre: "100% a la Medida",      precio: "desde $60,000", entrega: "Definido en llamada" },
+  mantenimientoEsencial:    { nombre: "Mantenimiento Esencial",    precio: "$399/mes" },
   mantenimientoPrioritario: { nombre: "Mantenimiento Prioritario", precio: "$799/mes" },
 } as const;

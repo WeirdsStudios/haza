@@ -59,7 +59,7 @@ const DEMO_CARDS = [
     {
         title: "Tienda en línea completa",
         badge: "RETAIL Y BOUTIQUE",
-        desc: "Catálogo con fotos, carrito de compra y pago con Mercado Pago. Plan Tienda $8,999 MXN.",
+        desc: "Catálogo con fotos, carrito de compra y pago con Mercado Pago. Tienda en Línea $14,900 MXN.",
         img: "/assets/imgs/pages/img-84.webp",
         link: "/creaciones",
     },

@@ -1,4 +1,4 @@
-// Home 4 Section 3 - Precios (4 planes + mantenimiento)
+// Home 4 Section 3 - Precios (5 productos + mantenimiento)
 import RevealText from "@/shared/effects/RevealText";
 import { CLIENTES_NEGOCIO, CLIENTES_TIENDA } from "@/hm/clientes-config";
 
@@ -8,7 +8,6 @@ function waLink(msg: string) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
 
-const DEMO_APP_URL = "#"; // TODO: reemplazar cuando exista el sitio real
 const DEMO_MEDIDA_URL = "#"; // TODO: reemplazar cuando exista el sitio real
 
 const CHECK = (
@@ -26,29 +25,35 @@ const WA_ICON = (
 
 const PLAN_NEGOCIO_FEATURES = [
   "Sitio completo: inicio, nosotros, servicios, galería, testimonios, contacto",
-  "Catálogo de productos o servicios",
-  "Cotizador interactivo (resumen + PDF + botón de WhatsApp)",
+  "Catálogo de productos o servicios con botón directo a WhatsApp por ítem",
   "SEO básico + guía de configuración de Google Business Profile",
   "Diseño mobile-first optimizado para celular",
   "Entrega en 3 semanas",
 ];
 
-const PLAN_TIENDA_FEATURES = [
-  "Todo lo incluido en Plan Negocio",
-  "Carrito de compra real (no solo cotizador)",
-  "Pasarela de pago en línea — Mercado Pago",
+const PLAN_TIENDA_EN_LINEA_FEATURES = [
+  "Todo lo de Negocio",
+  "Carrito de compra real",
+  "Pasarela de pago en línea (Mercado Pago)",
   "Control de inventario y stock básico",
   "Confirmación de pedido automática",
   "Entrega en 3-4 semanas",
 ];
 
-const PLAN_APP_FEATURES = [
-  "Sistema de reservas automáticas (citas, turnos, clases)",
-  "Control de inventario en tiempo real",
-  "Panel multi-usuario para tu equipo",
-  "App nativa (iOS + Android) o web app instalable (PWA)",
-  "Integraciones con WhatsApp, Google Calendar y más",
-  "Entrega en 4-6 semanas",
+const PLAN_COTIZADOR_FEATURES = [
+  "Sitio completo (como Negocio)",
+  "Cotizador con reglas de precio condicionales (variables múltiples, lógica configurable)",
+  "Panel de leads: cada cotización llega a un panel simple",
+  "Resumen en PDF + envío directo a WhatsApp",
+  "Pensado para negocios con precios variables o servicios a medida",
+  "Entrega en 3-4 semanas",
+];
+
+const PLAN_RESERVAS_FEATURES = [
+  "Todo lo de Negocio",
+  "Calendario de disponibilidad y reservas en línea",
+  "Confirmaciones y recordatorios automáticos",
+  "Entrega en 4-5 semanas",
 ];
 
 const PLAN_MEDIDA_FEATURES = [
@@ -107,6 +112,7 @@ function PlanCard({
   highlighted,
   demoUrl,
   clientChips,
+  note,
 }: {
   badge?: string;
   name: string;
@@ -119,6 +125,7 @@ function PlanCard({
   highlighted?: boolean;
   demoUrl?: string;
   clientChips?: typeof CLIENTES_NEGOCIO;
+  note?: string;
 }) {
   return (
     <div
@@ -197,6 +204,20 @@ function PlanCard({
           </li>
         ))}
       </ul>
+
+      {note && (
+        <p style={{
+          color: highlighted ? "rgba(255,255,255,0.45)" : "#777",
+          fontSize: 12,
+          lineHeight: 1.55,
+          fontStyle: "italic",
+          marginBottom: "1rem",
+          paddingTop: "0.5rem",
+          borderTop: highlighted ? "1px solid rgba(255,255,255,0.07)" : "1px solid #e5e5e5",
+        }}>
+          {note}
+        </p>
+      )}
 
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <a
@@ -307,7 +328,7 @@ export default function Section3() {
                 Oferta de lanzamiento · Solo 8 lugares
               </div>
               <div style={{ color: "#fff", fontWeight: 700, fontSize: "clamp(1.1rem, 3vw, 1.5rem)", lineHeight: 1.2, marginBottom: 4 }}>
-                Plan Negocio a $4,499 MXN
+                Negocio a $4,499 MXN
                 <span style={{ fontWeight: 400, fontSize: "0.7em", marginLeft: 10, opacity: 0.75, textDecoration: "line-through" }}>
                   $5,499 normal
                 </span>
@@ -317,7 +338,7 @@ export default function Section3() {
               </div>
             </div>
             <a
-              href={waLink("Hola, vi la oferta de lanzamiento del Plan Negocio a $4,499 MXN. ¿Quedan lugares disponibles?")}
+              href={waLink("Hola, vi la oferta de lanzamiento del plan Negocio a $4,499 MXN. ¿Quedan lugares disponibles?")}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -338,51 +359,62 @@ export default function Section3() {
             </a>
           </div>
 
-          {/* ── Plan Negocio + Plan Tienda ── */}
+          {/* ── Negocio + Tienda en Línea ── */}
           <div className="row g-4 mb-4">
             <div className="col-lg-6 at_fade_anim" data-fade-from="bottom" data-delay="0.1">
               <PlanCard
                 badge="IDEAL PARA LA MAYORÍA"
-                name="Plan Negocio"
+                name="Negocio"
                 price="$5,499"
                 delivery="3 semanas"
                 features={PLAN_NEGOCIO_FEATURES}
                 cta="Empezar por WhatsApp"
-                waMsg="Hola, me interesa el Plan Negocio ($5,499 MXN). ¿Cuándo podemos hablar?"
+                waMsg="Hola, me interesa el plan Negocio ($5,499 MXN). ¿Cuándo podemos hablar?"
                 highlighted
                 clientChips={CLIENTES_NEGOCIO}
               />
             </div>
             <div className="col-lg-6 at_fade_anim" data-fade-from="bottom" data-delay="0.2">
               <PlanCard
-                name="Plan Tienda"
-                price="$8,999"
+                name="Tienda en Línea"
+                price="$14,900"
                 delivery="3-4 semanas"
-                features={PLAN_TIENDA_FEATURES}
+                features={PLAN_TIENDA_EN_LINEA_FEATURES}
                 cta="Empezar por WhatsApp"
-                waMsg="Hola, me interesa el Plan Tienda ($8,999 MXN). ¿Cuándo podemos hablar?"
+                waMsg="Hola, me interesa el plan Tienda en Línea ($14,900 MXN). ¿Cuándo podemos hablar?"
                 clientChips={CLIENTES_TIENDA}
               />
             </div>
           </div>
 
-          {/* ── Plan App + Plan Medida ── */}
+          {/* ── Cotizador Inteligente + Reservas y Citas + A la Medida ── */}
           <div className="row g-4">
-            <div className="col-lg-6 at_fade_anim" data-fade-from="bottom" data-delay="0.1">
+            <div className="col-lg-4 at_fade_anim" data-fade-from="bottom" data-delay="0.1">
               <PlanCard
-                name="Plan App"
-                price="desde $28,000"
-                delivery="4-6 semanas"
-                features={PLAN_APP_FEATURES}
-                cta="Agendar llamada"
-                waMsg="Hola, me interesa el Plan App (desde $28,000 MXN). ¿Podemos agendar una llamada?"
-                demoUrl={DEMO_APP_URL}
+                name="Cotizador Inteligente"
+                price="$13,900"
+                delivery="3-4 semanas"
+                features={PLAN_COTIZADOR_FEATURES}
+                cta="Empezar por WhatsApp"
+                waMsg="Hola, me interesa el Cotizador Inteligente ($13,900 MXN). ¿Cuándo podemos hablar?"
               />
             </div>
-            <div className="col-lg-6 at_fade_anim" data-fade-from="bottom" data-delay="0.2">
+            <div className="col-lg-4 at_fade_anim" data-fade-from="bottom" data-delay="0.2">
+              <PlanCard
+                name="Reservas y Citas"
+                price="$12,900"
+                delivery="4-5 semanas"
+                features={PLAN_RESERVAS_FEATURES}
+                cta="Empezar por WhatsApp"
+                waMsg="Hola, me interesa el plan Reservas y Citas ($12,900 MXN). ¿Cuándo podemos hablar?"
+                note="A diferencia de una app de citas genérica, esto vive en TU sitio con TU marca — sin mensualidades que escalan ni depender de la marca de alguien más."
+              />
+            </div>
+            <div className="col-lg-4 at_fade_anim" data-fade-from="bottom" data-delay="0.3">
               <PlanCard
                 name="100% a la Medida"
                 price="desde $60,000"
+                priceUnit="MXN · cotización personalizada"
                 delivery="Definido en llamada"
                 features={PLAN_MEDIDA_FEATURES}
                 cta="Agendar llamada"
@@ -432,7 +464,7 @@ export default function Section3() {
                   Esencial — $399/mes
                 </div>
                 <div style={{ color: "#555", fontSize: 13, lineHeight: 1.5 }}>
-                  Hosting, dominio, cambios menores de contenido y soporte por WhatsApp.
+                  Hosting, dominio, cambios menores de contenido y soporte por WhatsApp. Para planes Negocio y Tienda en Línea.
                 </div>
               </div>
               <div
@@ -448,7 +480,7 @@ export default function Section3() {
                   Prioritario — $799/mes
                 </div>
                 <div style={{ color: "#555", fontSize: 13, lineHeight: 1.5 }}>
-                  Todo el Esencial + cambios de diseño, prioridad de atención y respuesta en 24h.
+                  Todo el Esencial + cambios de diseño, prioridad de atención y respuesta en 24h. Para Cotizador Inteligente, Reservas y Citas, y A la Medida.
                 </div>
               </div>
             </div>

@@ -15,7 +15,7 @@ Todo lo que no está en uso (plantillas del template original, demos, páginas d
 | **Hero — sección 1** | `src/shared/sections/index-4/Section1.tsx` | `#inicio` / `#cotizador` | Tagline, headline, subtítulo, 2 botones CTA, cotizador embebido en columna derecha |
 | **Cotizador embebido** | `src/shared/sections/index-4/CotizadorSection.tsx` (export `CotizadorWizard`) | `#cotizador` | Wizard de 5 pasos dentro del hero; también existe como sección autónoma (export default) |
 | **Servicios — sección 2** | `src/shared/sections/index-4/Section2.tsx` | `#servicios` | 3 stats, 4 tarjetas de servicio, botón |
-| **Precios — 4 planes** | `src/shared/sections/index-4/Section3.tsx` | `#precios` | 4 tarjetas de plan, banner de oferta, mantenimiento |
+| **Precios — 5 productos** | `src/shared/sections/index-4/Section3.tsx` | `#precios` | 5 tarjetas de producto (Negocio, Tienda en Línea, Cotizador Inteligente, Reservas y Citas, A la Medida), banner de oferta, mantenimiento |
 | **Datos de clientes en precios** | `src/hm/clientes-config.ts` | — | Greek Gym, Las Frescas — nombre, link, descripción por plan |
 | **Ejemplos / Demos — sección 4** | `src/shared/sections/index-4/Section4.tsx` | `#demos` | 5 tarjetas demo por industria + tarjeta "100% a la Medida" + tarjeta PWA install/uninstall |
 | **Quién está detrás — sección 6** | `src/shared/sections/index-4/Section6.tsx` | `#quien` | Foto, nombre, cargo, bio, habilidades, counter "10+ años", bloque "Lo que te llevas" (4 checks) |
@@ -33,8 +33,8 @@ Todo lo que no está en uso (plantillas del template original, demos, páginas d
 |---|---|---|
 | **Lógica del chatbot** | `src/hm/chatbot-engine.ts` | Reglas por palabras clave, respuestas por industria |
 | **Textos del chatbot** | `src/hm/chatbot-data.ts` | `BOT_NAME`, `BOT_WELCOME`, industrias, respuestas |
-| **Precios centralizados** | `src/hm/precios-config.ts` | `PLANES` (Negocio, Tienda, App, Medida, Mantenimiento), `waLink()`, placeholders URL demo |
-| **Ejemplos de clientes** | `src/hm/clientes-config.ts` | `CLIENTES_NEGOCIO`, `CLIENTES_TIENDA` — nombre, link, descripción |
+| **Precios centralizados** | `src/hm/precios-config.ts` | `PLANES` (Negocio, TiendaEnLinea, CotizadorInteligente, ReservasYCitas, Medida, Mantenimiento), `waLink()`, placeholder URL demo |
+| **Ejemplos de clientes** | `src/hm/clientes-config.ts` | `CLIENTES_NEGOCIO` (Greek Gym, Las Frescas), `CLIENTES_TIENDA` (mismos como placeholder para Tienda en Línea) |
 
 ## SEO y archivos públicos
 
@@ -60,8 +60,10 @@ Todo lo que no está en uso (plantillas del template original, demos, páginas d
 ## Reglas de código importantes
 
 - **Íconos**: SIEMPRE Lucide React (`import { NombreIcono } from "lucide-react"`). NUNCA Font Awesome ni emojis.
-- **Precios y plazos de entrega**: edítalos en `src/hm/precios-config.ts` (fuente de verdad) y en `src/shared/sections/index-4/Section3.tsx` (renderizado). Verificar consistencia con `index.html` (JSON-LD) al cambiar.
-- **URLs de demos pendientes**: `DEMO_APP_URL = "#"` y `DEMO_MEDIDA_URL = "#"` en `Section3.tsx` y `precios-config.ts` — reemplazar cuando existan los sitios reales.
+- **Precios y plazos de entrega**: edítalos en `src/hm/precios-config.ts` (fuente de verdad) y en `src/shared/sections/index-4/Section3.tsx` (renderizado). Verificar consistencia con `index.html` (JSON-LD) y `public/llms.txt` al cambiar.
+- **URL de demo pendiente**: `DEMO_MEDIDA_URL = "#"` en `Section3.tsx` — reemplazar cuando exista el sitio real de A la Medida.
+- **Productos disponibles**: Negocio $5,499 · Tienda en Línea $14,900 · Cotizador Inteligente $13,900 · Reservas y Citas $12,900 · A la Medida desde $60,000.
+- **Cotizador wizard (Paso 4)**: lógica de recomendación en `CotizadorSection.tsx` → `getRecommendation(urgentNeedId, businessTypeId)`. Gimnasio/Belleza sin intención de vender → Reservas y Citas. "Preguntas de precio" → Cotizador Inteligente.
 - **Número de WhatsApp**: `5215612934010` — aparece en `MainMenu.tsx`, `Section1.tsx`, `Section3.tsx`, `Section4.tsx`, `chatbot-data.ts`, `Header4.tsx`.
 - **Botones flotantes**: usan `createPortal(content, document.body)` para salir del `#smooth-content` y que `position:fixed` funcione con GSAP ScrollSmoother.
 - **IDs de scroll**: ver tabla de secciones arriba. Agregar `id="X"` al elemento raíz de cualquier nueva sección y el link correspondiente en `MainMenu.tsx`.

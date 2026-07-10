@@ -2,19 +2,20 @@
 
 Diseño y entrega de sitios web para PyMEs mexicanas. Operado por Haza Munguia, CDMX.
 
-## Planes
+## Productos
 
-Plan Negocio: $5,499 MXN · Sitio completo + cotizador + SEO · Entrega 3 semanas
-Plan Tienda: $8,999 MXN · Todo + carrito + Mercado Pago · Entrega 3-4 semanas
-Plan App: desde $28,000 MXN · Sistema a medida (reservas, inventario, app nativa) · Entrega 4-6 semanas
+Negocio: $5,499 MXN · Sitio completo + catálogo con WhatsApp por ítem + SEO · Entrega 3 semanas
+Tienda en Línea: $14,900 MXN · Todo Negocio + carrito + Mercado Pago + inventario · Entrega 3-4 semanas
+Cotizador Inteligente: $13,900 MXN · Sitio + cotizador con reglas condicionales + panel de leads + PDF · Entrega 3-4 semanas
+Reservas y Citas: $12,900 MXN · Sitio + calendario de reservas + confirmaciones automáticas en tu propia marca · Entrega 4-5 semanas
 100% a la Medida: desde $60,000 MXN · Proyecto personalizado · Tiempo en la llamada
-Mantenimiento Esencial: $399 MXN/mes · Hosting, dominio, cambios menores, soporte WA
-Mantenimiento Prioritario: $799 MXN/mes · Todo anterior + cambios de diseño, prioridad, respuesta 24h
+Mantenimiento Esencial: $399 MXN/mes · Hosting, dominio, cambios menores, soporte WA (Negocio y Tienda en Línea)
+Mantenimiento Prioritario: $799 MXN/mes · Todo anterior + cambios de diseño, prioridad, respuesta 24h (Cotizador Inteligente, Reservas y Citas, A la Medida)
 
 ## Clientes reales
 
-Greek Gym (https://greek-gym.vercel.app) — Gimnasio CDMX — Plan Negocio
-Las Frescas (https://lasfrescas.vercel.app) — Paletas artesanales EDOMEX — Plan Negocio
+Greek Gym (https://greek-gym.vercel.app) — Gimnasio CDMX — Negocio
+Las Frescas (https://lasfrescas.vercel.app) — Paletas artesanales EDOMEX — Negocio
 
 ## Contacto
 
