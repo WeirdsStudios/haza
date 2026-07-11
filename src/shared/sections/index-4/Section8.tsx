@@ -20,7 +20,7 @@ const ARTICLES = [
         title: "5 señales de que tu negocio necesita un sitio web ya (y no Instagram)",
         excerpt: "Las redes sociales se rentan, los clientes de Google son tuyos para siempre. Si llevas más de 2 años operando sin sitio propio, esto te cuesta más de lo que crees.",
         author: "Haza",
-        date: "Junio 2025",
+        date: "Junio 2026",
     },
     {
         classList: "col-lg-3 col-md-6 col-12",
@@ -31,7 +31,7 @@ const ARTICLES = [
         title: "¿Por qué WhatsApp ya no es suficiente para conseguir clientes nuevos?",
         excerpt: "WhatsApp cierra ventas pero no las genera. Te explicamos la diferencia entre atender clientes y conseguir clientes nuevos — y cómo tu sitio web hace el segundo trabajo.",
         author: "Haza",
-        date: "Mayo 2025",
+        date: "Mayo 2026",
     },
     {
         classList: "col-lg-3 col-md-6 col-12",
@@ -40,9 +40,9 @@ const ARTICLES = [
         img: "/assets/imgs/pages/img-99.webp",
         category: "Guía de Compra",
         title: "¿Cuál producto de Haza necesita tu negocio?",
-        excerpt: "Si vendes servicios o quieres aparecer en Google, Negocio es suficiente. Si vendes productos físicos y cobras en línea, Tienda en Línea es tu camino. Hay 3 opciones más.",
+        excerpt: "Basics, La Carta, VidaClínica, CotizaPro, Selecto o Reserva+ — aquí la guía rápida para saber cuál es el tuyo sin tener que adivinar.",
         author: "Haza",
-        date: "Abril 2025",
+        date: "Abril 2026",
     },
     {
         classList: "col-lg-3 col-md-6 col-12",
@@ -53,7 +53,7 @@ const ARTICLES = [
         title: "¿Cuánto te cuesta no tener sitio web? Los números que nadie hace",
         excerpt: "Cada mes sin sitio es un cliente que buscó en Google y eligió a tu competencia. Estimamos cuántos clientes pierdes y cuánto dinero representa al año.",
         author: "Haza",
-        date: "Marzo 2025",
+        date: "Marzo 2026",
     },
 ];
 

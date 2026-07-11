@@ -12,15 +12,14 @@ Todo lo que no está en uso (plantillas del template original, demos, páginas d
 |---|---|---|---|
 | **Header / Navegación** | `src/shared/header/Header4.tsx` | — | Logo haza.help, nav con 9 secciones (desktop), botón WhatsApp, hamburguesa mobile |
 | **Nav items (texto y hrefs)** | `src/shared/MainMenu.tsx` | — | 9 ítems: Inicio, Servicios, Precios, Cotizador, Ejemplos, Quién soy, Testimonios, Blog, Chat |
-| **Hero — sección 1** | `src/shared/sections/index-4/Section1.tsx` | `#inicio` / `#cotizador` | Tagline, headline, subtítulo, 2 botones CTA, cotizador embebido en columna derecha |
-| **Cotizador embebido** | `src/shared/sections/index-4/CotizadorSection.tsx` (export `CotizadorWizard`) | `#cotizador` | Wizard de 5 pasos dentro del hero; también existe como sección autónoma (export default) |
-| **Servicios — sección 2** | `src/shared/sections/index-4/Section2.tsx` | `#servicios` | 3 stats, 4 tarjetas de servicio, botón |
-| **Productos + Precios (sección unificada)** | `src/shared/sections/index-4/Section4.tsx` | `#demos` / `#precios` | 6 product tiles (Basics, La Carta, VidaClínica, CotizaPro, Selecto, Reserva+) con precio integrado, mantenimiento mini-cards, franja "100% a la Medida", PWA banner. **Section3 fue eliminada — todo vive aquí.** |
+| **Hero — sección 1** | `src/shared/sections/index-4/Section1.tsx` | `#inicio` / `#cotizador` | Headline, subtítulo, cotizador inline en desktop (col-lg-5); en mobile/tablet un botón abre modal full-screen via createPortal |
+| **Cotizador embebido** | `src/shared/sections/index-4/CotizadorSection.tsx` (export `CotizadorWizard`) | `#cotizador` | Wizard de 5 pasos dentro del hero (desktop); modal full-screen en mobile/tablet; también existe como sección autónoma (export default) |
+| **Productos + Precios (sección unificada)** | `src/shared/sections/index-4/Section4.tsx` | `#demos` / `#precios` | 6 product tiles (Basics, La Carta, VidaClínica, CotizaPro, Selecto, Reserva+) con precio integrado, mantenimiento mini-cards, franja "100% a la Medida". **Section3 fue eliminada — todo vive aquí. PWA banner eliminado.** |
+| **Servicios — sección 2** | `src/shared/sections/index-4/Section2.tsx` | `#servicios` | 3 stats, 4 tarjetas de servicio, botón "Ver precios" |
 | **Datos de clientes en precios** | `src/hm/clientes-config.ts` | — | `CLIENTES_LA_CARTA` (Las Frescas), `CLIENTES_VIDA_CLINICA` (Greek Gym) |
 | **Quién está detrás — sección 6** | `src/shared/sections/index-4/Section6.tsx` | `#quien` | Foto, nombre, cargo, bio, habilidades, counter "10+ años", bloque "Lo que te llevas" (4 checks) |
 | **Testimonios — sección 7** | `src/shared/sections/index-4/Section7.tsx` | `#testimonios` | Reseñas de clientes (texto + rating), fondo con imagen |
 | **Blog / Artículos — sección 8** | `src/shared/sections/index-4/Section8.tsx` | `#blog` | 4 tarjetas de artículos, links al blog |
-| **Chat — sección 9** | `src/shared/sections/index-4/Section9.tsx` | `#chat` | Chatbot por reglas (ChatWidget), bullets de contexto |
 | **Footer** | `src/shared/footer/Footer1.tsx` | — | Logo, links, contacto (email + WA), copyright |
 | **Botones flotantes (bottom-right)** | `src/shared/elements/FloatingButtons.tsx` | — | "Chat" (abre ChatWidget overlay) + "Cotizar" (scroll a #cotizador). **Usan createPortal para salir del smooth-wrapper de GSAP.** |
 | **Widget de chat reutilizable** | `src/shared/elements/ChatWidget.tsx` | — | Lógica y UI del chatbot; acepta prop `onClose` para uso como overlay |
@@ -73,5 +72,6 @@ Todo lo que no está en uso (plantillas del template original, demos, páginas d
 - **Bloque "Lo que te llevas" en Section4**: movido a Section6 (Quién está detrás).
 - **Bloque editorial "¿Tu operación necesita más...?"**: reemplazado por tarjeta en grid.
 - **FOOTER_NAV en Section1**: eliminado (era la franja de 4 atajos al fondo del hero).
-- **Section3.tsx (cuadrícula de precios clara)**: eliminada de Home4Page. El archivo existe como stub pero no se monta. Toda la data de precios sigue en `precios-config.ts` y se renderiza desde `Section4.tsx`.
-- **Section3 pricing grid**: tarjetas claras tipo SaaS (fondo `#f8f8f8`, botón grande "Empezar por WhatsApp") reemplazadas por product tiles integrados en la sección editorial oscura de Section4.
+- **Section3.tsx (cuadrícula de precios clara)**: eliminada de Home4Page. El archivo existe como stub pero no se monta.
+- **Section9.tsx (chat embebido en página)**: eliminada de Home4Page. El archivo existe pero no se monta. El chat vive en `FloatingButtons.tsx` como panel flotante via createPortal.
+- **PWA banner en Section4**: eliminado del JSX. `manifest.json` y `sw.js` siguen activos.

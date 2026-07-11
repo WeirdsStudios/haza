@@ -3,7 +3,6 @@
 import { Link } from "react-router-dom";
 import OdometerCounter from "@/shared/elements/OdometerCounter";
 import RevealText from "@/shared/effects/RevealText";
-import PwaInstallBanner from "@/shared/elements/PwaInstallBanner";
 import {
     BASICS, LA_CARTA, VIDA_CLINICA, COTIZA_PRO, SELECTO, RESERVA_PLUS,
     MANT_ESENCIAL, MANT_PRIORITARIO, waLink,
@@ -401,41 +400,6 @@ export default function Section4() {
             </section>
         </div>
 
-        {/* PWA install banner — full width, below demos grid */}
-        <div
-            className="container-2200 mx-lg-3 mx-2 at_fade_anim"
-            data-fade-from="bottom"
-            data-delay="0.1"
-            style={{
-                marginTop: '2rem',
-                marginBottom: '2rem',
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                borderRadius: 16,
-                padding: 'clamp(1.5rem, 4vw, 2.5rem)',
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: 'clamp(1rem, 3vw, 2rem)',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-            }}
-        >
-            <div style={{ flex: 1, minWidth: 220 }}>
-                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', display: 'block', marginBottom: 8 }}>
-                    PWA · Progresive Web App
-                </span>
-                <p style={{ color: '#fff', fontWeight: 700, fontSize: 'clamp(1rem, 2vw, 1.25rem)', margin: '0 0 6px', lineHeight: 1.3 }}>
-                    Haza también funciona como app — sin App Store.
-                </p>
-                <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 14, margin: 0, lineHeight: 1.55 }}>
-                    Android/Chrome: toca los 3 puntos → "Instalar app". iPhone/Safari: toca Compartir → "Agregar a inicio".
-                    Para desinstalar: mantén el ícono → Eliminar / Desinstalar.
-                </p>
-            </div>
-            <div style={{ flexShrink: 0 }}>
-                <PwaInstallBanner />
-            </div>
-        </div>
-        </>
+</>
     );
 }
