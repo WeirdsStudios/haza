@@ -25,18 +25,20 @@ Todo lo que no está en uso (plantillas del template original, demos, páginas d
 
 ## Páginas de producto
 
-| Ruta | Slug | Producto | Demo real |
-|---|---|---|---|
-| `/producto/basics` | `basics` | Basics $5,900 | No (usa haza.help como referencia) |
-| `/producto/la-carta` | `la-carta` | La Carta $12,900 | Las Frescas — lasfrescas.vercel.app |
-| `/producto/vidaclinica` | `vidaclinica` | VidaClínica $12,900 | Greek Gym — greek-gym.vercel.app |
-| `/producto/cotizapro` | `cotizapro` | CotizaPro $12,900 | Sin demo todavía |
-| `/producto/selecto` | `selecto` | Selecto $12,900 | Sin demo todavía |
-| `/producto/reserva-mas` | `reserva-mas` | Reserva+ $12,900 | Sin demo todavía |
+| Ruta | Slug | Producto | URL demo (`DEMO_*_URL`) | Imagen demo (`DEMO_*_IMG`) |
+|---|---|---|---|---|
+| `/producto/basics` | `basics` | Basics $5,900 | `https://haza.help` | `img-82.webp` |
+| `/producto/la-carta` | `la-carta` | La Carta $12,900 | `#` → TODO | `img-81.webp` → TODO |
+| `/producto/vidaclinica` | `vidaclinica` | VidaClínica $12,900 | `#` → TODO | `clinica.webp` → TODO |
+| `/producto/cotizapro` | `cotizapro` | CotizaPro $12,900 | `#` → TODO | `img-83.webp` → TODO |
+| `/producto/selecto` | `selecto` | Selecto $12,900 | `#` → TODO | `img-84.webp` → TODO |
+| `/producto/reserva-mas` | `reserva-mas` | Reserva+ $12,900 | `#` → TODO | `img-85.webp` → TODO |
 
 - **Plantilla única**: `src/pages/ProductPage.tsx` — alimentada por `PRODUCT_CATALOG` de `precios-config.ts`
 - **Datos de features**: campo `features[]` en cada constante de `src/hm/precios-config.ts`
-- **Demo links**: `DEMO_LINKS` en `ProductPage.tsx` (constante fácil de actualizar por slug)
+- **Constantes de demo** (URL e imagen por producto): al inicio de `src/pages/ProductPage.tsx` — `DEMO_BASICS_URL`, `DEMO_LA_CARTA_URL`, `DEMO_VIDACLINICA_URL`, `DEMO_COTIZAPRO_URL`, `DEMO_SELECTO_URL`, `DEMO_RESERVA_MAS_URL` y sus equivalentes `_IMG`. Reemplazar ahí cuando exista cada sitio demo real.
+- **Bloque demo en página**: label "DEMO", imagen 16:9 (placeholder), nombre del producto, link "Ver sitio" solo visible cuando `url !== "#"`.
+- **Clientes reales (Las Frescas, Greek Gym)**: siguen en `src/hm/clientes-config.ts` — no se usan en ProductPage, disponibles para secciones de casos de éxito.
 - **Nav desde producto → home**: `sessionStorage.setItem("scrollTo", section)` + `navigate("/")`. Home4Page lee en `useEffect` y hace scroll tras 800ms (GSAP init delay).
 - **Routing**: `src/App.tsx` — `BrowserRouter` + `/producto/:slug` route
 

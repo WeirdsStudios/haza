@@ -2,16 +2,34 @@ import { useParams, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { ArrowLeft, Check, ExternalLink } from "lucide-react";
 import { PRODUCT_CATALOG, waLink } from "@/hm/precios-config";
-import { CLIENTES_LA_CARTA, CLIENTES_VIDA_CLINICA } from "@/hm/clientes-config";
 
-// Enlace de demo real por slug; null = sin demo todavía
-const DEMO_LINKS: Record<string, { nombre: string; link: string; desc: string } | null> = {
-  basics: null,
-  "la-carta": CLIENTES_LA_CARTA[0],
-  vidaclinica: CLIENTES_VIDA_CLINICA[0],
-  cotizapro: null,
-  selecto: null,
-  "reserva-mas": null,
+// ─── URLs de demo por producto ────────────────────────────────────────────────
+// TODO: reemplazar cuando exista el sitio demo real de cada producto
+const DEMO_BASICS_URL      = "https://haza.help";
+const DEMO_LA_CARTA_URL    = "#";
+const DEMO_VIDACLINICA_URL = "#";
+const DEMO_COTIZAPRO_URL   = "#";
+const DEMO_SELECTO_URL     = "#";
+const DEMO_RESERVA_MAS_URL = "#";
+
+// ─── Imágenes de demo por producto ───────────────────────────────────────────
+// TODO: reemplazar cuando exista la captura de pantalla real de cada demo
+const DEMO_BASICS_IMG      = "/assets/imgs/pages/img-82.webp";
+const DEMO_LA_CARTA_IMG    = "/assets/imgs/pages/img-81.webp";
+const DEMO_VIDACLINICA_IMG = "/assets/imgs/pages/clinica.webp";
+const DEMO_COTIZAPRO_IMG   = "/assets/imgs/pages/img-83.webp";
+const DEMO_SELECTO_IMG     = "/assets/imgs/pages/img-84.webp";
+const DEMO_RESERVA_MAS_IMG = "/assets/imgs/pages/img-85.webp";
+
+// ─── Tabla de demo por slug ───────────────────────────────────────────────────
+type DemoData = { url: string; img: string };
+const DEMO_CONFIG: Record<string, DemoData> = {
+  basics:        { url: DEMO_BASICS_URL,      img: DEMO_BASICS_IMG },
+  "la-carta":    { url: DEMO_LA_CARTA_URL,    img: DEMO_LA_CARTA_IMG },
+  vidaclinica:   { url: DEMO_VIDACLINICA_URL, img: DEMO_VIDACLINICA_IMG },
+  cotizapro:     { url: DEMO_COTIZAPRO_URL,   img: DEMO_COTIZAPRO_IMG },
+  selecto:       { url: DEMO_SELECTO_URL,     img: DEMO_SELECTO_IMG },
+  "reserva-mas": { url: DEMO_RESERVA_MAS_URL, img: DEMO_RESERVA_MAS_IMG },
 };
 
 const ARROW_SVG = (
@@ -27,9 +45,8 @@ export default function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
 
   const product = PRODUCT_CATALOG.find((p) => p.slug === slug);
-  const demo = slug ? DEMO_LINKS[slug] ?? null : null;
+  const demo = slug ? DEMO_CONFIG[slug] ?? null : null;
 
-  // Scroll to top on mount
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
@@ -248,88 +265,73 @@ export default function ProductPage() {
             </a>
           </div>
 
-          {/* Right: demo card */}
+          {/* Right: demo card + other products */}
           <div className="col-lg-5">
-            <div
-              style={{
-                borderRadius: 16,
-                border: "1px solid rgba(255,255,255,0.08)",
-                background: "rgba(255,255,255,0.03)",
-                padding: "1.5rem",
-                position: "sticky",
-                top: 100,
-              }}
-            >
-              <span
+            {/* Demo card */}
+            {demo && (
+              <div
                 style={{
-                  fontSize: 10,
-                  fontWeight: 700,
-                  letterSpacing: "0.12em",
-                  textTransform: "uppercase",
-                  color: "rgba(255,255,255,0.3)",
-                  display: "block",
-                  marginBottom: "0.75rem",
+                  borderRadius: 16,
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "rgba(255,255,255,0.03)",
+                  overflow: "hidden",
+                  position: "sticky",
+                  top: 100,
+                  marginBottom: "1.5rem",
                 }}
               >
-                Ejemplo real
-              </span>
+                {/* Screenshot placeholder — reemplazar img cuando exista captura real */}
+                <div style={{ aspectRatio: "16/9", overflow: "hidden", background: "rgba(255,255,255,0.04)" }}>
+                  <img
+                    src={demo.img}
+                    alt={`Demo ${product.nombre}`}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", opacity: 0.75 }}
+                  />
+                </div>
 
-              {demo ? (
-                <>
-                  <h5 style={{ color: "#fff", fontWeight: 700, marginBottom: "0.5rem" }}>
-                    {demo.nombre}
+                <div style={{ padding: "1.25rem 1.5rem 1.5rem" }}>
+                  <span
+                    style={{
+                      fontSize: 10,
+                      fontWeight: 700,
+                      letterSpacing: "0.12em",
+                      textTransform: "uppercase",
+                      color: "rgba(255,255,255,0.3)",
+                      display: "block",
+                      marginBottom: "0.5rem",
+                    }}
+                  >
+                    Demo
+                  </span>
+                  <h5 style={{ color: "#fff", fontWeight: 700, marginBottom: demo.url !== "#" ? "1rem" : 0, fontSize: 15 }}>
+                    {product.nombre}
                   </h5>
-                  <p style={{ color: "rgba(255,255,255,0.5)", fontSize: 13, lineHeight: 1.5, marginBottom: "1.25rem" }}>
-                    {demo.desc}
-                  </p>
-                  <a
-                    href={demo.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 6,
-                      color: "var(--color-terracota)",
-                      fontWeight: 700,
-                      fontSize: 13,
-                      textDecoration: "none",
-                    }}
-                    onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.opacity = "0.75")}
-                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.opacity = "1")}
-                  >
-                    Ver sitio <ExternalLink size={13} />
-                  </a>
-                </>
-              ) : (
-                <>
-                  <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 13, lineHeight: 1.6, marginBottom: "1.25rem" }}>
-                    ¿Quieres ver cómo quedaría para tu negocio específico? Cuéntanos tu caso — te mostramos qué construiríamos.
-                  </p>
-                  <a
-                    href={waLink(product.waMsg)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 6,
-                      color: "var(--color-terracota)",
-                      fontWeight: 700,
-                      fontSize: 13,
-                      textDecoration: "none",
-                    }}
-                    onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.opacity = "0.75")}
-                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.opacity = "1")}
-                  >
-                    Consultar por WhatsApp <ExternalLink size={13} />
-                  </a>
-                </>
-              )}
-            </div>
+                  {demo.url !== "#" && (
+                    <a
+                      href={demo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 6,
+                        color: "var(--color-terracota)",
+                        fontWeight: 700,
+                        fontSize: 13,
+                        textDecoration: "none",
+                      }}
+                      onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.opacity = "0.75")}
+                      onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.opacity = "1")}
+                    >
+                      Ver sitio <ExternalLink size={13} />
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
 
             {/* Other products */}
-            <div style={{ marginTop: "1.5rem" }}>
+            <div>
               <span
                 style={{
                   fontSize: 10,
