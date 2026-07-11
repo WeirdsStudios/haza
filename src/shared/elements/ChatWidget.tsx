@@ -30,16 +30,20 @@ export function ChatWidget({ onClose, height = 480 }: { onClose?: () => void; he
     const [isTyping, setIsTyping] = useState(false);
     const conversationRef = useRef<string[]>([BOT_WELCOME]);
     const messagesEndRef = useRef<HTMLDivElement>(null);
+    const hasInteracted = useRef(false);
 
     useEffect(() => {
-        // block:"nearest" para que solo se desplace el contenedor interno,
-        // nunca la página (importante cuando el widget está embebido en el footer)
+        // Only scroll after user has sent at least one message.
+        // Skipping on mount prevents the footer ChatWidget from pulling the
+        // page scroll down to the bottom as soon as it mounts with BOT_WELCOME.
+        if (!hasInteracted.current) return;
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }, [messages, isTyping]);
 
     const sendMessage = () => {
         const text = input.trim();
         if (!text || isTyping) return;
+        hasInteracted.current = true;
 
         const userMsg: ChatMessage = { role: "user", text };
         setMessages((prev) => [...prev, userMsg]);

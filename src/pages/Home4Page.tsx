@@ -14,7 +14,13 @@ export default function Home4Page() {
   // y hacer scroll a la sección correspondiente una vez que GSAP esté listo
   useEffect(() => {
     const target = sessionStorage.getItem("scrollTo");
-    if (!target) return;
+    if (!target) {
+      // Structural guarantee: force top-of-page after all children have mounted
+      // and run their own effects (e.g. ChatWidget's scrollIntoView on footer).
+      // setTimeout(0) queues this after the current synchronous effect batch.
+      const t = setTimeout(() => window.scrollTo(0, 0), 0);
+      return () => clearTimeout(t);
+    }
     sessionStorage.removeItem("scrollTo");
     const timer = setTimeout(() => {
       const el = document.querySelector(`#${target}`);
