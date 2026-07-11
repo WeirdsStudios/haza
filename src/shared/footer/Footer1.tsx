@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import RevealText from "@/shared/effects/RevealText";
+import { ChatWidget } from "@/shared/elements/ChatWidget";
 
 const ARROW_SVG = (
   <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -107,6 +108,24 @@ export default function Footer1() {
                 <h1 className="fz-160 common-white mb-0 text-scale-anim">
                   Haza
                 </h1>
+              </div>
+            </div>
+          </div>
+
+          {/* Chat embebido en el footer — sin id para evitar auto-scroll por hash */}
+          <div className="at-about-border pt-60 pb-60">
+            <div className="row g-5 align-items-start">
+              <div className="col-lg-5">
+                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', display: 'block', marginBottom: 12 }}>
+                  Chat directo
+                </span>
+                <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: 14, lineHeight: 1.6, marginBottom: 0 }}>
+                  Cuéntame qué tipo de negocio tienes y qué quieres lograr.<br />
+                  Te respondo con una propuesta clara — sin formularios, sin esperar días.
+                </p>
+              </div>
+              <div className="col-lg-7">
+                <ChatWidget height={360} />
               </div>
             </div>
           </div>

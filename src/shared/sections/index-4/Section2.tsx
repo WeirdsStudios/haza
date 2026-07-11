@@ -185,7 +185,9 @@ export default function Section2() {
                         </div>
                     </div>
 
-                    <div className="row g-3">
+                    {/* Tarjetas de servicio: ocultas en mobile (la vista mobile objetivo es
+                        headline + 5 fotos + párrafo + 3 stats sin las tarjetas) */}
+                    <div className="row g-3 d-none d-lg-flex">
                         {SERVICES.map((service, index) => (
                             <div key={index} className="col-lg-3 col-md-6 at_fade_anim" data-fade-from="bottom" data-delay={`${0.1 + index * 0.1}`}>
                                 {service.type === "card-1" ? (

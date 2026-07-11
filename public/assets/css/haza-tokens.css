@@ -28,6 +28,18 @@
   --at-theme-primary: var(--color-terracota);
 }
 
+/* ── TAREA 1: botón "ir arriba" movido a la esquina inferior izquierda ── */
+.back-to-top-wrapper {
+  right: auto !important;
+  left: 50px;
+}
+@media (max-width: 574.98px) {
+  .back-to-top-wrapper {
+    left: 20px;
+    right: auto !important;
+  }
+}
+
 /* ── CLASIFICACION: tag "DISPONIBLE AHORA" en Section4
    Override necesario porque .card_case__studies-featured-tag usa
    background: var(--at-theme-primary) en main.css ── */

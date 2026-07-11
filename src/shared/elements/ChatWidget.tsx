@@ -32,7 +32,9 @@ export function ChatWidget({ onClose, height = 480 }: { onClose?: () => void; he
     const messagesEndRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+        // block:"nearest" para que solo se desplace el contenedor interno,
+        // nunca la página (importante cuando el widget está embebido en el footer)
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }, [messages, isTyping]);
 
     const sendMessage = () => {

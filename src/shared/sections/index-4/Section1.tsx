@@ -37,7 +37,7 @@ export default function Section1() {
                 >
                     <div className="container p-relative z-index-1">
 
-                        {/* Titular y subtítulo */}
+                        {/* Titular */}
                         <div className="row">
                             <div
                                 className="col-12 col-lg-8 col-xxl-7 at_fade_anim"
@@ -47,6 +47,16 @@ export default function Section1() {
                                 <h4 className="sec-1-home-4__headline fw-600 text-white mb-3 lh-1">
                                     Cada negocio es distinto.<br /> Lo que necesitas también.
                                 </h4>
+                            </div>
+                        </div>
+
+                        {/* Subtítulo: col-lg-5 = mismo ancho que el cotizador → borde derecho alineado */}
+                        <div className="row">
+                            <div
+                                className="col-12 col-lg-5 at_fade_anim"
+                                data-fade-from="bottom"
+                                data-delay="0.15"
+                            >
                                 <p className="text-white opacity-75 mb-3" style={{ fontSize: 15, lineHeight: 1.5 }}>
                                     Cuéntanos qué vendes y qué te urge resolver. En unos minutos sabrás qué plan encaja contigo, sin adivinar, ni sentirte presionado.
                                 </p>
@@ -65,9 +75,15 @@ export default function Section1() {
                             <div className="col-12 d-lg-none">
                                 <button
                                     type="button"
-                                    className="at-btn text-white rounded-3"
-                                    style={{ border: 'none', cursor: 'pointer', transition: 'transform 0.18s ease, box-shadow 0.18s ease' }}
-                                    onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(0,0,0,0.45)'; }}
+                                    className="at-btn rounded-3"
+                                    style={{
+                                        background: 'var(--color-terracota)',
+                                        color: 'var(--color-terracota-text)',
+                                        border: 'none',
+                                        cursor: 'pointer',
+                                        transition: 'transform 0.18s ease, box-shadow 0.18s ease',
+                                    }}
+                                    onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(193,99,60,0.4)'; }}
                                     onMouseLeave={(e) => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}
                                     onClick={() => setWizardOpen(true)}
                                 >

@@ -15,14 +15,14 @@ Todo lo que no está en uso (plantillas del template original, demos, páginas d
 | **Hero — sección 1** | `src/shared/sections/index-4/Section1.tsx` | `#inicio` / `#cotizador` | Headline, subtítulo, cotizador inline en desktop (col-lg-5); en mobile/tablet un botón abre modal full-screen via createPortal |
 | **Cotizador embebido** | `src/shared/sections/index-4/CotizadorSection.tsx` (export `CotizadorWizard`) | `#cotizador` | Wizard de 5 pasos dentro del hero (desktop); modal full-screen en mobile/tablet; también existe como sección autónoma (export default) |
 | **Productos + Precios (sección unificada)** | `src/shared/sections/index-4/Section4.tsx` | `#demos` / `#precios` | 6 product tiles (Basics, La Carta, VidaClínica, CotizaPro, Selecto, Reserva+) con precio integrado, mantenimiento mini-cards, franja "100% a la Medida". **Section3 fue eliminada — todo vive aquí. PWA banner eliminado.** |
-| **Servicios — sección 2** | `src/shared/sections/index-4/Section2.tsx` | `#servicios` | 3 stats, 4 tarjetas de servicio, botón "Ver precios" |
+| **Servicios — sección 2** | `src/shared/sections/index-4/Section2.tsx` | `#servicios` | 3 stats, 4 tarjetas de servicio (ocultas en mobile `d-none d-lg-flex`), botón "Ver precios". Mobile muestra: headline + 5 avatars + quote + 3 stats. |
 | **Datos de clientes en precios** | `src/hm/clientes-config.ts` | — | `CLIENTES_LA_CARTA` (Las Frescas), `CLIENTES_VIDA_CLINICA` (Greek Gym) |
 | **Quién está detrás — sección 6** | `src/shared/sections/index-4/Section6.tsx` | `#quien` | Foto, nombre, cargo, bio, habilidades, counter "10+ años", bloque "Lo que te llevas" (4 checks) |
 | **Testimonios — sección 7** | `src/shared/sections/index-4/Section7.tsx` | `#testimonios` | Reseñas de clientes (texto + rating), fondo con imagen |
 | **Blog / Artículos — sección 8** | `src/shared/sections/index-4/Section8.tsx` | `#blog` | 4 tarjetas de artículos, links al blog |
-| **Footer** | `src/shared/footer/Footer1.tsx` | — | Logo, links, contacto (email + WA), copyright |
-| **Botones flotantes (bottom-right)** | `src/shared/elements/FloatingButtons.tsx` | — | "Chat" (abre ChatWidget overlay) + "Cotizar" (scroll a #cotizador). **Usan createPortal para salir del smooth-wrapper de GSAP.** |
-| **Widget de chat reutilizable** | `src/shared/elements/ChatWidget.tsx` | — | Lógica y UI del chatbot; acepta prop `onClose` para uso como overlay |
+| **Footer** | `src/shared/footer/Footer1.tsx` | — | Logo, links, chat embebido (sin id), copyright. **El chat en footer NO tiene id en ningún contenedor padre para evitar auto-scroll por hash.** |
+| **Botones flotantes (bottom-right)** | `src/shared/elements/FloatingButtons.tsx` | — | "Chat" (abre ChatWidget overlay) + "Cotizar" (scroll a #cotizador). Usan createPortal para salir del smooth-wrapper de GSAP. Botón "ir arriba" (`BackToTop`) está en esquina inferior **izquierda**. |
+| **Widget de chat reutilizable** | `src/shared/elements/ChatWidget.tsx` | — | Lógica y UI del chatbot; acepta prop `onClose` para uso como overlay. Usado en: (1) FloatingButtons overlay, (2) Footer embebido (height=360). `scrollIntoView` usa `block:"nearest"` para no arrastrar la página. |
 | **Banner PWA instalación** | `src/shared/elements/PwaInstallBanner.tsx` | — | iOS vs Android — detecta si ya está instalado; también aparece en tarjeta PWA de Section4 |
 
 ## Tokens de color
