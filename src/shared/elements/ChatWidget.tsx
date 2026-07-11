@@ -184,7 +184,7 @@ export function ChatWidget({ onClose, height = 480 }: { onClose?: () => void; he
                                             : "16px 16px 16px 4px",
                                     background:
                                         msg.role === "user"
-                                            ? "var(--at-theme-primary, #FF6530)"
+                                            ? "var(--color-terracota)"
                                             : "rgba(255,255,255,0.08)",
                                     color: "#fff",
                                     fontSize: "0.875rem",
@@ -286,7 +286,7 @@ export function ChatWidget({ onClose, height = 480 }: { onClose?: () => void; he
                             width: 38,
                             height: 38,
                             borderRadius: "50%",
-                            background: "var(--at-theme-primary, #FF6530)",
+                            background: "var(--color-terracota)",
                             border: "none",
                             color: "#fff",
                             display: "flex",
