@@ -1,21 +1,31 @@
+import { useLocation, useNavigate } from "react-router-dom";
 import { MainMenuRootList } from "@/shared/mobile-menu/MobileMenuCloneContext";
 
 // Menú de navegación principal — Haza
-// Cada item hace scroll suave a su sección correspondiente en la landing.
-// Para agregar o renombrar una sección: edita NAV_ITEMS y agrega el id
-// correspondiente al elemento raíz de esa sección.
+// En home: scroll suave a la sección. En páginas de producto: guarda el
+// target en sessionStorage, navega a "/" y Home4Page hace el scroll en mount.
 const NAV_ITEMS = [
-  { label: "Inicio",       href: "#inicio" },
-  { label: "Servicios",    href: "#servicios" },
-  { label: "Cotizador",    href: "#cotizador" },
-  { label: "Ejemplos",     href: "#demos" },
-  { label: "Quién soy",    href: "#quien" },
-  { label: "Blog",         href: "#blog" },
+  { label: "Inicio",    section: "inicio" },
+  { label: "Cotizador", section: "cotizador" },
+  { label: "Ejemplos",  section: "demos" },
+  { label: "Quién soy", section: "quien" },
+  { label: "Blog",      section: "blog" },
 ] as const;
 
-function AnchorSwap({ href, label }: { href: string; label: string }) {
+function AnchorSwap({ section, label }: { section: string; label: string }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === "/";
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (isHome) return; // let normal href="#section" handle it
+    e.preventDefault();
+    sessionStorage.setItem("scrollTo", section);
+    navigate("/");
+  };
+
   return (
-    <a href={href}>
+    <a href={`#${section}`} onClick={handleClick}>
       <span className="at-link-swap">
         <span className="text-1">{label}</span>
         <span className="text-2">{label}</span>
@@ -28,8 +38,8 @@ export default function MainMenu() {
   return (
     <MainMenuRootList>
       {NAV_ITEMS.map((item) => (
-        <li key={item.href}>
-          <AnchorSwap href={item.href} label={item.label} />
+        <li key={item.section}>
+          <AnchorSwap section={item.section} label={item.label} />
         </li>
       ))}
     </MainMenuRootList>

@@ -45,11 +45,17 @@ export default function Header4() {
                                 <div className="at-header-right gap-3 d-flex justify-content-end align-items-center">
                                     {/* CTA desktop: WhatsApp directo */}
                                     <a
-                                        className="at-btn d-none d-md-block text-white"
+                                        className="at-btn d-none d-md-block"
                                         href="https://wa.me/5215612934010?text=Hola%2C+quiero+un+sitio+web+para+mi+negocio."
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        style={{ fontSize: 12, padding: '10px 20px' }}
+                                        style={{
+                                          fontSize: 12,
+                                          padding: '10px 20px',
+                                          background: 'var(--color-indigo)',
+                                          color: 'var(--color-indigo-text)',
+                                          border: 'none',
+                                        }}
                                     >
                                         <span>
                                             <span className="text-1">WhatsApp</span>

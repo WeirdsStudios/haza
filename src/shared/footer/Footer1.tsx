@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import RevealText from "@/shared/effects/RevealText";
 import { ChatWidget } from "@/shared/elements/ChatWidget";
 
 const ARROW_SVG = (
@@ -54,88 +53,78 @@ export default function Footer1() {
     <footer className="container-2200">
       <div className="at-footer-area mp-footer-style pt-60 bg-neutral-950 rounded-5 mx-lg-3 mx-2 changeless">
         <div className="container">
-          <div className="row g-5">
-            <div className="col-xxl-4 col-lg-6">
-              <div className="d-flex flex-wrap align-items-start gap-4">
+
+          {/* ── Cuerpo principal: columna izquierda (contenido) + derecha (chat) ── */}
+          <div className="row g-5 pb-60">
+
+            {/* IZQUIERDA: logo, email, social, nav, wordmark */}
+            <div className="col-lg-6">
+              {/* Logo */}
+              <div className="mb-4">
                 <img
                   src="/assets/imgs/hm/logohm_bco_logo.svg"
                   alt="Haza"
-                  style={{ height: 32, width: "auto" }}
+                  style={{ height: 30, width: "auto" }}
                 />
               </div>
-            </div>
-            <div className="col-xxl-3 col-lg-5 col-md-8 ms-lg-auto text-lg-end">
-              <div className="at-footer-title-wrap">
-                <h4 className="text-white text-decoration-underline text-wrap" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.5rem)', wordBreak: 'break-all', maxWidth: '100%', overflow: 'hidden' }}>
-                  <a href="mailto:hola@haza.help" className="text-white text-decoration-underline">
-                    hola@haza.help
+
+              {/* Email */}
+              <h5 style={{ fontSize: 'clamp(1.1rem, 2vw, 1.6rem)', marginBottom: '1rem' }}>
+                <a href="mailto:hola@haza.help" className="text-white text-decoration-underline">
+                  hola@haza.help
+                </a>
+              </h5>
+
+              {/* Social links */}
+              <div className="at-hero-social mb-4">
+                {SOCIAL_LINKS.map(({ label, href }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+                    {label}
+                    {SOCIAL_ARROW}
                   </a>
-                </h4>
-                <div className="at-footer-widget at-footer-link pt-50">
-                  <div className="at-hero-social justify-content-lg-end">
-                    {SOCIAL_LINKS.map(({ label, href }) => (
-                      <a key={label} href={href} target="_blank" rel="noopener noreferrer">
-                        {label}
-                        {SOCIAL_ARROW}
-                      </a>
-                    ))}
-                  </div>
-                </div>
+                ))}
               </div>
+
+              {/* Nav */}
+              <div className="at-footer-widget mb-4">
+                <span className="d-block fz-font-label neutral-0 opacity-50 text-uppercase mb-3">Navegación</span>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                  {NAV_LINKS.map(({ label, href }) => (
+                    <li key={label} className="mb-15">
+                      {href.startsWith("http") || href.startsWith("#")
+                        ? <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>{label}</a>
+                        : <Link to={href}>{label}</Link>
+                      }
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Wordmark */}
+              <h1 className="fz-160 common-white mb-0 text-scale-anim">
+                Haza
+              </h1>
             </div>
+
+            {/* DERECHA: chat embebido — sin id para evitar auto-scroll por hash */}
+            <div className="col-lg-6">
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', display: 'block', marginBottom: 10 }}>
+                Chat directo
+              </span>
+              <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 13, lineHeight: 1.6, marginBottom: '1rem' }}>
+                Cuéntame qué tipo de negocio tienes y qué quieres lograr.<br />
+                Te respondo con una propuesta clara — sin formularios, sin esperar días.
+              </p>
+              <ChatWidget height={420} />
+            </div>
+
           </div>
 
-          <div className="at-about pt-100 pb-60 p-relative">
-            <div className="row align-items-end g-5">
-              <div className="col-xxl-3 col-lg-4 col-md-6">
-                <div className="at-footer-widget alt-footer-link-item-wrap row">
-                  <span className="d-block fz-font-label neutral-0 opacity-50 text-uppercase mb-3">Navegación</span>
-                  <div className="alt-footer-link-item col-12">
-                    <ul>
-                      {NAV_LINKS.map(({ label, href }) => (
-                        <li key={label} className="mb-15">
-                          {href.startsWith("http") || href.startsWith("#")
-                            ? <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>{label}</a>
-                            : <Link to={href}>{label}</Link>
-                          }
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-              <div className="col-xxl-9 col-lg-8 col-12 text-lg-end">
-                <h1 className="fz-160 common-white mb-0 text-scale-anim">
-                  Haza
-                </h1>
-              </div>
-            </div>
-          </div>
-
-          {/* Chat embebido en el footer — sin id para evitar auto-scroll por hash */}
-          <div className="at-about-border pt-60 pb-60">
-            <div className="row g-5 align-items-start">
-              <div className="col-lg-5">
-                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', display: 'block', marginBottom: 12 }}>
-                  Chat directo
-                </span>
-                <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: 14, lineHeight: 1.6, marginBottom: 0 }}>
-                  Cuéntame qué tipo de negocio tienes y qué quieres lograr.<br />
-                  Te respondo con una propuesta clara — sin formularios, sin esperar días.
-                </p>
-              </div>
-              <div className="col-lg-7">
-                <ChatWidget height={360} />
-              </div>
-            </div>
-          </div>
-
+          {/* ── Copyright ── */}
           <div className="at-footer-copyright-area at-about-border pt-40 pb-40">
             <div className="row align-items-center g-3">
               <div className="col-lg-2">
-                <div className="at-footer-copyright-wrap text">
-                  <span className="at-footer-copyright">© 2025 Haza. Todos los derechos reservados.</span>
-                </div>
+                <span className="at-footer-copyright">© 2025 Haza. Todos los derechos reservados.</span>
               </div>
               <div className="col-lg-8">
                 <ul className="d-flex flex-wrap gap-lg-4 gap-3 ps-3">
@@ -153,10 +142,10 @@ export default function Footer1() {
               </div>
             </div>
           </div>
+
         </div>
       </div>
       <div className="bg-neutral-0 pt-10" />
     </footer>
   );
 }
-

@@ -13,6 +13,7 @@ type ClienteRef = { nombre: string; link: string; desc: string };
 
 type ProductTileData = {
     id: string;
+    slug: string;
     name: string;
     badge: string;
     desc: string;
@@ -26,6 +27,7 @@ type ProductTileData = {
 const PRODUCT_TILES: ProductTileData[] = [
     {
         id: "basics",
+        slug: BASICS.slug,
         name: BASICS.nombre,
         badge: "PRESENCIA DIGITAL",
         desc: "Sitio completo, catálogo con WhatsApp por ítem y SEO básico. Para cualquier tipo de negocio.",
@@ -37,6 +39,7 @@ const PRODUCT_TILES: ProductTileData[] = [
     },
     {
         id: "laCarta",
+        slug: LA_CARTA.slug,
         name: LA_CARTA.nombre,
         badge: "RESTAURANTES Y ALIMENTOS",
         desc: "Menú digital, galería de platillos y pedidos directos por WhatsApp.",
@@ -48,6 +51,7 @@ const PRODUCT_TILES: ProductTileData[] = [
     },
     {
         id: "vidaClinica",
+        slug: VIDA_CLINICA.slug,
         name: VIDA_CLINICA.nombre,
         badge: "SALUD · BELLEZA · WELLNESS",
         desc: "Agenda de citas en tu sitio. Sin mensualidades crecientes ni depender de apps de terceros.",
@@ -59,6 +63,7 @@ const PRODUCT_TILES: ProductTileData[] = [
     },
     {
         id: "cotizaPro",
+        slug: COTIZA_PRO.slug,
         name: COTIZA_PRO.nombre,
         badge: "SERVICIOS PROFESIONALES",
         desc: "Cotizador con reglas condicionales, panel de leads y PDF. Tus clientes cotizan solos.",
@@ -70,6 +75,7 @@ const PRODUCT_TILES: ProductTileData[] = [
     },
     {
         id: "selecto",
+        slug: SELECTO.slug,
         name: SELECTO.nombre,
         badge: "RETAIL Y E-COMMERCE",
         desc: "Carrito de compra real, Mercado Pago e inventario básico. Tu tienda en línea funcionando.",
@@ -81,6 +87,7 @@ const PRODUCT_TILES: ProductTileData[] = [
     },
     {
         id: "reservaPlus",
+        slug: RESERVA_PLUS.slug,
         name: RESERVA_PLUS.nombre,
         badge: "HOSPITALIDAD Y TURISMO",
         desc: "Reservas por fecha con cobro de anticipo. Para hoteles, hostales, tours y experiencias.",
@@ -93,7 +100,6 @@ const PRODUCT_TILES: ProductTileData[] = [
 ];
 
 const REAL_EXAMPLES = PRODUCT_TILES.filter((t) => t.example !== null);
-const PRODUCT_TAGS = PRODUCT_TILES.map((t) => t.name.toUpperCase());
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -119,7 +125,7 @@ const MINI_CHECK = (
     </svg>
 );
 
-function ProductTile({ name, badge, desc, price, delivery, img, waMsg, example }: ProductTileData) {
+function ProductTile({ slug, name, badge, desc, price, delivery, img, waMsg, example }: ProductTileData) {
     return (
         <div style={{
             borderRadius: 12,
@@ -130,18 +136,23 @@ function ProductTile({ name, badge, desc, price, delivery, img, waMsg, example }
             display: 'flex',
             flexDirection: 'column',
         }}>
-            <img
-                src={img}
-                alt={name}
-                style={{ width: '100%', height: 130, objectFit: 'cover', display: 'block', flexShrink: 0 }}
-                loading="lazy"
-            />
+            {/* Imagen — clic navega a página de detalle */}
+            <Link to={`/producto/${slug}`} tabIndex={-1} aria-hidden style={{ display: 'block', flexShrink: 0 }}>
+                <img
+                    src={img}
+                    alt={name}
+                    style={{ width: '100%', height: 130, objectFit: 'cover', display: 'block' }}
+                    loading="lazy"
+                />
+            </Link>
             <div style={{ padding: '0.875rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
                 <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--color-indigo-text)', display: 'block', marginBottom: 4 }}>
                     {badge}
                 </span>
                 <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 4, marginBottom: 2 }}>
-                    <h6 style={{ color: '#fff', fontSize: 13, fontWeight: 700, marginBottom: 0, lineHeight: 1.2 }}>{name}</h6>
+                    <Link to={`/producto/${slug}`} style={{ color: '#fff', fontSize: 13, fontWeight: 700, lineHeight: 1.2, textDecoration: 'none' }}>
+                        {name}
+                    </Link>
                     <span style={{ color: 'var(--color-indigo-text)', fontSize: 10, fontWeight: 700, whiteSpace: 'nowrap', flexShrink: 0 }}>{price}</span>
                 </div>
                 <span style={{ color: 'rgba(255,255,255,0.3)', fontSize: 9, display: 'block', marginBottom: 6 }}>
@@ -254,9 +265,9 @@ export default function Section4() {
                         </div>
                         <div className="col-lg-3 ms-auto d-flex justify-content-lg-end">
                             <div className="at-btn-group at-btn-group-transparent at_fade_anim" data-delay=".5" data-fade-from="bottom" data-ease="bounce">
-                                <Link className="at-btn-circle" to="/creaciones">{ARROW_CIRCLE}</Link>
-                                <Link className="at-btn z-index-1" to="/creaciones">Ver todos los demos</Link>
-                                <Link className="at-btn-circle" to="/creaciones">{ARROW_CIRCLE}</Link>
+                                <Link className="at-btn-circle" to="/producto/la-carta">{ARROW_CIRCLE}</Link>
+                                <Link className="at-btn z-index-1" to="/producto/la-carta">Ver demo</Link>
+                                <Link className="at-btn-circle" to="/producto/la-carta">{ARROW_CIRCLE}</Link>
                             </div>
                         </div>
                     </div>
@@ -273,9 +284,7 @@ export default function Section4() {
                                     <div className="card_case__studies-left">
                                         <span className="card_case__studies-featured-tag">DISPONIBLE AHORA</span>
                                         <h4 className="card_case__studies-title">
-                                            <Link to="/creaciones">
-                                                {PRODUCT_TILES.length} productos listos para tu negocio
-                                            </Link>
+                                            {PRODUCT_TILES.length} productos listos para tu negocio
                                         </h4>
                                         <p className="card_case__studies-desc">
                                             Basics para arrancar rápido. La Carta, VidaClínica, CotizaPro, Selecto y Reserva+ para tu industria específica. Precio fijo desde el primer mensaje.
@@ -297,12 +306,12 @@ export default function Section4() {
                                         </div>
                                         <div className="d-flex align-items-end justify-content-between mt-auto pt-50">
                                             <div className="card_case__studies-tags">
-                                                {PRODUCT_TAGS.map((tag) => (
-                                                    <Link key={tag} to="#" className="card_case__studies-tag">{tag}</Link>
+                                                {PRODUCT_TILES.map((tile) => (
+                                                    <Link key={tile.id} to={`/producto/${tile.slug}`} className="card_case__studies-tag">{tile.name.toUpperCase()}</Link>
                                                 ))}
                                             </div>
-                                            <Link to="/creaciones" className="card_case__studies-link text-white">
-                                                <span className="text-white text-nowrap">EXPLORAR DEMOS</span>
+                                            <Link to="/producto/la-carta" className="card_case__studies-link text-white">
+                                                <span className="text-white text-nowrap">VER DEMOS</span>
                                                 {PLUS_ICON}
                                             </Link>
                                         </div>

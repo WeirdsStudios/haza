@@ -10,20 +10,35 @@ Todo lo que no está en uso (plantillas del template original, demos, páginas d
 
 | Qué ves en el sitio | Archivo(s) | ID de scroll | Qué contiene |
 |---|---|---|---|
-| **Header / Navegación** | `src/shared/header/Header4.tsx` | — | Logo haza.help, nav con 9 secciones (desktop), botón WhatsApp, hamburguesa mobile |
-| **Nav items (texto y hrefs)** | `src/shared/MainMenu.tsx` | — | 9 ítems: Inicio, Servicios, Precios, Cotizador, Ejemplos, Quién soy, Testimonios, Blog, Chat |
+| **Header / Navegación** | `src/shared/header/Header4.tsx` | — | Logo haza.help, nav desktop, botón WhatsApp en **indigo** (`var(--color-indigo)`), hamburguesa mobile |
+| **Nav items (texto y hrefs)** | `src/shared/MainMenu.tsx` | — | 5 ítems: Inicio, Cotizador, Ejemplos, Quién soy, Blog. Usa `useLocation` — en home hace scroll, en páginas de producto guarda target en `sessionStorage` y navega a `/` |
 | **Hero — sección 1** | `src/shared/sections/index-4/Section1.tsx` | `#inicio` / `#cotizador` | Headline, subtítulo, cotizador inline en desktop (col-lg-5); en mobile/tablet un botón abre modal full-screen via createPortal |
 | **Cotizador embebido** | `src/shared/sections/index-4/CotizadorSection.tsx` (export `CotizadorWizard`) | `#cotizador` | Wizard de 5 pasos dentro del hero (desktop); modal full-screen en mobile/tablet; también existe como sección autónoma (export default) |
-| **Productos + Precios (sección unificada)** | `src/shared/sections/index-4/Section4.tsx` | `#demos` / `#precios` | 6 product tiles (Basics, La Carta, VidaClínica, CotizaPro, Selecto, Reserva+) con precio integrado, mantenimiento mini-cards, franja "100% a la Medida". **Section3 fue eliminada — todo vive aquí. PWA banner eliminado.** |
-| **Servicios — sección 2** | `src/shared/sections/index-4/Section2.tsx` | `#servicios` | 3 stats, 4 tarjetas de servicio (ocultas en mobile `d-none d-lg-flex`), botón "Ver precios". Mobile muestra: headline + 5 avatars + quote + 3 stats. |
+| **Productos + Precios (sección unificada)** | `src/shared/sections/index-4/Section4.tsx` | `#demos` / `#precios` | 6 product tiles (Basics, La Carta, VidaClínica, CotizaPro, Selecto, Reserva+) con precio integrado, mantenimiento mini-cards, franja "100% a la Medida". Clic en tile/nombre navega a `/producto/:slug`. |
 | **Datos de clientes en precios** | `src/hm/clientes-config.ts` | — | `CLIENTES_LA_CARTA` (Las Frescas), `CLIENTES_VIDA_CLINICA` (Greek Gym) |
 | **Quién está detrás — sección 6** | `src/shared/sections/index-4/Section6.tsx` | `#quien` | Foto, nombre, cargo, bio, habilidades, counter "10+ años", bloque "Lo que te llevas" (4 checks) |
 | **Testimonios — sección 7** | `src/shared/sections/index-4/Section7.tsx` | `#testimonios` | Reseñas de clientes (texto + rating), fondo con imagen |
-| **Blog / Artículos — sección 8** | `src/shared/sections/index-4/Section8.tsx` | `#blog` | 4 tarjetas de artículos, links al blog |
-| **Footer** | `src/shared/footer/Footer1.tsx` | — | Logo, links, chat embebido (sin id), copyright. **El chat en footer NO tiene id en ningún contenedor padre para evitar auto-scroll por hash.** |
+| **Blog / Artículos — sección 8** | `src/shared/sections/index-4/Section8.tsx` | `#blog` | 4 tarjetas de artículos (links a rutas `/blog/*` aún sin página real). Botón "Ver todos" eliminado. |
+| **Footer** | `src/shared/footer/Footer1.tsx` | — | Layout 2 columnas: izquierda (logo, email, social, nav, wordmark "Haza") + derecha (ChatWidget height=420). Chat sin `id`. |
 | **Botones flotantes (bottom-right)** | `src/shared/elements/FloatingButtons.tsx` | — | "Chat" (abre ChatWidget overlay) + "Cotizar" (scroll a #cotizador). Usan createPortal para salir del smooth-wrapper de GSAP. Botón "ir arriba" (`BackToTop`) está en esquina inferior **izquierda**. |
-| **Widget de chat reutilizable** | `src/shared/elements/ChatWidget.tsx` | — | Lógica y UI del chatbot; acepta prop `onClose` para uso como overlay. Usado en: (1) FloatingButtons overlay, (2) Footer embebido (height=360). `scrollIntoView` usa `block:"nearest"` para no arrastrar la página. |
-| **Banner PWA instalación** | `src/shared/elements/PwaInstallBanner.tsx` | — | iOS vs Android — detecta si ya está instalado; también aparece en tarjeta PWA de Section4 |
+| **Widget de chat reutilizable** | `src/shared/elements/ChatWidget.tsx` | — | Lógica y UI del chatbot; acepta prop `onClose` para uso como overlay. Usado en: (1) FloatingButtons overlay, (2) Footer derecha (height=420). `scrollIntoView` usa `block:"nearest"` para no arrastrar la página. |
+
+## Páginas de producto
+
+| Ruta | Slug | Producto | Demo real |
+|---|---|---|---|
+| `/producto/basics` | `basics` | Basics $5,900 | No (usa haza.help como referencia) |
+| `/producto/la-carta` | `la-carta` | La Carta $12,900 | Las Frescas — lasfrescas.vercel.app |
+| `/producto/vidaclinica` | `vidaclinica` | VidaClínica $12,900 | Greek Gym — greek-gym.vercel.app |
+| `/producto/cotizapro` | `cotizapro` | CotizaPro $12,900 | Sin demo todavía |
+| `/producto/selecto` | `selecto` | Selecto $12,900 | Sin demo todavía |
+| `/producto/reserva-mas` | `reserva-mas` | Reserva+ $12,900 | Sin demo todavía |
+
+- **Plantilla única**: `src/pages/ProductPage.tsx` — alimentada por `PRODUCT_CATALOG` de `precios-config.ts`
+- **Datos de features**: campo `features[]` en cada constante de `src/hm/precios-config.ts`
+- **Demo links**: `DEMO_LINKS` en `ProductPage.tsx` (constante fácil de actualizar por slug)
+- **Nav desde producto → home**: `sessionStorage.setItem("scrollTo", section)` + `navigate("/")`. Home4Page lee en `useEffect` y hace scroll tras 800ms (GSAP init delay).
+- **Routing**: `src/App.tsx` — `BrowserRouter` + `/producto/:slug` route
 
 ## Tokens de color
 
@@ -82,10 +97,13 @@ No usar valores hex de naranja (`#FF6530`, `#F0460E`) directamente en ningún ar
 ## Componentes eliminados o fusionados
 
 - **Topbar.tsx** (`src/shared/header/Topbar.tsx`): ya no se usa en Header4 — tenía datos placeholder del template (dirección de París). El archivo existe pero no se importa.
+- **Section2.tsx (4 tarjetas Diseño web / Cotizador / SEO / Tienda)**: eliminada de Home4Page. El archivo existe pero no se monta.
 - **Sección "Proyecto a Medida" independiente**: fusionada como tarjeta dentro de Section4.
 - **Bloque "Lo que te llevas" en Section4**: movido a Section6 (Quién está detrás).
 - **Bloque editorial "¿Tu operación necesita más...?"**: reemplazado por tarjeta en grid.
 - **FOOTER_NAV en Section1**: eliminado (era la franja de 4 atajos al fondo del hero).
 - **Section3.tsx (cuadrícula de precios clara)**: eliminada de Home4Page. El archivo existe como stub pero no se monta.
-- **Section9.tsx (chat embebido en página)**: eliminada de Home4Page. El archivo existe pero no se monta. El chat vive en `FloatingButtons.tsx` como panel flotante via createPortal.
+- **Section9.tsx (chat embebido en página)**: eliminada de Home4Page. El archivo existe pero no se monta. El chat vive en footer (col derecha) y en `FloatingButtons.tsx` como overlay via createPortal.
 - **PWA banner en Section4**: eliminado del JSX. `manifest.json` y `sw.js` siguen activos.
+- **Botón "Ver todos los artículos"** (Section8): eliminado — no existe página `/blog` todavía.
+- **Links `/creaciones`** (Section4): reemplazados por links a `/producto/la-carta` (demo más completo). Tags de producto ahora enlazan a `/producto/:slug`.

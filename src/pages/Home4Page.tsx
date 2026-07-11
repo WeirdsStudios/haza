@@ -1,13 +1,31 @@
+import { useEffect } from "react";
 import PageMeta from "@/seo/PageMeta";
 import Section1 from "@/shared/sections/index-4/Section1";
-import Section2 from "@/shared/sections/index-4/Section2";
 import Section4 from "@/shared/sections/index-4/Section4";
 import Section6 from "@/shared/sections/index-4/Section6";
 import Section7 from "@/shared/sections/index-4/Section7";
 import Section8 from "@/shared/sections/index-4/Section8";
 import FloatingButtons from "@/shared/elements/FloatingButtons";
 
+type Smoother = { scrollTo: (el: Element, smooth: boolean) => void };
+
 export default function Home4Page() {
+  // Cuando se llega desde una página de producto via nav link, leer sessionStorage
+  // y hacer scroll a la sección correspondiente una vez que GSAP esté listo
+  useEffect(() => {
+    const target = sessionStorage.getItem("scrollTo");
+    if (!target) return;
+    sessionStorage.removeItem("scrollTo");
+    const timer = setTimeout(() => {
+      const el = document.querySelector(`#${target}`);
+      if (!el) return;
+      const s = (window as unknown as { __gsapSmoother?: Smoother }).__gsapSmoother;
+      if (s?.scrollTo) s.scrollTo(el, true);
+      else el.scrollIntoView({ behavior: "smooth" });
+    }, 800);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <>
       <PageMeta
@@ -16,7 +34,6 @@ export default function Home4Page() {
       />
       <Section1 />
       <Section4 />
-      <Section2 />
       <Section6 />
       <Section7 />
       <Section8 />

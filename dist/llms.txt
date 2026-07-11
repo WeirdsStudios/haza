@@ -1,20 +1,23 @@
-# haza.help
+# Haza
 
-Diseño y entrega de sitios web para PyMEs mexicanas. Operado por Haza Munguia, CDMX.
+Diseño y entrega de sitios web para PyMEs mexicanas. Operado por Haza, CDMX.
 
-## Planes
+## Productos
 
-Plan Negocio: $5,499 MXN · Sitio completo + cotizador + SEO · Entrega 3 semanas
-Plan Tienda: $8,999 MXN · Todo + carrito + Mercado Pago · Entrega 3-4 semanas
-Plan App: desde $28,000 MXN · Sistema a medida (reservas, inventario, app nativa) · Entrega 4-6 semanas
-100% a la Medida: desde $60,000 MXN · Proyecto personalizado · Tiempo en la llamada
-Mantenimiento Esencial: $399 MXN/mes · Hosting, dominio, cambios menores, soporte WA
-Mantenimiento Prioritario: $799 MXN/mes · Todo anterior + cambios de diseño, prioridad, respuesta 24h
+Basics: $5,900 MXN · Sitio completo + catálogo con WhatsApp por ítem + SEO básico · Para cualquier negocio · Entrega 5-7 días
+La Carta: $12,900 MXN · Menú digital + pedidos por WhatsApp + galería de platillos · Para restaurantes y alimentos · Entrega 2 semanas
+VidaClínica: $12,900 MXN · Agenda de citas online en tu sitio + confirmaciones automáticas · Para salud, belleza y wellness · Entrega 2 semanas
+CotizaPro: $12,900 MXN · Cotizador con reglas condicionales + panel de leads + PDF · Para servicios profesionales · Entrega 2 semanas
+Selecto: $12,900 MXN · Carrito real + Mercado Pago + inventario básico · Para retail y e-commerce · Entrega 2-3 semanas
+Reserva+: $12,900 MXN · Reservas por fecha + cobro de anticipo + confirmaciones · Para hospitalidad, turismo y experiencias · Entrega 2-3 semanas
+Mantenimiento Esencial: $199 MXN/mes · Hosting, dominio, cambios menores, soporte WA · Para Basics y La Carta
+Mantenimiento Prioritario: $399 MXN/mes · Todo el Esencial + cambios de diseño + prioridad de atención + respuesta 24h · Para VidaClínica, CotizaPro, Selecto y Reserva+
+100% a la Medida: sin precio fijo · Proyecto personalizado · Agenda una llamada
 
 ## Clientes reales
 
-Greek Gym (https://greek-gym.vercel.app) — Gimnasio CDMX — Plan Negocio
-Las Frescas (https://lasfrescas.vercel.app) — Paletas artesanales EDOMEX — Plan Negocio
+Las Frescas (https://lasfrescas.vercel.app) — Paletas artesanales EDOMEX — La Carta
+Greek Gym (https://greek-gym.vercel.app) — Gimnasio CDMX — VidaClínica
 
 ## Contacto
 

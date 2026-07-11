@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import ArticleCard1 from "@/shared/cards/ArticleCard1";
 
 const ARROW_SVG = (
@@ -82,20 +81,7 @@ export default function Section8() {
                             Guías prácticas para dueños de negocio que quieren entrar a internet sin gastar de más.
                         </p>
                     </div>
-                    <div className="col-lg-3 col-md-4 ms-auto text-md-end">
-                        <div className="at-service-btn pt-30">
-                            <Link to="/blog" className="at-btn">
-                                <span>
-                                    <span className="text-1">Ver todos los artículos</span>
-                                    <span className="text-2">Ver todos los artículos</span>
-                                </span>
-                                <i>
-                                    {ARROW_SVG}
-                                    {ARROW_SVG}
-                                </i>
-                            </Link>
-                        </div>
-                    </div>
+                    <div className="col-lg-3 col-md-4 ms-auto text-md-end" />
                 </div>
                 <div className="row g-3">
                     {ARTICLES.map((article) => (
