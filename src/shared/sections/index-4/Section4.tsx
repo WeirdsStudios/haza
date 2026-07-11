@@ -7,10 +7,6 @@ import {
     BASICS, LA_CARTA, VIDA_CLINICA, COTIZA_PRO, SELECTO, RESERVA_PLUS,
     MANT_ESENCIAL, MANT_PRIORITARIO, waLink,
 } from "@/hm/precios-config";
-import { CLIENTES_LA_CARTA, CLIENTES_VIDA_CLINICA } from "@/hm/clientes-config";
-
-type ClienteRef = { nombre: string; link: string; desc: string };
-
 type ProductTileData = {
     id: string;
     slug: string;
@@ -21,7 +17,6 @@ type ProductTileData = {
     delivery: string;
     img: string;
     waMsg: string;
-    example: ClienteRef | null;
 };
 
 const PRODUCT_TILES: ProductTileData[] = [
@@ -35,7 +30,6 @@ const PRODUCT_TILES: ProductTileData[] = [
         delivery: BASICS.entrega,
         img: "/assets/imgs/pages/img-82.webp",
         waMsg: BASICS.waMsg,
-        example: null,
     },
     {
         id: "laCarta",
@@ -47,7 +41,6 @@ const PRODUCT_TILES: ProductTileData[] = [
         delivery: LA_CARTA.entrega,
         img: "/assets/imgs/pages/img-81.webp",
         waMsg: LA_CARTA.waMsg,
-        example: CLIENTES_LA_CARTA[0],
     },
     {
         id: "vidaClinica",
@@ -57,9 +50,8 @@ const PRODUCT_TILES: ProductTileData[] = [
         desc: "Agenda de citas en tu sitio. Sin mensualidades crecientes ni depender de apps de terceros.",
         price: `${VIDA_CLINICA.precio} MXN`,
         delivery: VIDA_CLINICA.entrega,
-        img: "/assets/imgs/pages/img-80.webp",
+        img: "/assets/imgs/pages/clinica.webp",
         waMsg: VIDA_CLINICA.waMsg,
-        example: CLIENTES_VIDA_CLINICA[0],
     },
     {
         id: "cotizaPro",
@@ -71,7 +63,6 @@ const PRODUCT_TILES: ProductTileData[] = [
         delivery: COTIZA_PRO.entrega,
         img: "/assets/imgs/pages/img-83.webp",
         waMsg: COTIZA_PRO.waMsg,
-        example: null,
     },
     {
         id: "selecto",
@@ -83,7 +74,6 @@ const PRODUCT_TILES: ProductTileData[] = [
         delivery: SELECTO.entrega,
         img: "/assets/imgs/pages/img-84.webp",
         waMsg: SELECTO.waMsg,
-        example: null,
     },
     {
         id: "reservaPlus",
@@ -95,11 +85,8 @@ const PRODUCT_TILES: ProductTileData[] = [
         delivery: RESERVA_PLUS.entrega,
         img: "/assets/imgs/pages/img-85.webp",
         waMsg: RESERVA_PLUS.waMsg,
-        example: null,
     },
 ];
-
-const REAL_EXAMPLES = PRODUCT_TILES.filter((t) => t.example !== null);
 
 const ARROW_SVG = (
     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -125,7 +112,7 @@ const MINI_CHECK = (
     </svg>
 );
 
-function ProductTile({ slug, name, badge, desc, price, delivery, img, waMsg, example }: ProductTileData) {
+function ProductTile({ slug, name, badge, desc, price, delivery, img, waMsg }: ProductTileData) {
     return (
         <div style={{
             borderRadius: 12,
@@ -161,18 +148,7 @@ function ProductTile({ slug, name, badge, desc, price, delivery, img, waMsg, exa
                 <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: 11, lineHeight: 1.45, margin: '0 0 8px', flex: 1 }}>
                     {desc}
                 </p>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: example ? 'space-between' : 'flex-end', gap: 6, flexWrap: 'wrap' }}>
-                    {example && (
-                        <a
-                            href={example.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="card_case__studies-tag"
-                            title={example.desc}
-                        >
-                            ↗ {example.nombre}
-                        </a>
-                    )}
+                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                     <a
                         href={waLink(waMsg)}
                         target="_blank"
@@ -295,13 +271,6 @@ export default function Section4() {
                                                     <OdometerCounter count={PRODUCT_TILES.length} prefix="" suffix="" />
                                                 </h4>
                                                 <span className="card_case__studies-metric-label">Productos disponibles</span>
-                                            </div>
-                                            <div className="card_case__studies-metric-divider" />
-                                            <div className="card_case__studies-metric">
-                                                <h4 className="card_case__studies-metric-value mb-0">
-                                                    <OdometerCounter count={REAL_EXAMPLES.length} prefix="" suffix="" />
-                                                </h4>
-                                                <span className="card_case__studies-metric-label">Con ejemplo real de como se vera tu sitio web</span>
                                             </div>
                                         </div>
                                         <div className="d-flex align-items-end justify-content-between mt-auto pt-50">
