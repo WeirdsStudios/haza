@@ -25,6 +25,20 @@ Todo lo que no está en uso (plantillas del template original, demos, páginas d
 | **Widget de chat reutilizable** | `src/shared/elements/ChatWidget.tsx` | — | Lógica y UI del chatbot; acepta prop `onClose` para uso como overlay |
 | **Banner PWA instalación** | `src/shared/elements/PwaInstallBanner.tsx` | — | iOS vs Android — detecta si ya está instalado; también aparece en tarjeta PWA de Section4 |
 
+## Tokens de color
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--color-terracota` | `#C1633C` | **ACCION** — botones CTA, estados activos/seleccionados en cotizador, focus |
+| `--color-terracota-bg` | `rgba(193,99,60,0.12)` | Fondo semitransparente para estado activo/seleccionado |
+| `--color-terracota-text` | `#2B1006` | Texto oscuro sobre fondo terracota |
+| `--color-indigo` | `#3F4B8C` | **CLASIFICACION** — color sólido (no se usa directamente en UI) |
+| `--color-indigo-bg` | `#2B3060` | Fondo oscuro de etiqueta de clasificación |
+| `--color-indigo-text` | `#AAB4E8` | Texto claro de etiqueta / precio / badge de categoría |
+
+**Fuente de verdad:** `public/assets/css/haza-tokens.css` (cargado en `index.html` después de `main.css`).
+No usar valores hex de naranja (`#FF6530`, `#F0460E`) directamente en ningún archivo — referenciar siempre los tokens.
+
 ## Datos y configuración
 
 | Qué configura | Archivo | Qué contiene |

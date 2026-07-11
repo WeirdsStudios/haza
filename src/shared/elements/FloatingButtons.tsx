@@ -90,8 +90,8 @@ export default function FloatingButtons() {
           onClick={() => setChatOpen((prev) => !prev)}
           style={{
             ...btnBase,
-            background: chatOpen ? "#FF6530" : "#1a1a1a",
-            color: "#fff",
+            background: chatOpen ? "var(--color-terracota)" : "#1a1a1a",
+            color: chatOpen ? "var(--color-terracota-text)" : "#fff",
             border: "1.5px solid rgba(255,255,255,0.15)",
           }}
           onMouseEnter={(e) => { e.currentTarget.style.transform = "scale(1.05)"; e.currentTarget.style.boxShadow = "0 6px 24px rgba(0,0,0,0.5)"; }}
@@ -106,7 +106,7 @@ export default function FloatingButtons() {
         {/* Cotizador button */}
         <button
           onClick={() => scrollToSection("#cotizador")}
-          style={{ ...btnBase, background: "#FF6530", color: "#fff" }}
+          style={{ ...btnBase, background: "var(--color-terracota)", color: "var(--color-terracota-text)" }}
           onMouseEnter={(e) => { e.currentTarget.style.transform = "scale(1.05)"; e.currentTarget.style.boxShadow = "0 6px 24px rgba(255,101,48,0.4)"; }}
           onMouseLeave={(e) => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.boxShadow = "0 4px 16px rgba(0,0,0,0.35)"; }}
           aria-label="Ir al cotizador"

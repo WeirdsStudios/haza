@@ -136,7 +136,7 @@ export default function Section6() {
                             "Soporte real por WhatsApp — conmigo directo, sin intermediarios",
                         ].map((item) => (
                             <li key={item} style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-                                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0, marginTop: 1, color: "var(--at-theme-primary, #FF6530)" }} aria-hidden>
+                                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0, marginTop: 1, color: "rgba(255,255,255,0.35)" }} aria-hidden>
                                     <path d="M3 9L7 13L15 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                 </svg>
                                 <span style={{ color: "rgba(255,255,255,0.75)", fontSize: 15, lineHeight: 1.55 }}>{item}</span>

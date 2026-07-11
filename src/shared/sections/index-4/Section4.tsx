@@ -115,7 +115,7 @@ const PLUS_ICON = (
 
 const MINI_CHECK = (
     <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
-        <path d="M1.5 5L4 7.5L8.5 2.5" stroke="#FF6530" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M1.5 5L4 7.5L8.5 2.5" stroke="rgba(255,255,255,0.3)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 );
 
@@ -137,12 +137,12 @@ function ProductTile({ name, badge, desc, price, delivery, img, waMsg, example }
                 loading="lazy"
             />
             <div style={{ padding: '0.875rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--at-theme-primary)', display: 'block', marginBottom: 4 }}>
+                <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--color-indigo-text)', display: 'block', marginBottom: 4 }}>
                     {badge}
                 </span>
                 <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 4, marginBottom: 2 }}>
                     <h6 style={{ color: '#fff', fontSize: 13, fontWeight: 700, marginBottom: 0, lineHeight: 1.2 }}>{name}</h6>
-                    <span style={{ color: '#FF6530', fontSize: 10, fontWeight: 700, whiteSpace: 'nowrap', flexShrink: 0 }}>{price}</span>
+                    <span style={{ color: 'var(--color-indigo-text)', fontSize: 10, fontWeight: 700, whiteSpace: 'nowrap', flexShrink: 0 }}>{price}</span>
                 </div>
                 <span style={{ color: 'rgba(255,255,255,0.3)', fontSize: 9, display: 'block', marginBottom: 6 }}>
                     Entrega: {delivery}
@@ -166,7 +166,7 @@ function ProductTile({ name, badge, desc, price, delivery, img, waMsg, example }
                         href={waLink(waMsg)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{ fontSize: 10, fontWeight: 700, color: '#FF6530', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 3 }}
+                        style={{ fontSize: 10, fontWeight: 700, color: 'var(--color-terracota)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 3 }}
                         onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.75')}
                         onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
                     >
@@ -201,7 +201,7 @@ function MaintCard({
         }}>
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 6 }}>
                 <h6 style={{ color: '#fff', fontWeight: 700, fontSize: 12, margin: 0, lineHeight: 1.3 }}>{name}</h6>
-                <span style={{ color: '#FF6530', fontWeight: 700, fontSize: 12, whiteSpace: 'nowrap', flexShrink: 0 }}>
+                <span style={{ color: 'var(--color-indigo-text)', fontWeight: 700, fontSize: 12, whiteSpace: 'nowrap', flexShrink: 0 }}>
                     {price}<span style={{ fontSize: 10, color: 'rgba(255,255,255,0.35)' }}>{priceUnit}</span>
                 </span>
             </div>
@@ -218,7 +218,7 @@ function MaintCard({
                 href={waLink(waMsg)}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ fontSize: 10, fontWeight: 700, color: '#FF6530', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 3, paddingTop: 4 }}
+                style={{ fontSize: 10, fontWeight: 700, color: 'var(--color-terracota)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 3, paddingTop: 4 }}
                 onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.75')}
                 onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
             >
@@ -386,7 +386,7 @@ export default function Section4() {
                                 href={waLink("Hola, me interesa un proyecto 100% a la medida. ¿Podemos agendar una llamada?")}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                style={{ fontSize: 10, fontWeight: 700, color: '#FF6530', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 3, flexShrink: 0 }}
+                                style={{ fontSize: 10, fontWeight: 700, color: 'var(--color-terracota)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 3, flexShrink: 0 }}
                                 onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.75')}
                                 onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
                             >

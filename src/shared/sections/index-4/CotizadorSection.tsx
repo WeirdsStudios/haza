@@ -11,12 +11,12 @@ import {
   Store, Calendar, Sliders, HelpCircle, Check,
 } from "lucide-react";
 
-// Colors (matching existing CotizadorSection palette)
-const ACCENT = "#FF6530";
-const ACCENT_BG = "rgba(255, 101, 48, 0.10)";
+// Colors — referencia tokens en haza-tokens.css
+const ACCENT = "var(--color-terracota)";          // ACCION
+const ACCENT_BG = "var(--color-terracota-bg)";    // fondo activo/seleccionado
 const CARD_BG = "#1a1a1a";
 const BORDER = "1px solid rgba(255,255,255,0.08)";
-const BORDER_ACTIVE = `1.5px solid ${ACCENT}`;
+const BORDER_ACTIVE = "1.5px solid var(--color-terracota)";
 
 const WA_NUMBER = "5215612934010";
 
@@ -115,7 +115,7 @@ function printQuote(state: {
   win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Cotización Haza</title>
   <style>
     body{font-family:system-ui,sans-serif;padding:40px;max-width:580px;margin:0 auto;color:#111}
-    .brand{font-size:20px;font-weight:800;color:#FF6530;margin-bottom:24px}
+    .brand{font-size:20px;font-weight:800;color:#C1633C;margin-bottom:24px}
     h1{font-size:22px;margin-bottom:24px;font-weight:700}
     .lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;margin-bottom:4px}
     .val{font-size:16px;font-weight:600;margin-bottom:18px}
@@ -264,7 +264,7 @@ export function CotizadorWizard() {
     alignItems: "center",
     gap: 6,
     background: ACCENT,
-    color: "#fff",
+    color: "var(--color-terracota-text)", // texto oscuro sobre fondo terracota
     border: "none",
     borderRadius: 6,
     padding: "7px 14px",
@@ -333,7 +333,7 @@ export function CotizadorWizard() {
               ))}
             </div>
             <div style={{ display: "flex", gap: 6, marginTop: "0.6rem" }}>
-              <button style={{ ...nextBtn, background: "rgba(255,255,255,0.08)" }} onClick={() => setStep(1)}>← Atrás</button>
+              <button style={{ ...nextBtn, background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.75)" }} onClick={() => setStep(1)}>← Atrás</button>
               <button style={{ ...nextBtn, opacity: canNext(2) ? 1 : 0.4 }} disabled={!canNext(2)} onClick={() => setStep(3)}>Siguiente →</button>
             </div>
           </>
@@ -357,7 +357,7 @@ export function CotizadorWizard() {
               ))}
             </div>
             <div style={{ display: "flex", gap: 6, marginTop: "0.6rem" }}>
-              <button style={{ ...nextBtn, background: "rgba(255,255,255,0.08)" }} onClick={() => setStep(2)}>← Atrás</button>
+              <button style={{ ...nextBtn, background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.75)" }} onClick={() => setStep(2)}>← Atrás</button>
               <button style={{ ...nextBtn, opacity: canNext(3) ? 1 : 0.4 }} disabled={!canNext(3)} onClick={() => setStep(4)}>Siguiente →</button>
             </div>
           </>
@@ -376,7 +376,7 @@ export function CotizadorWizard() {
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 6 }}>
                         <span style={{ color: "#fff", fontWeight: 700, fontSize: 12 }}>{pc.label}</span>
                         {pc.price && (
-                          <span style={{ color: ACCENT, fontWeight: 700, fontSize: 11, whiteSpace: "nowrap", flexShrink: 0 }}>{pc.price}</span>
+                          <span style={{ color: "var(--color-indigo-text)", fontWeight: 700, fontSize: 11, whiteSpace: "nowrap", flexShrink: 0 }}>{pc.price}</span>
                         )}
                       </div>
                       <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 10, display: "block", marginTop: 1 }}>{pc.desc}</span>
@@ -399,7 +399,7 @@ export function CotizadorWizard() {
               </div>
             )}
             <div style={{ display: "flex", gap: 6, marginTop: "0.6rem" }}>
-              <button style={{ ...nextBtn, background: "rgba(255,255,255,0.08)" }} onClick={() => setStep(3)}>← Atrás</button>
+              <button style={{ ...nextBtn, background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.75)" }} onClick={() => setStep(3)}>← Atrás</button>
               <button style={{ ...nextBtn, opacity: canNext(4) ? 1 : 0.4 }} disabled={!canNext(4)} onClick={() => setStep(5)}>Ver mi cotización →</button>
             </div>
           </>
@@ -471,7 +471,7 @@ export function CotizadorWizard() {
             {/* Action buttons */}
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
               <button
-                style={{ ...nextBtn, background: "rgba(255,255,255,0.08)" }}
+                style={{ ...nextBtn, background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.75)" }}
                 onClick={() => printQuote(waState)}
               >
                 Descargar PDF
