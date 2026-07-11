@@ -74,7 +74,7 @@ No usar valores hex de naranja (`#FF6530`, `#F0460E`) directamente en ningún ar
 | **Robots** | `public/robots.txt` | `Allow: /`, apunta al sitemap |
 | **LLMs / AI crawlers** | `public/llms.txt` | Resumen factual del negocio para rastreadores IA |
 | **PWA manifest** | `public/manifest.json` | Nombre, íconos SVG, `display: standalone`, theme `#0d0d0d` |
-| **Service Worker** | `public/sw.js` | Cache-first para GET del mismo origen |
+| **Service Worker** | `public/sw.js` | Network-first para HTML/navegación; cache-first para assets estáticos. Cache versionado `haza-v2` — bumping invalida caches en navegadores de usuarios anteriores. |
 
 ## Layouts y efectos globales
 
@@ -84,7 +84,7 @@ No usar valores hex de naranja (`#FF6530`, `#F0460E`) directamente en ningún ar
 | **Efectos globales** | `src/shared/effects/GlobalEffects.tsx` | Monta FadeAnimEffect (scroll reveal), RevealText, OdometerCounter |
 | **Scroll suave** | `src/shared/effects/SmoothScrollEffect.tsx` | GSAP ScrollSmoother; expone `window.__gsapSmoother` |
 | **Scroll reveal** | `src/shared/effects/FadeAnimEffect.tsx` | Anima elementos con clase `at_fade_anim` al entrar en viewport |
-| **Tema oscuro** | `scripts/theme-init.js` + `index.html` | `data-bs-theme="dark"` en `<html>` |
+| **Tema oscuro permanente** | `public/scripts/theme-init.js` + `index.html` + `ThemeRouteSync.tsx` | El sitio es **exclusivamente modo oscuro**. No existe alternancia de tema ni toggle visible. `theme-init.js` fuerza `data-bs-theme="dark"` antes de que React monte. `ThemeRouteSync` lo refuerza en cada cambio de ruta. La preferencia del sistema operativo (`prefers-color-scheme`) es ignorada intencionalmente. El hook `useTheme.ts` fue eliminado. |
 
 ## Reglas de código importantes
 
