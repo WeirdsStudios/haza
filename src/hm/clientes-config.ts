@@ -13,11 +13,14 @@ export const CLIENTES_LA_CARTA: ClienteEjemplo[] = [
   },
 ];
 
-// Greek Gym → VidaClínica (salud, belleza y wellness)
-export const CLIENTES_VIDA_CLINICA: ClienteEjemplo[] = [
+// Greek Gym → Reserva+ (gimnasios y fitness)
+export const CLIENTES_RESERVA_PLUS: ClienteEjemplo[] = [
   {
     nombre: "Greek Gym",
     link: "https://greek-gym.vercel.app",
-    desc: "Gimnasio en CDMX — agenda de clases y servicios en línea",
+    desc: "Gimnasio en CDMX — reserva de clases y servicios en línea",
   },
 ];
+
+// VidaClínica (salud, belleza y wellness) — sin ejemplo real por ahora
+export const CLIENTES_VIDA_CLINICA: ClienteEjemplo[] = [];

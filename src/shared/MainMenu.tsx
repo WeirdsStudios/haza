@@ -7,7 +7,7 @@ import { MainMenuRootList } from "@/shared/mobile-menu/MobileMenuCloneContext";
 const NAV_ITEMS = [
   { label: "Inicio",    section: "inicio" },
   { label: "Cotizador", section: "cotizador" },
-  { label: "Ejemplos",  section: "demos" },
+  { label: "Soluciones", section: "demos" },
   { label: "Quién soy", section: "quien" },
   { label: "Blog",      section: "blog" },
 ] as const;

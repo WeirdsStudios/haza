@@ -1,7 +1,6 @@
 // Home 4 — Sección 4: Productos + Precios + Mantenimiento (sección unificada)
 // Reemplaza la antigua sección de Ejemplos genéricos + la cuadrícula de precios clara
 import { Link } from "react-router-dom";
-import OdometerCounter from "@/shared/elements/OdometerCounter";
 import RevealText from "@/shared/effects/RevealText";
 import {
     BASICS, LA_CARTA, VIDA_CLINICA, COTIZA_PRO, SELECTO, RESERVA_PLUS,
@@ -79,8 +78,8 @@ const PRODUCT_TILES: ProductTileData[] = [
         id: "reservaPlus",
         slug: RESERVA_PLUS.slug,
         name: RESERVA_PLUS.nombre,
-        badge: "HOSPITALIDAD Y TURISMO",
-        desc: "Reservas por fecha con cobro de anticipo. Para hoteles, hostales, tours y experiencias.",
+        badge: "GIMNASIOS Y FITNESS",
+        desc: "Reserva de clases con cupo limitado. Para gimnasios y estudios fitness.",
         price: `${RESERVA_PLUS.precio} MXN`,
         delivery: RESERVA_PLUS.entrega,
         img: "/assets/imgs/pages/img-85.webp",
@@ -236,7 +235,7 @@ export default function Section4() {
                                 <i>{ARROW_SVG}{ARROW_SVG}</i>
                             </span>
                             <h3 className="reveal-text mb-0">
-                                <RevealText>{PRODUCT_TILES.length} productos para tu tipo de negocio. Precio claro desde el primer mensaje.</RevealText>
+                                <RevealText>Soluciones listas para tu negocio. Precio claro desde el primer mensaje.</RevealText>
                             </h3>
                         </div>
                         <div className="col-lg-3 ms-auto d-flex justify-content-lg-end">
@@ -260,19 +259,11 @@ export default function Section4() {
                                     <div className="card_case__studies-left">
                                         <span className="card_case__studies-featured-tag">DISPONIBLE AHORA</span>
                                         <h4 className="card_case__studies-title">
-                                            {PRODUCT_TILES.length} productos listos para tu negocio
+                                            Soluciones listas para tu negocio
                                         </h4>
                                         <p className="card_case__studies-desc">
                                             Basics para arrancar rápido. La Carta, VidaClínica, CotizaPro, Selecto y Reserva+ para tu industria específica. Precio fijo desde el primer mensaje.
                                         </p>
-                                        <div className="card_case__studies-metrics">
-                                            <div className="card_case__studies-metric">
-                                                <h4 className="card_case__studies-metric-value mb-0">
-                                                    <OdometerCounter count={PRODUCT_TILES.length} prefix="" suffix="" />
-                                                </h4>
-                                                <span className="card_case__studies-metric-label">Productos disponibles</span>
-                                            </div>
-                                        </div>
                                         <div className="d-flex align-items-end justify-content-between mt-auto pt-50">
                                             <div className="card_case__studies-tags">
                                                 {PRODUCT_TILES.map((tile) => (

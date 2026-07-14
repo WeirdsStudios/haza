@@ -11,7 +11,7 @@ export const INDUSTRIES = [
       "clínica", "clinica", "doctor", "médico", "medico",
       "dentista", "dental", "consultorio", "salud",
       "paciente", "spa", "estética", "estetica",
-      "belleza", "masaje", "wellness", "gym", "gimnasio",
+      "belleza", "masaje", "wellness",
     ],
     id: "salud",
     label: "Salud y bienestar",
@@ -70,23 +70,23 @@ export const INDUSTRIES = [
   },
   {
     keywords: [
-      "hotel", "hospedaje", "experiencia", "tour",
-      "viaje", "turismo", "renta", "airbnb", "cuarto",
-      "habitación", "habitacion", "evento", "reserva",
+      "gym", "gimnasio", "fitness", "crossfit",
+      "yoga", "pilates", "boxeo", "entrena",
+      "clase", "clases", "cupo", "reserva",
     ],
-    id: "hospitalidad",
-    label: "Hospitalidad y turismo",
+    id: "gimnasio",
+    label: "Gimnasios y fitness",
     demo: "Reserva+",
     demoDesc:
-      "reservas en tiempo real, disponibilidad " +
-      "y perfil de huésped",
+      "reserva de clases con cupo limitado " +
+      "y calendario de horarios",
     module: "Reservas y CRM",
     response:
-      "Para hospitalidad tenemos Reserva+ — " +
-      "calendario de disponibilidad, reservas " +
-      "en tiempo real y perfil de cada huésped " +
-      "o participante. ¿Qué tipo de reservas " +
-      "manejas actualmente?",
+      "Para gimnasios y estudios fitness tenemos " +
+      "Reserva+ — tus clientes reservan su clase " +
+      "en línea, ven los horarios y disponibilidad, " +
+      "y reciben confirmación automática. " +
+      "¿Cuántas clases o sesiones manejas al día?",
   },
   {
     keywords: [

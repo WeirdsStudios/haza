@@ -2,34 +2,34 @@
 // REGLA: NUNCA usar emojis en este sitio. Usar Lucide React para todos los íconos.
 // import { NombreIcono } from "lucide-react"  — ver https://lucide.dev/icons
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
-  Utensils, ShoppingBag, Briefcase, Dumbbell, Scissors, Building2, Compass,
+  Utensils, ShoppingBag, Briefcase, Dumbbell, HeartPulse, Building2,
   Search, MessageSquare, Globe, ShoppingCart, Star,
   CheckCircle2, Palette, Rocket,
   Store, Calendar, Sliders, HelpCircle, Check,
 } from "lucide-react";
 
 // Colors — referencia tokens en haza-tokens.css
-const ACCENT = "var(--color-terracota)";          // ACCION
+const ACCENT = "var(--color-terracota)";          // ACCION — solo CTAs de conversión directa
 const ACCENT_BG = "var(--color-terracota-bg)";    // fondo activo/seleccionado
 const CARD_BG = "#1a1a1a";
 const BORDER = "1px solid rgba(255,255,255,0.08)";
 const BORDER_ACTIVE = "1.5px solid var(--color-terracota)";
 
 const WA_NUMBER = "5215612934010";
+const LS_KEY = "haza-cotizador-v1";
 
 // ─── Step data ────────────────────────────────────────────────────────────────
 
 const BUSINESS_TYPES: { id: string; icon: LucideIcon; label: string; sub: string }[] = [
-  { id: "restaurante",  icon: Utensils,    label: "Restaurante / Comida",    sub: "Taquería, café, delivery, catering..." },
-  { id: "tienda",       icon: ShoppingBag, label: "Tienda / Retail",         sub: "Ropa, accesorios, productos físicos..." },
-  { id: "servicios",    icon: Briefcase,   label: "Servicios profesionales", sub: "Despacho, consultoría, coaching..." },
-  { id: "gimnasio",     icon: Dumbbell,    label: "Gimnasio / Fitness",      sub: "Gym, crossfit, yoga, pilates..." },
-  { id: "belleza",      icon: Scissors,    label: "Belleza / Spa",           sub: "Salón, spa, barber, uñas, bronceado..." },
-  { id: "hospitalidad", icon: Compass,     label: "Hospitalidad / Turismo",  sub: "Hotel, hostal, tours, experiencias..." },
-  { id: "otro",         icon: Building2,   label: "Otro tipo de negocio",    sub: "Cuéntanos, te orientamos" },
+  { id: "restaurante", icon: Utensils,   label: "Restaurante / Comida",    sub: "Taquería, café, delivery, catering..." },
+  { id: "tienda",      icon: ShoppingBag, label: "Tienda / Retail",        sub: "Ropa, accesorios, productos físicos..." },
+  { id: "servicios",   icon: Briefcase,  label: "Servicios profesionales", sub: "Despacho, consultoría, coaching..." },
+  { id: "gimnasio",    icon: Dumbbell,   label: "Gimnasio / Fitness",      sub: "Gym, crossfit, yoga, pilates..." },
+  { id: "salud",       icon: HeartPulse, label: "Salud y Belleza",         sub: "Consultorio, spa, dentista, psicólogo, salón..." },
+  { id: "otro",        icon: Building2,  label: "Otro tipo de negocio",    sub: "Cuéntanos, te orientamos" },
 ];
 
 const URGENT_NEEDS: { id: string; icon: LucideIcon; label: string; sub: string; planHint: string }[] = [
@@ -47,23 +47,22 @@ const BRAND_STATUS: { id: string; icon: LucideIcon; label: string; sub: string }
 ];
 
 const PLAN_CARDS: { id: string; icon: LucideIcon; label: string; price: string; delivery: string; desc: string }[] = [
-  { id: "basics",      icon: Store,       label: "Basics",                            price: "$5,900 MXN",  delivery: "5-7 días",   desc: "Presencia profesional completa: catálogo, WhatsApp, SEO básico." },
-  { id: "laCarta",     icon: Utensils,    label: "La Carta",                          price: "$12,900 MXN", delivery: "2 semanas",  desc: "Menú digital y pedidos por WhatsApp. Para restaurantes y alimentos." },
-  { id: "vidaClinica", icon: Scissors,    label: "VidaClínica",                       price: "$12,900 MXN", delivery: "2 semanas",  desc: "Agenda de citas en tu sitio. Para salud, belleza y wellness." },
-  { id: "cotizaPro",   icon: Sliders,     label: "CotizaPro",                         price: "$12,900 MXN", delivery: "2 semanas",  desc: "Cotizador con reglas condicionales, panel de leads y PDF." },
+  { id: "basics",      icon: Store,       label: "Basics",                            price: "$5,900 MXN",  delivery: "5-7 días",    desc: "Presencia profesional completa: catálogo, WhatsApp, SEO básico." },
+  { id: "laCarta",     icon: Utensils,    label: "La Carta",                          price: "$12,900 MXN", delivery: "2 semanas",   desc: "Menú digital y pedidos por WhatsApp. Para restaurantes y alimentos." },
+  { id: "vidaClinica", icon: HeartPulse,  label: "VidaClínica",                       price: "$12,900 MXN", delivery: "2 semanas",   desc: "Agenda de citas en tu sitio. Para salud, belleza y wellness." },
+  { id: "cotizaPro",   icon: Sliders,     label: "CotizaPro",                         price: "$12,900 MXN", delivery: "2 semanas",   desc: "Cotizador con reglas condicionales, panel de leads y PDF." },
   { id: "selecto",     icon: ShoppingBag, label: "Selecto",                           price: "$12,900 MXN", delivery: "2-3 semanas", desc: "Carrito real + Mercado Pago + inventario. Para retail y e-commerce." },
-  { id: "reservaPlus", icon: Calendar,    label: "Reserva+",                          price: "$12,900 MXN", delivery: "2-3 semanas", desc: "Reservas por fecha con cobro de anticipo. Para hospitalidad y turismo." },
+  { id: "reservaPlus", icon: Calendar,    label: "Reserva+",                          price: "$12,900 MXN", delivery: "2-3 semanas", desc: "Reserva de clases con cupo limitado. Para gimnasios y estudios fitness." },
   { id: "ayuda",       icon: HelpCircle,  label: "No estoy seguro, ayúdame a decidir", price: "",           delivery: "",            desc: "Te recomendaremos la opción ideal según tus respuestas anteriores." },
 ];
 
 function getRecommendation(urgentNeedId: string, businessTypeId: string): string {
   const byType: Record<string, string> = {
-    restaurante:  "laCarta",
-    tienda:       "selecto",
-    servicios:    "cotizaPro",
-    gimnasio:     "vidaClinica",
-    belleza:      "vidaClinica",
-    hospitalidad: "reservaPlus",
+    restaurante: "laCarta",
+    tienda:      "selecto",
+    servicios:   "cotizaPro",
+    gimnasio:    "reservaPlus",
+    salud:       "vidaClinica",
   };
   if (businessTypeId !== "otro" && byType[businessTypeId]) {
     return byType[businessTypeId];
@@ -96,52 +95,6 @@ function buildWAMessage(state: {
     `*Nombre:* ${state.name}\n` +
     `*WhatsApp:* ${state.phone}`
   );
-}
-
-function printQuote(state: {
-  businessType: string;
-  urgentNeed: string;
-  brandStatus: string;
-  resolvedPlan: string;
-  name: string;
-  phone: string;
-}) {
-  const biz = BUSINESS_TYPES.find((b) => b.id === state.businessType)?.label ?? state.businessType;
-  const need = URGENT_NEEDS.find((n) => n.id === state.urgentNeed)?.label ?? state.urgentNeed;
-  const brand = BRAND_STATUS.find((b) => b.id === state.brandStatus)?.label ?? state.brandStatus;
-  const plan = PLAN_CARDS.find((p) => p.id === state.resolvedPlan);
-  const win = window.open("", "_blank");
-  if (!win) return;
-  win.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Cotización Haza</title>
-  <style>
-    body{font-family:system-ui,sans-serif;padding:40px;max-width:580px;margin:0 auto;color:#111}
-    .brand{font-size:20px;font-weight:800;color:#C1633C;margin-bottom:24px}
-    h1{font-size:22px;margin-bottom:24px;font-weight:700}
-    .lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#999;margin-bottom:4px}
-    .val{font-size:16px;font-weight:600;margin-bottom:18px}
-    .price{font-size:34px;font-weight:800;color:#111;margin:8px 0 0}
-    .delivery{font-size:13px;color:#888;margin-bottom:24px}
-    hr{border:none;border-top:1px solid #eee;margin:24px 0}
-    .ft{font-size:12px;color:#aaa}
-    @media print{.noprint{display:none}}
-  </style></head><body>
-  <div class="brand">Haza</div>
-  <h1>Tu cotización personalizada</h1>
-  <div class="lbl">Tipo de negocio</div><div class="val">${biz}</div>
-  <div class="lbl">Lo que más necesitas</div><div class="val">${need}</div>
-  <div class="lbl">Estado de tu marca</div><div class="val">${brand}</div>
-  <hr/>
-  <div class="lbl">Plan seleccionado</div><div class="val">${plan?.label ?? ""}</div>
-  <div class="price">${plan?.price ?? ""}</div>
-  <div class="delivery">Entrega estimada: ${plan?.delivery ?? ""}</div>
-  <hr/>
-  <div class="lbl">Nombre</div><div class="val">${state.name}</div>
-  <div class="lbl">WhatsApp</div><div class="val">${state.phone}</div>
-  <hr/>
-  <div class="ft">Haza · hola@haza.help · WA: +52 1 56 1293 4010 · CDMX, México</div>
-  <script>window.print();<\/script>
-  </body></html>`);
-  win.document.close();
 }
 
 // ─── Card components ──────────────────────────────────────────────────────────
@@ -206,7 +159,7 @@ function StepDot({ n, current, done }: { n: number; current: number; done: boole
   );
 }
 
-// ─── Wizard (reusable — used in hero and standalone section) ──────────────────
+// ─── Wizard (reusable — usado en hero y sección autónoma) ─────────────────────
 
 export function CotizadorWizard() {
   const [step, setStep] = useState(1);
@@ -217,6 +170,36 @@ export function CotizadorWizard() {
   const [resolvedPlan, setResolvedPlan] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+
+  // Restore from localStorage on mount
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(LS_KEY);
+      if (!saved) return;
+      const s = JSON.parse(saved);
+      if (s.step)         setStep(s.step);
+      if (s.businessType) setBusinessType(s.businessType);
+      if (s.urgentNeed)   setUrgentNeed(s.urgentNeed);
+      if (s.brandStatus)  setBrandStatus(s.brandStatus);
+      if (s.plan)         setPlan(s.plan);
+      if (s.resolvedPlan) setResolvedPlan(s.resolvedPlan);
+      if (s.name)         setName(s.name);
+      if (s.phone)        setPhone(s.phone);
+    } catch {
+      // ignore parse errors
+    }
+  }, []);
+
+  // Persist to localStorage on every state change
+  useEffect(() => {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({
+        step, businessType, urgentNeed, brandStatus, plan, resolvedPlan, name, phone,
+      }));
+    } catch {
+      // ignore quota errors
+    }
+  }, [step, businessType, urgentNeed, brandStatus, plan, resolvedPlan, name, phone]);
 
   const canNext = (s: number) => {
     if (s === 1) return !!businessType;
@@ -233,6 +216,18 @@ export function CotizadorWizard() {
     } else {
       setResolvedPlan(id);
     }
+  };
+
+  const handleReset = () => {
+    setStep(1);
+    setBusinessType("");
+    setUrgentNeed("");
+    setBrandStatus("");
+    setPlan("");
+    setResolvedPlan("");
+    setName("");
+    setPhone("");
+    try { localStorage.removeItem(LS_KEY); } catch { /* ignore */ }
   };
 
   const waState = { businessType, urgentNeed, brandStatus, resolvedPlan, name, phone };
@@ -259,12 +254,30 @@ export function CotizadorWizard() {
     lineHeight: 1.3,
   };
 
-  const nextBtn: React.CSSProperties = {
+  // Ghost button — nav secundario, sin color de acción
+  const ghostBtn: React.CSSProperties = {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 6,
+    background: "transparent",
+    color: "rgba(255,255,255,0.75)",
+    border: "1px solid rgba(255,255,255,0.2)",
+    borderRadius: 6,
+    padding: "7px 14px",
+    fontWeight: 700,
+    fontSize: 12,
+    cursor: "pointer",
+    transition: "border-color 0.2s, box-shadow 0.2s",
+    marginTop: "0.6rem",
+  };
+
+  // Terracota — solo para CTAs de conversión directa (Enviar por WhatsApp)
+  const ctaBtn: React.CSSProperties = {
     display: "inline-flex",
     alignItems: "center",
     gap: 6,
     background: ACCENT,
-    color: "var(--color-terracota-text)", // texto oscuro sobre fondo terracota
+    color: "var(--color-terracota-text)",
     border: "none",
     borderRadius: 6,
     padding: "7px 14px",
@@ -273,6 +286,7 @@ export function CotizadorWizard() {
     cursor: "pointer",
     transition: "opacity 0.2s",
     marginTop: "0.6rem",
+    textDecoration: "none",
   };
 
   return (
@@ -306,7 +320,7 @@ export function CotizadorWizard() {
               ))}
             </div>
             <button
-              style={{ ...nextBtn, opacity: canNext(1) ? 1 : 0.4 }}
+              style={{ ...ghostBtn, opacity: canNext(1) ? 1 : 0.4 }}
               disabled={!canNext(1)}
               onClick={() => setStep(2)}
             >
@@ -333,8 +347,8 @@ export function CotizadorWizard() {
               ))}
             </div>
             <div style={{ display: "flex", gap: 6, marginTop: "0.6rem" }}>
-              <button style={{ ...nextBtn, background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.75)" }} onClick={() => setStep(1)}>← Atrás</button>
-              <button style={{ ...nextBtn, opacity: canNext(2) ? 1 : 0.4 }} disabled={!canNext(2)} onClick={() => setStep(3)}>Siguiente →</button>
+              <button style={ghostBtn} onClick={() => setStep(1)}>← Atrás</button>
+              <button style={{ ...ghostBtn, opacity: canNext(2) ? 1 : 0.4 }} disabled={!canNext(2)} onClick={() => setStep(3)}>Siguiente →</button>
             </div>
           </>
         )}
@@ -357,8 +371,8 @@ export function CotizadorWizard() {
               ))}
             </div>
             <div style={{ display: "flex", gap: 6, marginTop: "0.6rem" }}>
-              <button style={{ ...nextBtn, background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.75)" }} onClick={() => setStep(2)}>← Atrás</button>
-              <button style={{ ...nextBtn, opacity: canNext(3) ? 1 : 0.4 }} disabled={!canNext(3)} onClick={() => setStep(4)}>Siguiente →</button>
+              <button style={ghostBtn} onClick={() => setStep(2)}>← Atrás</button>
+              <button style={{ ...ghostBtn, opacity: canNext(3) ? 1 : 0.4 }} disabled={!canNext(3)} onClick={() => setStep(4)}>Siguiente →</button>
             </div>
           </>
         )}
@@ -373,16 +387,7 @@ export function CotizadorWizard() {
                   <div style={{ display: "flex", alignItems: "center", gap: 8, width: "100%" }}>
                     <pc.icon size={15} color={plan === pc.id ? ACCENT : "rgba(255,255,255,0.55)"} style={{ flexShrink: 0, width: 18 }} />
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 6 }}>
-                        <span style={{ color: "#fff", fontWeight: 700, fontSize: 12 }}>{pc.label}</span>
-                        {pc.price && (
-                          <span style={{ color: "var(--color-indigo-text)", fontWeight: 700, fontSize: 11, whiteSpace: "nowrap", flexShrink: 0 }}>{pc.price}</span>
-                        )}
-                      </div>
                       <span style={{ color: "rgba(255,255,255,0.4)", fontSize: 10, display: "block", marginTop: 1 }}>{pc.desc}</span>
-                      {pc.delivery && (
-                        <span style={{ fontSize: 10, color: "rgba(255,255,255,0.3)", display: "block", marginTop: 1 }}>Entrega: {pc.delivery}</span>
-                      )}
                     </div>
                   </div>
                 </SelectCard>
@@ -399,8 +404,8 @@ export function CotizadorWizard() {
               </div>
             )}
             <div style={{ display: "flex", gap: 6, marginTop: "0.6rem" }}>
-              <button style={{ ...nextBtn, background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.75)" }} onClick={() => setStep(3)}>← Atrás</button>
-              <button style={{ ...nextBtn, opacity: canNext(4) ? 1 : 0.4 }} disabled={!canNext(4)} onClick={() => setStep(5)}>Ver mi cotización →</button>
+              <button style={ghostBtn} onClick={() => setStep(3)}>← Atrás</button>
+              <button style={{ ...ghostBtn, opacity: canNext(4) ? 1 : 0.4 }} disabled={!canNext(4)} onClick={() => setStep(5)}>Ver mi cotización →</button>
             </div>
           </>
         )}
@@ -453,7 +458,7 @@ export function CotizadorWizard() {
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+52 1 55 1234 5678"
+                  placeholder="Tu número de WhatsApp"
                   style={{
                     width: "100%",
                     background: CARD_BG,
@@ -470,24 +475,19 @@ export function CotizadorWizard() {
 
             {/* Action buttons */}
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-              <button
-                style={{ ...nextBtn, background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.75)" }}
-                onClick={() => printQuote(waState)}
-              >
-                Descargar PDF
-              </button>
               <a
                 href={`https://wa.me/${WA_NUMBER}?text=${buildWAMessage(waState)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ ...nextBtn, textDecoration: "none", opacity: name && phone ? 1 : 0.5, pointerEvents: name && phone ? "auto" : "none" }}
+                style={{ ...ctaBtn, opacity: name && phone ? 1 : 0.5, pointerEvents: name && phone ? "auto" : "none" }}
+                onClick={() => { try { localStorage.removeItem(LS_KEY); } catch { /* ignore */ } }}
               >
                 Enviar por WhatsApp →
               </a>
             </div>
             <button
               style={{ ...labelStyle, marginTop: "0.5rem", background: "none", border: "none", cursor: "pointer", display: "block" }}
-              onClick={() => { setStep(1); setBusinessType(""); setUrgentNeed(""); setBrandStatus(""); setPlan(""); setResolvedPlan(""); setName(""); setPhone(""); }}
+              onClick={handleReset}
             >
               Empezar de nuevo
             </button>
@@ -498,7 +498,7 @@ export function CotizadorWizard() {
   );
 }
 
-// ─── Full standalone section (kept for backwards compat if needed) ─────────────
+// ─── Full standalone section ──────────────────────────────────────────────────
 
 export default function CotizadorSection() {
   return (
